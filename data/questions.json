@@ -1,0 +1,616 @@
+[
+  {
+    "id": "film",
+    "text": "Dans un film de hackers, tu joues qui ?",
+    "answers": [
+      {
+        "label": "Celui qui tape vite sur un clavier vert fluo",
+        "emoji": "🕶️",
+        "effects": {
+          "axes": {
+            "offensive": 3
+          }
+        }
+      },
+      {
+        "label": "Celle qui détecte l'intrus et coupe le câble",
+        "emoji": "🛡️",
+        "effects": {
+          "axes": {
+            "defensive": 3
+          }
+        }
+      },
+      {
+        "label": "L'ingé réseau qui sait où passent les paquets",
+        "emoji": "📡",
+        "effects": {
+          "axes": {
+            "network": 3
+          }
+        }
+      },
+      {
+        "label": "La personne qui a écrit le logiciel que tout le monde pirate",
+        "emoji": "💻",
+        "effects": {
+          "axes": {
+            "dev": 3
+          }
+        }
+      },
+      {
+        "label": "L'avocat·e qui explique que tout ça est illégal",
+        "emoji": "⚖️",
+        "effects": {
+          "axes": {
+            "governance": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vendredi",
+    "text": "Vendredi, 17 h 58. La prod tombe. Tu fais quoi ?",
+    "answers": [
+      {
+        "label": "Je SSH sur le serveur, j'ai déjà la main sur les logs",
+        "emoji": "🖥️",
+        "effects": {
+          "axes": {
+            "sysadmin": 3,
+            "defensive": 1
+          }
+        }
+      },
+      {
+        "label": "Je cherche qui (ou quoi) est entré par effraction",
+        "emoji": "🔍",
+        "effects": {
+          "axes": {
+            "defensive": 3,
+            "offensive": 1
+          }
+        }
+      },
+      {
+        "label": "Je redéploie tout sur une autre région cloud",
+        "emoji": "☁️",
+        "effects": {
+          "axes": {
+            "cloud": 3
+          }
+        }
+      },
+      {
+        "label": "J'ouvre un ticket, je préviens le client, je rédige le post-mortem",
+        "emoji": "📋",
+        "effects": {
+          "axes": {
+            "governance": 3
+          }
+        }
+      },
+      {
+        "label": "Je fais un `git blame` en serrant les dents",
+        "emoji": "😤",
+        "effects": {
+          "axes": {
+            "dev": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "jouet",
+    "text": "On t'offre un jouet. Lequel te fait briller les yeux ?",
+    "answers": [
+      {
+        "label": "Un kit de crochetage",
+        "emoji": "🔓",
+        "effects": {
+          "axes": {
+            "offensive": 3
+          }
+        }
+      },
+      {
+        "label": "Un Raspberry Pi et une pile de câbles",
+        "emoji": "🍓",
+        "effects": {
+          "axes": {
+            "sysadmin": 2,
+            "network": 2
+          }
+        }
+      },
+      {
+        "label": "Un tableur de 200 000 lignes à faire parler",
+        "emoji": "📊",
+        "effects": {
+          "axes": {
+            "data": 3
+          }
+        }
+      },
+      {
+        "label": "Des crédits cloud illimités (pour une fois)",
+        "emoji": "💳",
+        "effects": {
+          "axes": {
+            "cloud": 3
+          }
+        }
+      },
+      {
+        "label": "Un joli classeur pour ranger les procédures",
+        "emoji": "🗂️",
+        "effects": {
+          "axes": {
+            "governance": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "vibe",
+    "text": "Le verbe qui te fait vibrer ?",
+    "answers": [
+      {
+        "label": "Casser",
+        "emoji": "💥",
+        "effects": {
+          "axes": {
+            "offensive": 3
+          }
+        }
+      },
+      {
+        "label": "Protéger",
+        "emoji": "🧱",
+        "effects": {
+          "axes": {
+            "defensive": 3
+          }
+        }
+      },
+      {
+        "label": "Construire",
+        "emoji": "🏗️",
+        "effects": {
+          "axes": {
+            "dev": 2,
+            "cloud": 1
+          }
+        }
+      },
+      {
+        "label": "Automatiser",
+        "emoji": "🤖",
+        "effects": {
+          "axes": {
+            "sysadmin": 2,
+            "dev": 1,
+            "cloud": 1
+          }
+        }
+      },
+      {
+        "label": "Comprendre",
+        "emoji": "🧠",
+        "effects": {
+          "axes": {
+            "data": 3
+          }
+        }
+      },
+      {
+        "label": "Organiser",
+        "emoji": "📐",
+        "effects": {
+          "axes": {
+            "governance": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "interlocuteur",
+    "text": "Tu préfères passer ta journée à parler avec…",
+    "answers": [
+      {
+        "label": "Des machines. Elles ne font pas de réunions",
+        "emoji": "🤖",
+        "effects": {
+          "axes": {
+            "sysadmin": 2,
+            "network": 1
+          }
+        }
+      },
+      {
+        "label": "Des gens, pour leur expliquer les risques",
+        "emoji": "🗣️",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "defensive": 1
+          }
+        }
+      },
+      {
+        "label": "Des graphiques qui racontent une histoire",
+        "emoji": "📈",
+        "effects": {
+          "axes": {
+            "data": 3
+          }
+        }
+      },
+      {
+        "label": "Un compilateur grincheux",
+        "emoji": "🧑‍💻",
+        "effects": {
+          "axes": {
+            "dev": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "terminal",
+    "text": "Ton rapport au terminal ?",
+    "answers": [
+      {
+        "label": "C'est ma maison, j'y ai mis des plantes",
+        "emoji": "🌿",
+        "effects": {
+          "axes": {
+            "sysadmin": 3,
+            "offensive": 1
+          }
+        }
+      },
+      {
+        "label": "On se croise, on se salue poliment",
+        "emoji": "🙂",
+        "effects": {
+          "axes": {
+            "cloud": 1,
+            "dev": 1
+          }
+        }
+      },
+      {
+        "label": "Je préfère cliquer, merci",
+        "emoji": "🖱️",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "data": 1
+          }
+        }
+      },
+      {
+        "label": "Je l'utilise surtout pour rentrer chez les autres",
+        "emoji": "🚪",
+        "effects": {
+          "axes": {
+            "offensive": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud",
+    "text": "Le cloud, pour toi, c'est…",
+    "answers": [
+      {
+        "label": "L'avenir, et j'y ai déjà un pied (et une carte bancaire)",
+        "emoji": "🚀",
+        "effects": {
+          "axes": {
+            "cloud": 3
+          }
+        }
+      },
+      {
+        "label": "L'ordinateur de quelqu'un d'autre",
+        "emoji": "🙃",
+        "effects": {
+          "axes": {
+            "sysadmin": 2,
+            "network": 1
+          }
+        }
+      },
+      {
+        "label": "Une surface d'attaque géante",
+        "emoji": "🎯",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "defensive": 1
+          }
+        }
+      },
+      {
+        "label": "Un endroit où ranger mes données pour les analyser",
+        "emoji": "🗄️",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "cloud": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "code",
+    "text": "Le code que tu écris pour le plaisir, c'est…",
+    "answers": [
+      {
+        "label": "Des scripts d'exploitation et des payloads",
+        "emoji": "🧨",
+        "effects": {
+          "axes": {
+            "offensive": 3
+          }
+        }
+      },
+      {
+        "label": "Des scripts Bash/Ansible pour ne plus jamais refaire un truc à la main",
+        "emoji": "⚙️",
+        "effects": {
+          "axes": {
+            "sysadmin": 3
+          }
+        }
+      },
+      {
+        "label": "Des applis, des API, des side projects jamais finis",
+        "emoji": "🛠️",
+        "effects": {
+          "axes": {
+            "dev": 3
+          }
+        }
+      },
+      {
+        "label": "Du SQL et des notebooks",
+        "emoji": "🐍",
+        "effects": {
+          "axes": {
+            "data": 3
+          }
+        }
+      },
+      {
+        "label": "Du code ? Je préfère écrire des politiques de sécurité",
+        "emoji": "✍️",
+        "effects": {
+          "axes": {
+            "governance": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "mission",
+    "text": "Ta mission de rêve ?",
+    "answers": [
+      {
+        "label": "Pénétrer le réseau d'une banque (avec contrat signé)",
+        "emoji": "🏦",
+        "effects": {
+          "axes": {
+            "offensive": 3
+          }
+        }
+      },
+      {
+        "label": "Traquer des attaquants dans un SOC à 3 h du matin",
+        "emoji": "🌙",
+        "effects": {
+          "axes": {
+            "defensive": 3
+          }
+        }
+      },
+      {
+        "label": "Migrer une boîte entière vers Kubernetes",
+        "emoji": "☸️",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "sysadmin": 2
+          }
+        }
+      },
+      {
+        "label": "Monter un réseau d'entreprise qui ne tombe jamais",
+        "emoji": "🔌",
+        "effects": {
+          "axes": {
+            "network": 3
+          }
+        }
+      },
+      {
+        "label": "Créer le dashboard que le CODIR regarde chaque lundi",
+        "emoji": "📊",
+        "effects": {
+          "axes": {
+            "data": 3
+          }
+        }
+      },
+      {
+        "label": "Faire passer l'ISO 27001 à une entreprise",
+        "emoji": "🏅",
+        "effects": {
+          "axes": {
+            "governance": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "situation",
+    "text": "Tu en es où, dans la vie (pro) ?",
+    "answers": [
+      {
+        "label": "Étudiant·e ou grand·e débutant·e",
+        "emoji": "🎒",
+        "effects": {
+          "level": 1
+        }
+      },
+      {
+        "label": "En reconversion, motivé·e comme jamais",
+        "emoji": "🔄",
+        "effects": {
+          "level": 1
+        }
+      },
+      {
+        "label": "Déjà dans l'IT depuis quelques années",
+        "emoji": "💼",
+        "effects": {
+          "level": 2
+        }
+      },
+      {
+        "label": "Vétéran·e, 5 ans et plus",
+        "emoji": "🧙",
+        "effects": {
+          "level": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "niveau",
+    "text": "Ton niveau technique, sans mentir ?",
+    "answers": [
+      {
+        "label": "Je confonds encore RAM et ROM",
+        "emoji": "🐣",
+        "effects": {
+          "level": 1
+        }
+      },
+      {
+        "label": "Je sais installer Linux sans pleurer",
+        "emoji": "🐧",
+        "effects": {
+          "level": 2
+        }
+      },
+      {
+        "label": "Je débugge des trucs que les autres n'osent pas ouvrir",
+        "emoji": "🔧",
+        "effects": {
+          "level": 3
+        }
+      },
+      {
+        "label": "Je lis de l'assembleur au petit-déj",
+        "emoji": "🦉",
+        "effects": {
+          "level": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "temps",
+    "text": "Combien de temps pour te préparer ?",
+    "answers": [
+      {
+        "label": "Moins d'un mois, je suis pressé·e",
+        "emoji": "⚡",
+        "effects": {
+          "maxWeeks": 4
+        }
+      },
+      {
+        "label": "Un à trois mois",
+        "emoji": "📅",
+        "effects": {
+          "maxWeeks": 12
+        }
+      },
+      {
+        "label": "Trois à six mois",
+        "emoji": "🗓️",
+        "effects": {
+          "maxWeeks": 24
+        }
+      },
+      {
+        "label": "J'ai la vie devant moi",
+        "emoji": "🏖️",
+        "effects": {
+          "maxWeeks": null
+        }
+      }
+    ]
+  },
+  {
+    "id": "langue",
+    "text": "L'examen en anglais, ça passe ?",
+    "answers": [
+      {
+        "label": "Of course, no problem",
+        "emoji": "🇬🇧",
+        "effects": {
+          "lang": "any"
+        }
+      },
+      {
+        "label": "Je préfère en français, s'il te plaît",
+        "emoji": "🇫🇷",
+        "effects": {
+          "lang": "fr"
+        }
+      }
+    ]
+  },
+  {
+    "id": "format",
+    "text": "Ton format d'examen idéal ?",
+    "answers": [
+      {
+        "label": "Un QCM, tranquille, café à la main",
+        "emoji": "☕",
+        "effects": {
+          "format": "qcm"
+        }
+      },
+      {
+        "label": "Un vrai labo à pirater ou réparer pendant des heures",
+        "emoji": "🧪",
+        "effects": {
+          "format": "pratique"
+        }
+      },
+      {
+        "label": "Peu importe, tant que je l'ai",
+        "emoji": "🤷",
+        "effects": {
+          "format": "any"
+        }
+      }
+    ]
+  }
+]

@@ -1,0 +1,2328 @@
+{
+  "pricesDisclaimer": "Prix en euros, à titre indicatif. Un badge « vérifié » renvoie vers la page officielle consultée et sa date ; le montant en euros est alors converti depuis la devise officielle (1 USD ≈ 0,90 €, 1 GBP ≈ 1,15 €, hors taxes). Les autres prix sont des ordres de grandeur non vérifiés. Vérifie toujours le tarif officiel avant de payer.",
+  "certs": [
+    {
+      "id": "comptia-a-plus",
+      "name": "CompTIA A+",
+      "vendor": "CompTIA",
+      "url": "https://www.comptia.org/certifications/a",
+      "priceEur": 490,
+      "level": 1,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "mixte",
+        "hours": 3
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.2,
+        "cloud": 0,
+        "network": 0.4,
+        "sysadmin": 0.8,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "comptia-network-plus"
+      ],
+      "note": "Deux examens (Core 1 et Core 2).",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "comptia-network-plus",
+      "name": "CompTIA Network+",
+      "vendor": "CompTIA",
+      "url": "https://www.comptia.org/certifications/network",
+      "priceEur": 360,
+      "level": 1,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "mixte",
+        "hours": 1.5
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 1,
+        "sysadmin": 0.3,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "comptia-security-plus",
+        "ccna"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "comptia-security-plus",
+      "name": "CompTIA Security+",
+      "vendor": "CompTIA",
+      "url": "https://www.comptia.org/certifications/security",
+      "priceEur": 395,
+      "level": 2,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "mixte",
+        "hours": 1.5
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0.2,
+        "defensive": 0.8,
+        "cloud": 0,
+        "network": 0.3,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.4
+      },
+      "next": [
+        "comptia-cysa-plus",
+        "comptia-pentest-plus"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "comptia-cysa-plus",
+      "name": "CompTIA CySA+",
+      "vendor": "CompTIA",
+      "url": "https://www.comptia.org/certifications/cybersecurity-analyst",
+      "priceEur": 400,
+      "level": 3,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "mixte",
+        "hours": 2.75
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 1,
+        "cloud": 0,
+        "network": 0.2,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0.2,
+        "governance": 0
+      },
+      "next": [
+        "comptia-securityx"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "comptia-pentest-plus",
+      "name": "CompTIA PenTest+",
+      "vendor": "CompTIA",
+      "url": "https://www.comptia.org/certifications/pentest",
+      "priceEur": 400,
+      "level": 3,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "mixte",
+        "hours": 2.75
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 1,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0.2,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.2
+      },
+      "next": [
+        "oscp"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "comptia-linux-plus",
+      "name": "CompTIA Linux+",
+      "vendor": "CompTIA",
+      "url": "https://www.comptia.org/certifications/linux",
+      "priceEur": 360,
+      "level": 2,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "mixte",
+        "hours": 1.5
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 1,
+        "dev": 0.2,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "rhcsa"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "comptia-cloud-plus",
+      "name": "CompTIA Cloud+",
+      "vendor": "CompTIA",
+      "url": "https://www.comptia.org/certifications/cloud",
+      "priceEur": 360,
+      "level": 2,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "mixte",
+        "hours": 1.5
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0.9,
+        "network": 0.2,
+        "sysadmin": 0.4,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "aws-saa",
+        "az-104"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "comptia-securityx",
+      "name": "CompTIA SecurityX (ex-CASP+)",
+      "vendor": "CompTIA",
+      "url": "https://www.comptia.org/certifications/securityx",
+      "priceEur": 490,
+      "level": 4,
+      "prepWeeks": 16,
+      "exam": {
+        "format": "mixte",
+        "hours": 2.75
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.8,
+        "cloud": 0.2,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.6
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "ejpt",
+      "name": "eJPT (Junior Penetration Tester)",
+      "vendor": "INE Security",
+      "url": "https://security.ine.com/certifications/ejpt-certification/",
+      "priceEur": 230,
+      "level": 1,
+      "prepWeeks": 6,
+      "exam": {
+        "format": "pratique",
+        "hours": 48
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 1,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0.3,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "pnpt",
+        "htb-cpts"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "ecppt",
+      "name": "eCPPT (Certified Professional Penetration Tester)",
+      "vendor": "INE Security",
+      "url": "https://security.ine.com/certifications/ecppt-certification/",
+      "priceEur": 370,
+      "level": 3,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "pratique",
+        "hours": 24
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 1,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0.2,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "oscp"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "pnpt",
+      "name": "PNPT (Practical Network Penetration Tester)",
+      "vendor": "TCM Security",
+      "url": "https://certifications.tcm-sec.com/pnpt/",
+      "priceEur": 450,
+      "level": 3,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "pratique",
+        "hours": 120
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 1,
+        "defensive": 0.1,
+        "cloud": 0,
+        "network": 0.3,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "oscp"
+      ],
+      "note": "Examen de 5 jours + rapport + debrief oral.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://certifications.tcm-sec.com/pnpt/",
+        "official": "499 USD"
+      }
+    },
+    {
+      "id": "htb-cpts",
+      "name": "HTB CPTS (Certified Penetration Testing Specialist)",
+      "vendor": "Hack The Box",
+      "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
+      "priceEur": 200,
+      "level": 3,
+      "prepWeeks": 20,
+      "exam": {
+        "format": "pratique",
+        "hours": 240
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 1,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0.2,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "oscp"
+      ],
+      "note": "Prix du voucher ; les modules Academy demandent un abonnement.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "oscp",
+      "name": "OSCP+ (PEN-200)",
+      "vendor": "OffSec",
+      "url": "https://www.offsec.com/courses/pen-200/",
+      "priceEur": 1575,
+      "level": 4,
+      "prepWeeks": 24,
+      "exam": {
+        "format": "pratique",
+        "hours": 24
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 1,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0.3,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "osep",
+        "oswe"
+      ],
+      "note": "Prix du pack cours + 1 tentative.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://www.offsec.com/courses/pen-200/",
+        "official": "1 749 USD (cours + certification)"
+      }
+    },
+    {
+      "id": "osep",
+      "name": "OSEP (PEN-300)",
+      "vendor": "OffSec",
+      "url": "https://www.offsec.com/courses/pen-300/",
+      "priceEur": 1575,
+      "level": 4,
+      "prepWeeks": 24,
+      "exam": {
+        "format": "pratique",
+        "hours": 48
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 1,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0.2,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://www.offsec.com/courses/pen-300/",
+        "official": "1 749 USD (cours + certification)"
+      }
+    },
+    {
+      "id": "oswe",
+      "name": "OSWE (WEB-300)",
+      "vendor": "OffSec",
+      "url": "https://www.offsec.com/courses/web-300/",
+      "priceEur": 1575,
+      "level": 4,
+      "prepWeeks": 24,
+      "exam": {
+        "format": "pratique",
+        "hours": 48
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0.9,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0.5,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://www.offsec.com/courses/web-300/",
+        "official": "1 749 USD (cours + certification)"
+      }
+    },
+    {
+      "id": "crto",
+      "name": "CRTO (Certified Red Team Operator)",
+      "vendor": "Zero-Point Security",
+      "url": "https://www.zeropointsecurity.co.uk/course/red-team-ops",
+      "priceEur": 450,
+      "level": 3,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "pratique",
+        "hours": 48
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 1,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0.2,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "osep"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "ceh",
+      "name": "CEH (Certified Ethical Hacker)",
+      "vendor": "EC-Council",
+      "url": "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/",
+      "priceEur": 1100,
+      "level": 3,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "qcm",
+        "hours": 4
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0.8,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0.2,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.2
+      },
+      "next": [
+        "oscp"
+      ],
+      "note": "Très demandé dans les appels d'offres, moins prisé des techs.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "gpen",
+      "name": "GIAC GPEN",
+      "vendor": "GIAC / SANS",
+      "url": "https://www.giac.org/certifications/penetration-tester-gpen/",
+      "priceEur": 900,
+      "level": 3,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "mixte",
+        "hours": 3
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 1,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0.2,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [],
+      "note": "Prix de la tentative seule ; la formation SANS coûte beaucoup plus.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "btl1",
+      "name": "BTL1 (Blue Team Level 1)",
+      "vendor": "Security Blue Team",
+      "url": "https://www.securityblue.team/certifications/blue-team-level-1",
+      "priceEur": 460,
+      "level": 2,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "pratique",
+        "hours": 24
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 1,
+        "cloud": 0,
+        "network": 0.2,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0.2,
+        "governance": 0
+      },
+      "next": [
+        "comptia-cysa-plus",
+        "sc-200"
+      ],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://www.securityblue.team/certifications/blue-team-level-1",
+        "official": "399 GBP (formation + examen)"
+      }
+    },
+    {
+      "id": "gcih",
+      "name": "GIAC GCIH (Incident Handler)",
+      "vendor": "GIAC / SANS",
+      "url": "https://www.giac.org/certifications/certified-incident-handler-gcih/",
+      "priceEur": 900,
+      "level": 3,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "mixte",
+        "hours": 4
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0.3,
+        "defensive": 1,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "sc-900",
+      "name": "Microsoft SC-900 (Security, Compliance & Identity)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/security-compliance-and-identity-fundamentals/",
+      "priceEur": 76,
+      "level": 1,
+      "prepWeeks": 2,
+      "exam": {
+        "format": "qcm",
+        "hours": 1
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.5,
+        "cloud": 0.4,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.5
+      },
+      "next": [
+        "sc-200"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "sc-200",
+      "name": "Microsoft SC-200 (Security Operations Analyst)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/security-operations-analyst/",
+      "priceEur": 126,
+      "level": 3,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.9,
+        "cloud": 0.5,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0.2,
+        "governance": 0
+      },
+      "next": [
+        "az-500"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "isc2-cc",
+      "name": "ISC2 CC (Certified in Cybersecurity)",
+      "vendor": "ISC2",
+      "url": "https://www.isc2.org/certifications/cc",
+      "priceEur": 180,
+      "level": 1,
+      "prepWeeks": 4,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.6,
+        "cloud": 0,
+        "network": 0.2,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.6
+      },
+      "next": [
+        "comptia-security-plus",
+        "cissp"
+      ],
+      "note": "Le programme d'examen gratuit « One Million Certified » a fermé aux nouvelles inscriptions en 2026 (à confirmer sur le site d'ISC2).",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "cisco-intro-cyber",
+      "name": "Cisco Introduction to Cybersecurity (badge)",
+      "vendor": "Cisco Networking Academy",
+      "url": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+      "priceEur": 0,
+      "level": 1,
+      "prepWeeks": 2,
+      "exam": {
+        "format": "qcm",
+        "hours": 0
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.6,
+        "cloud": 0,
+        "network": 0.4,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.3
+      },
+      "next": [
+        "ccna",
+        "isc2-cc"
+      ],
+      "note": "Cours en ligne gratuit avec badge.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://www.netacad.com/courses/introduction-to-cybersecurity",
+        "official": "Gratuit"
+      }
+    },
+    {
+      "id": "cissp",
+      "name": "CISSP",
+      "vendor": "ISC2",
+      "url": "https://www.isc2.org/certifications/cissp",
+      "priceEur": 720,
+      "level": 4,
+      "prepWeeks": 16,
+      "exam": {
+        "format": "qcm",
+        "hours": 3
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.5,
+        "cloud": 0,
+        "network": 0.2,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 1
+      },
+      "next": [],
+      "note": "Exige 5 ans d'expérience (sinon statut « Associate »).",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "cism",
+      "name": "CISM",
+      "vendor": "ISACA",
+      "url": "https://www.isaca.org/credentialing/cism",
+      "priceEur": 685,
+      "level": 4,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "qcm",
+        "hours": 4
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.3,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 1
+      },
+      "next": [],
+      "note": "Exige 5 ans d'expérience pour la certification complète.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://www.isaca.org/credentialing/cism",
+        "official": "760 USD (575 USD pour les membres ISACA)"
+      }
+    },
+    {
+      "id": "cisa",
+      "name": "CISA",
+      "vendor": "ISACA",
+      "url": "https://www.isaca.org/credentialing/cisa",
+      "priceEur": 685,
+      "level": 4,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "qcm",
+        "hours": 4
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0.2,
+        "governance": 1
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://www.isaca.org/credentialing/cisa",
+        "official": "760 USD (575 USD pour les membres ISACA)"
+      }
+    },
+    {
+      "id": "iso27001-li",
+      "name": "ISO/IEC 27001 Lead Implementer",
+      "vendor": "PECB",
+      "url": "https://pecb.com/fr/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-implementer",
+      "priceEur": 1500,
+      "level": 3,
+      "prepWeeks": 2,
+      "exam": {
+        "format": "qcm",
+        "hours": 3
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.2,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 1
+      },
+      "next": [
+        "iso27001-la",
+        "cissp"
+      ],
+      "note": "Souvent vendu avec 5 jours de formation (prix du pack).",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "iso27001-la",
+      "name": "ISO/IEC 27001 Lead Auditor",
+      "vendor": "PECB",
+      "url": "https://pecb.com/fr/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-auditor",
+      "priceEur": 1500,
+      "level": 3,
+      "prepWeeks": 2,
+      "exam": {
+        "format": "qcm",
+        "hours": 3
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 1
+      },
+      "next": [
+        "cisa"
+      ],
+      "note": "Souvent vendu avec 5 jours de formation (prix du pack).",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "itil4-foundation",
+      "name": "ITIL 4 Foundation",
+      "vendor": "PeopleCert / Axelos",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1",
+      "priceEur": 400,
+      "level": 1,
+      "prepWeeks": 3,
+      "exam": {
+        "format": "qcm",
+        "hours": 1
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0.3,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.9
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "psm-1",
+      "name": "Professional Scrum Master I",
+      "vendor": "Scrum.org",
+      "url": "https://www.scrum.org/assessments/professional-scrum-master-i-certification",
+      "priceEur": 180,
+      "level": 1,
+      "prepWeeks": 3,
+      "exam": {
+        "format": "qcm",
+        "hours": 1
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0.5,
+        "data": 0,
+        "governance": 0.6
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://www.scrum.org/assessments/professional-scrum-master-i-certification",
+        "official": "200 USD par tentative"
+      }
+    },
+    {
+      "id": "pmp",
+      "name": "PMP (Project Management Professional)",
+      "vendor": "PMI",
+      "url": "https://www.pmi.org/certifications/project-management-pmp",
+      "priceEur": 550,
+      "level": 3,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "qcm",
+        "hours": 4
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 1
+      },
+      "next": [],
+      "note": "Exige de l'expérience en gestion de projet + 35 h de formation.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "prince2-foundation",
+      "name": "PRINCE2 Foundation",
+      "vendor": "PeopleCert / Axelos",
+      "url": "https://www.peoplecert.org/browse-certifications/project-programme-and-portfolio-management/PRINCE2-Project-Management-2",
+      "priceEur": 400,
+      "level": 1,
+      "prepWeeks": 3,
+      "exam": {
+        "format": "qcm",
+        "hours": 1
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.9
+      },
+      "next": [
+        "pmp"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "aws-ccp",
+      "name": "AWS Certified Cloud Practitioner",
+      "vendor": "AWS",
+      "url": "https://aws.amazon.com/fr/certification/certified-cloud-practitioner/",
+      "priceEur": 90,
+      "level": 1,
+      "prepWeeks": 3,
+      "exam": {
+        "format": "qcm",
+        "hours": 1.5
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 1,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.2
+      },
+      "next": [
+        "aws-saa",
+        "aws-developer"
+      ],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://aws.amazon.com/fr/certification/certified-cloud-practitioner/",
+        "official": "100 USD"
+      }
+    },
+    {
+      "id": "aws-saa",
+      "name": "AWS Solutions Architect – Associate",
+      "vendor": "AWS",
+      "url": "https://aws.amazon.com/fr/certification/certified-solutions-architect-associate/",
+      "priceEur": 135,
+      "level": 2,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2.2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 1,
+        "network": 0.3,
+        "sysadmin": 0.3,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "aws-sap",
+        "aws-security-specialty"
+      ],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://aws.amazon.com/fr/certification/certified-solutions-architect-associate/",
+        "official": "150 USD"
+      }
+    },
+    {
+      "id": "aws-developer",
+      "name": "AWS Developer – Associate",
+      "vendor": "AWS",
+      "url": "https://aws.amazon.com/fr/certification/certified-developer-associate/",
+      "priceEur": 135,
+      "level": 2,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2.2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0.8,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0.7,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "aws-sap"
+      ],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://aws.amazon.com/fr/certification/certified-developer-associate/",
+        "official": "150 USD"
+      }
+    },
+    {
+      "id": "aws-sap",
+      "name": "AWS Solutions Architect – Professional",
+      "vendor": "AWS",
+      "url": "https://aws.amazon.com/fr/certification/certified-solutions-architect-professional/",
+      "priceEur": 270,
+      "level": 4,
+      "prepWeeks": 16,
+      "exam": {
+        "format": "qcm",
+        "hours": 3
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 1,
+        "network": 0.3,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://aws.amazon.com/fr/certification/certified-solutions-architect-professional/",
+        "official": "300 USD"
+      }
+    },
+    {
+      "id": "aws-security-specialty",
+      "name": "AWS Security – Specialty",
+      "vendor": "AWS",
+      "url": "https://aws.amazon.com/fr/certification/certified-security-specialty/",
+      "priceEur": 270,
+      "level": 4,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "qcm",
+        "hours": 2.8
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.7,
+        "cloud": 0.8,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.2
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://aws.amazon.com/fr/certification/certified-security-specialty/",
+        "official": "300 USD"
+      }
+    },
+    {
+      "id": "az-900",
+      "name": "Microsoft AZ-900 (Azure Fundamentals)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/azure-fundamentals/",
+      "priceEur": 76,
+      "level": 1,
+      "prepWeeks": 2,
+      "exam": {
+        "format": "qcm",
+        "hours": 1
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 1,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "az-104",
+        "dp-900"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "az-104",
+      "name": "Microsoft AZ-104 (Azure Administrator)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/azure-administrator/",
+      "priceEur": 126,
+      "level": 2,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "mixte",
+        "hours": 2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 1,
+        "network": 0.3,
+        "sysadmin": 0.6,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "az-305",
+        "az-500"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "az-305",
+      "name": "Microsoft AZ-305 (Azure Solutions Architect Expert)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/azure-solutions-architect/",
+      "priceEur": 126,
+      "level": 4,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 1,
+        "network": 0.2,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.2
+      },
+      "next": [],
+      "note": "Nécessite aussi l'AZ-104.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "az-500",
+      "name": "Microsoft AZ-500 (Azure Security Engineer)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/azure-security-engineer/",
+      "priceEur": 126,
+      "level": 3,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "mixte",
+        "hours": 2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.7,
+        "cloud": 0.8,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "az-400",
+      "name": "Microsoft AZ-400 (DevOps Engineer Expert)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/devops-engineer/",
+      "priceEur": 126,
+      "level": 3,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0.7,
+        "network": 0,
+        "sysadmin": 0.4,
+        "dev": 0.7,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [],
+      "note": "Nécessite aussi l'AZ-104 ou l'AZ-204.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "gcp-cdl",
+      "name": "Google Cloud Digital Leader",
+      "vendor": "Google Cloud",
+      "url": "https://cloud.google.com/learn/certification/cloud-digital-leader",
+      "priceEur": 90,
+      "level": 1,
+      "prepWeeks": 3,
+      "exam": {
+        "format": "qcm",
+        "hours": 1.5
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 1,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.3
+      },
+      "next": [
+        "gcp-ace"
+      ],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://cloud.google.com/learn/certification/cloud-digital-leader",
+        "official": "99 USD hors taxes"
+      }
+    },
+    {
+      "id": "gcp-ace",
+      "name": "Google Associate Cloud Engineer",
+      "vendor": "Google Cloud",
+      "url": "https://cloud.google.com/learn/certification/cloud-engineer",
+      "priceEur": 110,
+      "level": 2,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 1,
+        "network": 0,
+        "sysadmin": 0.4,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "gcp-pca"
+      ],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://cloud.google.com/learn/certification/cloud-engineer",
+        "official": "125 USD hors taxes"
+      }
+    },
+    {
+      "id": "gcp-pca",
+      "name": "Google Professional Cloud Architect",
+      "vendor": "Google Cloud",
+      "url": "https://cloud.google.com/learn/certification/cloud-architect",
+      "priceEur": 180,
+      "level": 4,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 1,
+        "network": 0.2,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0.2
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://cloud.google.com/learn/certification/cloud-architect",
+        "official": "200 USD hors taxes"
+      }
+    },
+    {
+      "id": "cka",
+      "name": "CKA (Certified Kubernetes Administrator)",
+      "vendor": "Linux Foundation / CNCF",
+      "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+      "priceEur": 400,
+      "level": 3,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "pratique",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0.7,
+        "network": 0.2,
+        "sysadmin": 0.9,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "cks"
+      ],
+      "note": "Deux tentatives incluses.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://training.linuxfoundation.org/certification/certified-kubernetes-administrator-cka/",
+        "official": "445 USD"
+      }
+    },
+    {
+      "id": "ckad",
+      "name": "CKAD (Certified Kubernetes Application Developer)",
+      "vendor": "Linux Foundation / CNCF",
+      "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/",
+      "priceEur": 400,
+      "level": 3,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "pratique",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0.7,
+        "network": 0,
+        "sysadmin": 0.3,
+        "dev": 0.7,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "cka"
+      ],
+      "note": "Deux tentatives incluses.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://training.linuxfoundation.org/certification/certified-kubernetes-application-developer-ckad/",
+        "official": "445 USD"
+      }
+    },
+    {
+      "id": "cks",
+      "name": "CKS (Certified Kubernetes Security Specialist)",
+      "vendor": "Linux Foundation / CNCF",
+      "url": "https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/",
+      "priceEur": 400,
+      "level": 4,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "pratique",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.7,
+        "cloud": 0.6,
+        "network": 0,
+        "sysadmin": 0.6,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [],
+      "note": "Nécessite le CKA.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://training.linuxfoundation.org/certification/certified-kubernetes-security-specialist/",
+        "official": "445 USD"
+      }
+    },
+    {
+      "id": "terraform-associate",
+      "name": "HashiCorp Terraform Associate",
+      "vendor": "HashiCorp",
+      "url": "https://developer.hashicorp.com/certifications/infrastructure-automation",
+      "priceEur": 65,
+      "level": 2,
+      "prepWeeks": 4,
+      "exam": {
+        "format": "qcm",
+        "hours": 1
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0.8,
+        "network": 0,
+        "sysadmin": 0.4,
+        "dev": 0.5,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "cka"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "ccna",
+      "name": "Cisco CCNA",
+      "vendor": "Cisco",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/index.html",
+      "priceEur": 270,
+      "level": 2,
+      "prepWeeks": 16,
+      "exam": {
+        "format": "mixte",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 1,
+        "sysadmin": 0.2,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "ccnp-enterprise"
+      ],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccna/exams-and-training.html",
+        "official": "300 USD"
+      }
+    },
+    {
+      "id": "ccnp-enterprise",
+      "name": "Cisco CCNP Enterprise",
+      "vendor": "Cisco",
+      "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/index.html",
+      "priceEur": 650,
+      "level": 4,
+      "prepWeeks": 24,
+      "exam": {
+        "format": "mixte",
+        "hours": 4
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 1,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [],
+      "note": "Deux examens (tronc commun + spécialité).",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "rhcsa",
+      "name": "RHCSA (Red Hat Certified System Administrator)",
+      "vendor": "Red Hat",
+      "url": "https://www.redhat.com/fr/services/certification/rhcsa",
+      "priceEur": 450,
+      "level": 2,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "pratique",
+        "hours": 3
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0.2,
+        "sysadmin": 1,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "rhce"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "rhce",
+      "name": "RHCE (Red Hat Certified Engineer)",
+      "vendor": "Red Hat",
+      "url": "https://www.redhat.com/fr/services/certification/rhce",
+      "priceEur": 450,
+      "level": 3,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "pratique",
+        "hours": 4
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 1,
+        "dev": 0.4,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [],
+      "note": "Nécessite le RHCSA ; centré sur Ansible.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "lpic-1",
+      "name": "LPIC-1",
+      "vendor": "Linux Professional Institute",
+      "url": "https://www.lpi.org/our-certifications/lpic-1-overview/",
+      "priceEur": 400,
+      "level": 2,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "qcm",
+        "hours": 3
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 1,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "rhcsa"
+      ],
+      "note": "Deux examens (101 et 102).",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "pcep",
+      "name": "PCEP (Certified Entry-Level Python Programmer)",
+      "vendor": "Python Institute",
+      "url": "https://pythoninstitute.org/pcep",
+      "priceEur": 55,
+      "level": 1,
+      "prepWeeks": 4,
+      "exam": {
+        "format": "qcm",
+        "hours": 0.75
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 1,
+        "data": 0.3,
+        "governance": 0
+      },
+      "next": [
+        "pcap"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "pcap",
+      "name": "PCAP (Certified Associate Python Programmer)",
+      "vendor": "Python Institute",
+      "url": "https://pythoninstitute.org/pcap",
+      "priceEur": 275,
+      "level": 2,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 1.1
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 1,
+        "data": 0.3,
+        "governance": 0
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "oracle-java-se",
+      "name": "Oracle Certified Professional Java SE",
+      "vendor": "Oracle",
+      "url": "https://education.oracle.com/java-se-21-developer-professional/pexam_1Z0-830",
+      "priceEur": 230,
+      "level": 3,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 1,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "github-foundations",
+      "name": "GitHub Foundations",
+      "vendor": "GitHub",
+      "url": "https://resources.github.com/learn/certifications/",
+      "priceEur": 90,
+      "level": 1,
+      "prepWeeks": 2,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0.2,
+        "dev": 0.8,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "az-400"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "dp-900",
+      "name": "Microsoft DP-900 (Azure Data Fundamentals)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/azure-data-fundamentals/",
+      "priceEur": 76,
+      "level": 1,
+      "prepWeeks": 2,
+      "exam": {
+        "format": "qcm",
+        "hours": 1
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0.5,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 1,
+        "governance": 0
+      },
+      "next": [
+        "pl-300",
+        "dp-700"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "pl-300",
+      "name": "Microsoft PL-300 (Power BI Data Analyst)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/data-analyst-associate/",
+      "priceEur": 126,
+      "level": 2,
+      "prepWeeks": 6,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 1,
+        "governance": 0
+      },
+      "next": [
+        "dp-700"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "dp-700",
+      "name": "Microsoft DP-700 (Fabric Data Engineer)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/fabric-data-engineer-associate/",
+      "priceEur": 126,
+      "level": 3,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0.5,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0.3,
+        "data": 1,
+        "governance": 0
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "google-data-analytics",
+      "name": "Google Data Analytics (certificat Coursera)",
+      "vendor": "Google / Coursera",
+      "url": "https://www.coursera.org/professional-certificates/google-data-analytics",
+      "priceEur": 175,
+      "level": 1,
+      "prepWeeks": 16,
+      "exam": {
+        "format": "qcm",
+        "hours": 0
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 1,
+        "governance": 0
+      },
+      "next": [
+        "pl-300",
+        "tableau-specialist"
+      ],
+      "note": "Abonnement Coursera : 49 USD par mois aux États-Unis et au Canada selon le site officiel (consulté le 13/12/2026). Le total affiché suppose environ 4 mois : il dépend de ta vitesse.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "tableau-specialist",
+      "name": "Tableau Desktop Specialist",
+      "vendor": "Salesforce / Tableau",
+      "url": "https://www.salesforce.com/fr/learning/certification/tableau/",
+      "priceEur": 95,
+      "level": 1,
+      "prepWeeks": 3,
+      "exam": {
+        "format": "qcm",
+        "hours": 1
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0,
+        "data": 1,
+        "governance": 0
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "databricks-de-associate",
+      "name": "Databricks Data Engineer Associate",
+      "vendor": "Databricks",
+      "url": "https://www.databricks.com/learn/certification/data-engineer-associate",
+      "priceEur": 180,
+      "level": 2,
+      "prepWeeks": 6,
+      "exam": {
+        "format": "qcm",
+        "hours": 1.5
+      },
+      "languages": [
+        "en"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0,
+        "cloud": 0.4,
+        "network": 0,
+        "sysadmin": 0,
+        "dev": 0.5,
+        "data": 0.9,
+        "governance": 0
+      },
+      "next": [],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-13",
+        "source": "https://www.databricks.com/learn/certification/data-engineer-associate",
+        "official": "200 USD"
+      }
+    },
+    {
+      "id": "google-cybersecurity",
+      "name": "Google Cybersecurity (certificat Coursera)",
+      "vendor": "Google / Coursera",
+      "url": "https://www.coursera.org/professional-certificates/google-cybersecurity",
+      "priceEur": 175,
+      "level": 1,
+      "prepWeeks": 16,
+      "exam": {
+        "format": "qcm",
+        "hours": 0
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "axes": {
+        "offensive": 0,
+        "defensive": 0.8,
+        "cloud": 0,
+        "network": 0.3,
+        "sysadmin": 0.2,
+        "dev": 0,
+        "data": 0,
+        "governance": 0
+      },
+      "next": [
+        "comptia-security-plus",
+        "btl1"
+      ],
+      "note": "Abonnement Coursera : 49 USD par mois aux États-Unis et au Canada selon le site officiel (consulté le 13/12/2026). Le total affiché suppose environ 4 mois : il dépend de ta vitesse.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    }
+  ]
+}
