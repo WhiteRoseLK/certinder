@@ -2,7 +2,7 @@
 
 Quiz fun pour trouver la certification IT faite pour toi : un quiz adaptatif (15 à 30 questions tirées d'une banque de 83, plus longues quand ton profil est flou), un radar de ton profil et ton top 3 des certifications (prix, difficulté, parcours conseillé). Site statique, sans compte ni backend.
 
-**En ligne : https://whiteroselk.github.io/certinder/**
+**En ligne : https://whiterose.fr/certinder/** (https://whiteroselk.github.io/certinder/ y redirige)
 
 ## Lancer en local
 
