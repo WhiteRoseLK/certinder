@@ -151,6 +151,5 @@ export function createQuiz(questions, jobs) {
         return next(prefix)?.id === x.q || next(prefix, { finishNow: true })?.id === x.q;
       });
     },
-
   };
 }
