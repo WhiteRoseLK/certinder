@@ -1,9 +1,9 @@
 import { el } from './dom.js';
 import { drawCard } from './share.js';
 import { FORMAT_LABELS, difficulty, languages, price } from './format.js';
-import { createQuiz } from './adaptive.js';
+import { UNSURE, createQuiz } from './adaptive.js';
 import { decodeAnswers, encodeAnswers } from './link.js';
-import { firstPicks, pathFor } from './paths.js';
+import { firstPicks, pathFor, startStage } from './paths.js';
 
 const app = document.getElementById('app');
 let data;
@@ -80,7 +80,7 @@ function gauge(q) {
 
 /** Texte de la question ; celle sur l'expérience nomme le métier trouvé. */
 function questionText(q) {
-  return q.text.replace('{metier}', quiz.ranking(answers)[0].job.of);
+  return q.text.replace('{metier}', () => quiz.ranking(answers)[0].job.of);
 }
 
 function renderQuestion(q) {
@@ -205,7 +205,7 @@ function renderResult(givenAnswers) {
         el('h2', { tabindex: '-1', 'data-autofocus': true }, 'Ton métier : ', el('span', { class: 'accent' }, job.name)),
         el('p', { class: 'job-summary' }, job.summary),
         el('p', { class: 'job-certainty' }, `Certitude : ${percent(p)}`),
-        p < 0.5 ? el('p', { class: 'job-summary' }, 'Tes réponses partent dans plusieurs directions : refais le quiz en pensant à ton quotidien idéal pour affiner.') : null,
+        p < UNSURE ? el('p', { class: 'job-hint' }, 'Tes réponses partent dans plusieurs directions : refais le quiz en pensant à ton quotidien idéal pour affiner.') : null,
         alternative
           ? el(
               'div',
@@ -227,7 +227,7 @@ function renderResult(givenAnswers) {
         'div',
         { class: 'result-picks' },
         el('h2', {}, 'Ton parcours de certifications'),
-        path.filter((step) => step.picks.length).map((step) => stageSection(step, step.stage === (stage ?? 'debutant'))),
+        path.filter((step) => step.picks.length).map((step) => stageSection(step, step.stage === startStage(stage))),
         el('p', { class: 'disclaimer' }, data.certsData.pricesDisclaimer),
       ),
     ),

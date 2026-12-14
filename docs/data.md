@@ -64,7 +64,7 @@ Il existe trois sortes de questions (`kind`) :
 2. **Question suivante** : parmi les questions métier pas encore posées, celle qui apporte le plus d'information, c'est-à-dire qui fait le plus baisser, en moyenne, l'entropie de la distribution des métiers. Une égalité est départagée par l'ordre de la banque, donc le quiz est déterministe.
 3. **Arrêt de la recherche du métier.** Elle s'arrête après au moins 12 questions métier, dès que le métier n°1 atteint 90 % de probabilité. Elle s'arrête au plus tard à 20 questions métier, ou plus tôt s'il n'en reste plus. À partir de 6 questions métier, le bouton « Passer aux dernières questions » permet d'abréger.
 4. **Dernières questions** : la spécialité, si le métier trouvé en a une, puis l'expérience.
-5. **Résultat** : le métier n°1 et sa certitude. Un 2e métier au-dessus de 15 % est affiché comme alternative proche. Vient ensuite le parcours en trois étapes, filtré par la spécialité ; l'étape qui correspond à l'expérience est marquée « Commence ici ». Le prix est affiché mais n'entre jamais dans le calcul, et il n'y a ni contrainte de temps, ni de format, ni de langue.
+5. **Résultat** : le métier n°1 et sa certitude. Un 2e métier au-dessus de 15 % est affiché comme alternative proche. Sous 50 % de certitude (`UNSURE`), le résultat invite à refaire le quiz. Vient ensuite le parcours en trois étapes, filtré par la spécialité ; l'étape qui correspond à l'expérience est marquée « Commence ici ». Le prix est affiché mais n'entre jamais dans le calcul, et il n'y a ni contrainte de temps, ni de format, ni de langue.
 6. La jauge affiche la certitude sur le métier n°1 rapportée à 90 %. Elle plafonne à 95 % tant que la recherche ne peut pas s'arrêter.
 
 ### Calibrage (simulation)
@@ -75,7 +75,7 @@ Il existe trois sortes de questions (`kind`) :
 |---|---|---|
 | 1 100 joueurs cohérents (50 par métier) | 100 % en n°1 | min 13, médiane 13, max 14 |
 | 1 100 joueurs bruités (20 % de hasard) | 99,2 % en n°1, 99,4 % dans le top 2 | min 13, médiane 13, p90 14, max 22 |
-| 200 joueurs au hasard (profils incohérents) | sans objet ; alternative affichée dans 37,5 % des cas | min 13, médiane 21, max 22 |
+| 200 joueurs au hasard (profils incohérents) | sans objet ; alternative affichée dans 38,5 % des cas | min 13, médiane 21, max 22 |
 
 Un minimum de 10 questions métier donnait une médiane de 11 questions pour les profils cohérents, sans meilleure précision. Le minimum de 12 évite un quiz trop court, avec le même taux de réussite. Les profils flous continuent jusqu'au maximum : c'est voulu, leurs réponses ne désignent aucun métier.
 

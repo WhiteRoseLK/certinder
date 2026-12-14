@@ -7,6 +7,7 @@ export const MIN_JOB_QUESTIONS = 12; // pas d'arrêt automatique avant
 export const MAX_JOB_QUESTIONS = 20; // arrêt forcé, si le métier reste flou
 export const EARLY_FINISH = 6; // « Passer aux dernières questions » proposé à partir de là
 export const ALTERNATIVE_MIN = 0.15; // un 2e métier au-dessus de ce seuil est affiché comme alternative
+export const UNSURE = 0.5; // sous cette certitude, le résultat invite à refaire le quiz
 
 /**
  * Vraisemblance de la réponse `a` à la question `q` pour le métier `job`. Les réponses qui citent le
@@ -28,7 +29,6 @@ export function createQuiz(questions, jobs) {
   const jobQuestions = questions.filter((q) => q.kind === 'job');
   const levelQuestion = questions.find((q) => q.kind === 'level');
   const jobIds = jobs.map((j) => j.id);
-  const jobsById = new Map(jobs.map((j) => [j.id, j]));
 
   const jobAnswers = (answers) => answers.filter((x) => byId.get(x.q)?.kind === 'job');
 
@@ -152,6 +152,5 @@ export function createQuiz(questions, jobs) {
       });
     },
 
-    jobOf: (id) => jobsById.get(id),
   };
 }

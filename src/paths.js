@@ -17,7 +17,10 @@ export function pathFor(job, specialty, certsById) {
   }));
 }
 
-/** Certifs à viser en premier : celles de l'étape de départ (débutant si l'étape est inconnue). */
+/** Étape où commence le parcours : celle de l'expérience déclarée, débutant si elle est inconnue. */
+export const startStage = (stage) => stage ?? 'debutant';
+
+/** Certifs à viser en premier : celles de l'étape de départ. */
 export function firstPicks(path, stage) {
-  return path.find((s) => s.stage === (stage ?? 'debutant')).picks;
+  return path.find((s) => s.stage === startStage(stage)).picks;
 }

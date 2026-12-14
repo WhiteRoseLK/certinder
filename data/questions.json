@@ -237,7 +237,7 @@
   {
     "id": "ventes",
     "kind": "job",
-    "text": "Que fais-tu des données de ventes de l’entreprise ?",
+    "text": "Avec les données de ventes de l’entreprise, de quoi t’occupes-tu ?",
     "answers": [
       {
         "emoji": "🔁",
@@ -362,7 +362,7 @@
       },
       {
         "emoji": "🐛",
-        "label": "Je corrige le bug dans la page de connexion de l’application",
+        "label": "Je cherche dans le code de l’application pourquoi la connexion échoue",
         "jobs": [
           "developer"
         ]
@@ -613,7 +613,8 @@
         "emoji": "☁️",
         "label": "Relier le réseau de l’entreprise à son cloud",
         "jobs": [
-          "cloud"
+          "cloud",
+          "network"
         ]
       },
       {
@@ -1653,14 +1654,15 @@
   {
     "id": "pression",
     "kind": "job",
-    "text": "Quelle situation tendue préfères-tu gérer ?",
+    "text": "Quelle urgence aimerais-tu savoir gérer dans ton futur poste ?",
     "answers": [
       {
         "emoji": "🚨",
         "label": "Une alerte critique à 3 h du matin pendant l’astreinte",
         "jobs": [
           "soc-analyst",
-          "devops"
+          "devops",
+          "sysadmin"
         ]
       },
       {
