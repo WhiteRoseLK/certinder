@@ -1,162 +1,8 @@
 [
   {
-    "id": "film",
-    "text": "Dans un film de hackers, tu joues qui ?",
-    "answers": [
-      {
-        "label": "Celui qui tape vite sur un clavier vert fluo",
-        "emoji": "🕶️",
-        "effects": {
-          "axes": {
-            "offensive": 3
-          }
-        }
-      },
-      {
-        "label": "Celle qui détecte l'intrus et coupe le câble",
-        "emoji": "🛡️",
-        "effects": {
-          "axes": {
-            "defensive": 3
-          }
-        }
-      },
-      {
-        "label": "L'ingé réseau qui sait où passent les paquets",
-        "emoji": "📡",
-        "effects": {
-          "axes": {
-            "network": 3
-          }
-        }
-      },
-      {
-        "label": "La personne qui a écrit le logiciel que tout le monde pirate",
-        "emoji": "💻",
-        "effects": {
-          "axes": {
-            "dev": 3
-          }
-        }
-      },
-      {
-        "label": "L'avocat·e qui explique que tout ça est illégal",
-        "emoji": "⚖️",
-        "effects": {
-          "axes": {
-            "governance": 3
-          }
-        }
-      }
-    ]
-  },
-  {
-    "id": "vendredi",
-    "text": "Vendredi, 17 h 58. La prod tombe. Tu fais quoi ?",
-    "answers": [
-      {
-        "label": "Je SSH sur le serveur, j'ai déjà la main sur les logs",
-        "emoji": "🖥️",
-        "effects": {
-          "axes": {
-            "sysadmin": 3,
-            "defensive": 1
-          }
-        }
-      },
-      {
-        "label": "Je cherche qui (ou quoi) est entré par effraction",
-        "emoji": "🔍",
-        "effects": {
-          "axes": {
-            "defensive": 3,
-            "offensive": 1
-          }
-        }
-      },
-      {
-        "label": "Je redéploie tout sur une autre région cloud",
-        "emoji": "☁️",
-        "effects": {
-          "axes": {
-            "cloud": 3
-          }
-        }
-      },
-      {
-        "label": "J'ouvre un ticket, je préviens le client, je rédige le post-mortem",
-        "emoji": "📋",
-        "effects": {
-          "axes": {
-            "governance": 3
-          }
-        }
-      },
-      {
-        "label": "Je fais un `git blame` en serrant les dents",
-        "emoji": "😤",
-        "effects": {
-          "axes": {
-            "dev": 3
-          }
-        }
-      }
-    ]
-  },
-  {
-    "id": "jouet",
-    "text": "On t'offre un jouet. Lequel te fait briller les yeux ?",
-    "answers": [
-      {
-        "label": "Un kit de crochetage",
-        "emoji": "🔓",
-        "effects": {
-          "axes": {
-            "offensive": 3
-          }
-        }
-      },
-      {
-        "label": "Un Raspberry Pi et une pile de câbles",
-        "emoji": "🍓",
-        "effects": {
-          "axes": {
-            "sysadmin": 2,
-            "network": 2
-          }
-        }
-      },
-      {
-        "label": "Un tableur de 200 000 lignes à faire parler",
-        "emoji": "📊",
-        "effects": {
-          "axes": {
-            "data": 3
-          }
-        }
-      },
-      {
-        "label": "Des crédits cloud illimités (pour une fois)",
-        "emoji": "💳",
-        "effects": {
-          "axes": {
-            "cloud": 3
-          }
-        }
-      },
-      {
-        "label": "Un joli classeur pour ranger les procédures",
-        "emoji": "🗂️",
-        "effects": {
-          "axes": {
-            "governance": 3
-          }
-        }
-      }
-    ]
-  },
-  {
-    "id": "vibe",
+    "id": "verbe",
+    "phase": "general",
+    "domain": "axes",
     "text": "Le verbe qui te fait vibrer ?",
     "answers": [
       {
@@ -178,6 +24,15 @@
         }
       },
       {
+        "label": "Connecter",
+        "emoji": "🔌",
+        "effects": {
+          "axes": {
+            "network": 3
+          }
+        }
+      },
+      {
         "label": "Construire",
         "emoji": "🏗️",
         "effects": {
@@ -193,7 +48,6 @@
         "effects": {
           "axes": {
             "sysadmin": 2,
-            "dev": 1,
             "cloud": 1
           }
         }
@@ -219,192 +73,9 @@
     ]
   },
   {
-    "id": "interlocuteur",
-    "text": "Tu préfères passer ta journée à parler avec…",
-    "answers": [
-      {
-        "label": "Des machines. Elles ne font pas de réunions",
-        "emoji": "🤖",
-        "effects": {
-          "axes": {
-            "sysadmin": 2,
-            "network": 1
-          }
-        }
-      },
-      {
-        "label": "Des gens, pour leur expliquer les risques",
-        "emoji": "🗣️",
-        "effects": {
-          "axes": {
-            "governance": 2,
-            "defensive": 1
-          }
-        }
-      },
-      {
-        "label": "Des graphiques qui racontent une histoire",
-        "emoji": "📈",
-        "effects": {
-          "axes": {
-            "data": 3
-          }
-        }
-      },
-      {
-        "label": "Un compilateur grincheux",
-        "emoji": "🧑‍💻",
-        "effects": {
-          "axes": {
-            "dev": 3
-          }
-        }
-      }
-    ]
-  },
-  {
-    "id": "terminal",
-    "text": "Ton rapport au terminal ?",
-    "answers": [
-      {
-        "label": "C'est ma maison, j'y ai mis des plantes",
-        "emoji": "🌿",
-        "effects": {
-          "axes": {
-            "sysadmin": 3,
-            "offensive": 1
-          }
-        }
-      },
-      {
-        "label": "On se croise, on se salue poliment",
-        "emoji": "🙂",
-        "effects": {
-          "axes": {
-            "cloud": 1,
-            "dev": 1
-          }
-        }
-      },
-      {
-        "label": "Je préfère cliquer, merci",
-        "emoji": "🖱️",
-        "effects": {
-          "axes": {
-            "governance": 2,
-            "data": 1
-          }
-        }
-      },
-      {
-        "label": "Je l'utilise surtout pour rentrer chez les autres",
-        "emoji": "🚪",
-        "effects": {
-          "axes": {
-            "offensive": 3
-          }
-        }
-      }
-    ]
-  },
-  {
-    "id": "cloud",
-    "text": "Le cloud, pour toi, c'est…",
-    "answers": [
-      {
-        "label": "L'avenir, et j'y ai déjà un pied (et une carte bancaire)",
-        "emoji": "🚀",
-        "effects": {
-          "axes": {
-            "cloud": 3
-          }
-        }
-      },
-      {
-        "label": "L'ordinateur de quelqu'un d'autre",
-        "emoji": "🙃",
-        "effects": {
-          "axes": {
-            "sysadmin": 2,
-            "network": 1
-          }
-        }
-      },
-      {
-        "label": "Une surface d'attaque géante",
-        "emoji": "🎯",
-        "effects": {
-          "axes": {
-            "offensive": 2,
-            "defensive": 1
-          }
-        }
-      },
-      {
-        "label": "Un endroit où ranger mes données pour les analyser",
-        "emoji": "🗄️",
-        "effects": {
-          "axes": {
-            "data": 2,
-            "cloud": 1
-          }
-        }
-      }
-    ]
-  },
-  {
-    "id": "code",
-    "text": "Le code que tu écris pour le plaisir, c'est…",
-    "answers": [
-      {
-        "label": "Des scripts d'exploitation et des payloads",
-        "emoji": "🧨",
-        "effects": {
-          "axes": {
-            "offensive": 3
-          }
-        }
-      },
-      {
-        "label": "Des scripts Bash/Ansible pour ne plus jamais refaire un truc à la main",
-        "emoji": "⚙️",
-        "effects": {
-          "axes": {
-            "sysadmin": 3
-          }
-        }
-      },
-      {
-        "label": "Des applis, des API, des side projects jamais finis",
-        "emoji": "🛠️",
-        "effects": {
-          "axes": {
-            "dev": 3
-          }
-        }
-      },
-      {
-        "label": "Du SQL et des notebooks",
-        "emoji": "🐍",
-        "effects": {
-          "axes": {
-            "data": 3
-          }
-        }
-      },
-      {
-        "label": "Du code ? Je préfère écrire des politiques de sécurité",
-        "emoji": "✍️",
-        "effects": {
-          "axes": {
-            "governance": 3
-          }
-        }
-      }
-    ]
-  },
-  {
     "id": "mission",
+    "phase": "general",
+    "domain": "axes",
     "text": "Ta mission de rêve ?",
     "answers": [
       {
@@ -426,21 +97,38 @@
         }
       },
       {
-        "label": "Migrer une boîte entière vers Kubernetes",
-        "emoji": "☸️",
+        "label": "Migrer une boîte entière vers le cloud",
+        "emoji": "☁️",
         "effects": {
           "axes": {
-            "cloud": 2,
-            "sysadmin": 2
+            "cloud": 3
           }
         }
       },
       {
         "label": "Monter un réseau d'entreprise qui ne tombe jamais",
-        "emoji": "🔌",
+        "emoji": "📡",
         "effects": {
           "axes": {
             "network": 3
+          }
+        }
+      },
+      {
+        "label": "Garder 200 serveurs en vie et à jour",
+        "emoji": "🖥️",
+        "effects": {
+          "axes": {
+            "sysadmin": 3
+          }
+        }
+      },
+      {
+        "label": "Livrer une appli utilisée par des milliers de gens",
+        "emoji": "🚀",
+        "effects": {
+          "axes": {
+            "dev": 3
           }
         }
       },
@@ -465,7 +153,138 @@
     ]
   },
   {
+    "id": "vendredi",
+    "phase": "general",
+    "domain": "axes",
+    "text": "Vendredi, 17 h 58. La prod tombe. Tu fais quoi ?",
+    "answers": [
+      {
+        "label": "Je SSH sur le serveur, j'ai déjà la main sur les logs",
+        "emoji": "🖥️",
+        "effects": {
+          "axes": {
+            "sysadmin": 2,
+            "network": 1
+          }
+        }
+      },
+      {
+        "label": "Je cherche qui (ou quoi) est entré par effraction",
+        "emoji": "🔍",
+        "effects": {
+          "axes": {
+            "defensive": 2,
+            "offensive": 1
+          }
+        }
+      },
+      {
+        "label": "Je bascule tout sur une autre région cloud",
+        "emoji": "☁️",
+        "effects": {
+          "axes": {
+            "cloud": 3
+          }
+        }
+      },
+      {
+        "label": "Je fais un git blame en serrant les dents",
+        "emoji": "😤",
+        "effects": {
+          "axes": {
+            "dev": 3
+          }
+        }
+      },
+      {
+        "label": "J'ouvre les graphes de monitoring pour comprendre",
+        "emoji": "📈",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "sysadmin": 1
+          }
+        }
+      },
+      {
+        "label": "Je préviens le client et je rédige le post-mortem",
+        "emoji": "📋",
+        "effects": {
+          "axes": {
+            "governance": 3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "jouet",
+    "phase": "general",
+    "domain": "axes",
+    "text": "On t'offre un jouet. Lequel te fait briller les yeux ?",
+    "answers": [
+      {
+        "label": "Un kit de crochetage",
+        "emoji": "🔓",
+        "effects": {
+          "axes": {
+            "offensive": 3
+          }
+        }
+      },
+      {
+        "label": "Un switch manageable et une pile de câbles",
+        "emoji": "🔌",
+        "effects": {
+          "axes": {
+            "network": 3
+          }
+        }
+      },
+      {
+        "label": "Un Raspberry Pi à transformer en serveur",
+        "emoji": "🍓",
+        "effects": {
+          "axes": {
+            "sysadmin": 2,
+            "dev": 1
+          }
+        }
+      },
+      {
+        "label": "Des crédits cloud illimités (pour une fois)",
+        "emoji": "💳",
+        "effects": {
+          "axes": {
+            "cloud": 3
+          }
+        }
+      },
+      {
+        "label": "Un tableur de 200 000 lignes à faire parler",
+        "emoji": "🧮",
+        "effects": {
+          "axes": {
+            "data": 3
+          }
+        }
+      },
+      {
+        "label": "Un joli classeur pour ranger les procédures",
+        "emoji": "🗂️",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "defensive": 1
+          }
+        }
+      }
+    ]
+  },
+  {
     "id": "situation",
+    "phase": "general",
+    "domain": "level",
     "text": "Tu en es où, dans la vie (pro) ?",
     "answers": [
       {
@@ -500,6 +319,8 @@
   },
   {
     "id": "niveau",
+    "phase": "general",
+    "domain": "level",
     "text": "Ton niveau technique, sans mentir ?",
     "answers": [
       {
@@ -534,6 +355,8 @@
   },
   {
     "id": "temps",
+    "phase": "general",
+    "domain": "constraint",
     "text": "Combien de temps pour te préparer ?",
     "answers": [
       {
@@ -568,6 +391,8 @@
   },
   {
     "id": "langue",
+    "phase": "general",
+    "domain": "constraint",
     "text": "L'examen en anglais, ça passe ?",
     "answers": [
       {
@@ -588,6 +413,8 @@
   },
   {
     "id": "format",
+    "phase": "specific",
+    "domain": "constraint",
     "text": "Ton format d'examen idéal ?",
     "answers": [
       {
@@ -609,6 +436,3948 @@
         "emoji": "🤷",
         "effects": {
           "format": "any"
+        }
+      }
+    ]
+  },
+  {
+    "id": "off-terrain",
+    "phase": "specific",
+    "domain": "offensive",
+    "text": "Ton terrain de jeu offensif préféré ?",
+    "answers": [
+      {
+        "label": "Les applis web : injections, auth cassée, Burp ouvert H24",
+        "emoji": "🕸️",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "dev": 1
+          },
+          "certs": {
+            "oswe": 0.2,
+            "ecppt": 0.2
+          }
+        }
+      },
+      {
+        "label": "Le réseau interne et Active Directory",
+        "emoji": "🏢",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "crto": 0.2,
+            "osep": 0.2,
+            "pnpt": 0.2
+          }
+        }
+      },
+      {
+        "label": "Les box façon CTF, une machine après l'autre",
+        "emoji": "🎯",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "oscp": 0.2,
+            "htb-cpts": 0.2,
+            "ejpt": 0.2
+          }
+        }
+      },
+      {
+        "label": "Un peu de tout, je veux la vue d'ensemble",
+        "emoji": "🧭",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "governance": 1
+          },
+          "certs": {
+            "comptia-pentest-plus": 0.2,
+            "ceh": 0.2,
+            "gpen": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "off-ad",
+    "phase": "specific",
+    "domain": "offensive",
+    "text": "Active Directory, ça t'évoque quoi ?",
+    "answers": [
+      {
+        "label": "Kerberoasting, BloodHound : mon sport du dimanche",
+        "emoji": "🐕",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "crto": 0.3,
+            "osep": 0.2,
+            "pnpt": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je sais ce qu'est un domaine, j'aimerais aller plus loin",
+        "emoji": "📚",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "oscp": 0.2,
+            "htb-cpts": 0.2,
+            "ecppt": 0.2
+          }
+        }
+      },
+      {
+        "label": "Un annuaire téléphonique ?",
+        "emoji": "☎️",
+        "effects": {
+          "axes": {
+            "offensive": 1
+          },
+          "certs": {
+            "ejpt": 0.3,
+            "ceh": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "off-rapport",
+    "phase": "specific",
+    "domain": "offensive",
+    "text": "Le rapport de pentest, pour toi c'est…",
+    "answers": [
+      {
+        "label": "Le vrai livrable : rédiger, expliquer, débriefer le client à l'oral",
+        "emoji": "🗣️",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "governance": 1
+          },
+          "certs": {
+            "pnpt": 0.3,
+            "comptia-pentest-plus": 0.2
+          }
+        }
+      },
+      {
+        "label": "Une formalité, ce qui compte c'est le shell",
+        "emoji": "🐚",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "oscp": 0.2,
+            "osep": 0.2,
+            "htb-cpts": 0.2
+          }
+        }
+      },
+      {
+        "label": "Un truc qu'on fait en équipe, moi je veux comprendre la méthode",
+        "emoji": "📖",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "ecppt": 0.2,
+            "ejpt": 0.2,
+            "gpen": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "off-edr",
+    "phase": "specific",
+    "domain": "offensive",
+    "text": "Contourner un antivirus ou un EDR ?",
+    "answers": [
+      {
+        "label": "C'est le cœur du métier red team",
+        "emoji": "🥷",
+        "effects": {
+          "axes": {
+            "offensive": 3
+          },
+          "certs": {
+            "osep": 0.3,
+            "crto": 0.3
+          }
+        }
+      },
+      {
+        "label": "Pas encore, je veux d'abord des bases solides",
+        "emoji": "🧱",
+        "effects": {
+          "axes": {
+            "offensive": 1
+          },
+          "certs": {
+            "ejpt": 0.2,
+            "ecppt": 0.2,
+            "comptia-pentest-plus": 0.1
+          }
+        }
+      },
+      {
+        "label": "Je préfère trouver la faille directement dans le code",
+        "emoji": "🔬",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "dev": 1
+          },
+          "certs": {
+            "oswe": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "off-code",
+    "phase": "specific",
+    "domain": "offensive",
+    "text": "Lire du code source pour trouver une faille ?",
+    "answers": [
+      {
+        "label": "Oui : PHP, Java, Node, je dissèque tout",
+        "emoji": "🧑‍🔬",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "dev": 2
+          },
+          "certs": {
+            "oswe": 0.4
+          }
+        }
+      },
+      {
+        "label": "Un peu de Python pour adapter un exploit public",
+        "emoji": "🐍",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "dev": 1
+          },
+          "certs": {
+            "oscp": 0.2,
+            "ecppt": 0.2,
+            "htb-cpts": 0.2
+          }
+        }
+      },
+      {
+        "label": "Non merci, je préfère les outils",
+        "emoji": "🧰",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "ceh": 0.2,
+            "comptia-pentest-plus": 0.2,
+            "ejpt": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "off-plateforme",
+    "phase": "specific",
+    "domain": "offensive",
+    "text": "Où tu t'entraînes (ou aimerais t'entraîner) ?",
+    "answers": [
+      {
+        "label": "Hack The Box et son Academy",
+        "emoji": "📦",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "htb-cpts": 0.4
+          }
+        }
+      },
+      {
+        "label": "TryHackMe ou INE, en douceur",
+        "emoji": "🌱",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "ejpt": 0.3,
+            "ecppt": 0.1
+          }
+        }
+      },
+      {
+        "label": "Les cours de TCM Academy",
+        "emoji": "🎥",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "pnpt": 0.4
+          }
+        }
+      },
+      {
+        "label": "Les labs OffSec, à la dure",
+        "emoji": "🔥",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "oscp": 0.3,
+            "osep": 0.1,
+            "oswe": 0.1
+          }
+        }
+      },
+      {
+        "label": "Une formation SANS en présentiel",
+        "emoji": "🎓",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "gpen": 0.6
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "off-c2",
+    "phase": "specific",
+    "domain": "offensive",
+    "text": "Command & Control (Cobalt Strike, Sliver…) ?",
+    "answers": [
+      {
+        "label": "J'en rêve : simuler un vrai groupe d'attaquants",
+        "emoji": "👾",
+        "effects": {
+          "axes": {
+            "offensive": 3
+          },
+          "certs": {
+            "crto": 0.4,
+            "osep": 0.2
+          }
+        }
+      },
+      {
+        "label": "C'est quoi ? Ça a l'air cool",
+        "emoji": "🤔",
+        "effects": {
+          "axes": {
+            "offensive": 1
+          },
+          "certs": {
+            "ejpt": 0.2,
+            "ecppt": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je préfère l'audit applicatif",
+        "emoji": "🧾",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "dev": 1
+          },
+          "certs": {
+            "oswe": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "off-employeur",
+    "phase": "specific",
+    "domain": "offensive",
+    "text": "Ton employeur rêvé ?",
+    "answers": [
+      {
+        "label": "Un cabinet d'audit qui enchaîne les missions",
+        "emoji": "💼",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "comptia-pentest-plus": 0.2,
+            "oscp": 0.2,
+            "pnpt": 0.2
+          }
+        }
+      },
+      {
+        "label": "La red team interne d'un grand groupe",
+        "emoji": "🔴",
+        "effects": {
+          "axes": {
+            "offensive": 3
+          },
+          "certs": {
+            "crto": 0.2,
+            "osep": 0.2
+          }
+        }
+      },
+      {
+        "label": "Moi-même, en bug bounty",
+        "emoji": "🐞",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "dev": 1
+          },
+          "certs": {
+            "oswe": 0.2,
+            "htb-cpts": 0.2
+          }
+        }
+      },
+      {
+        "label": "Un grand compte qui exige des certifs connues des RH",
+        "emoji": "🏛️",
+        "effects": {
+          "axes": {
+            "offensive": 1,
+            "governance": 1
+          },
+          "certs": {
+            "ceh": 0.4,
+            "gpen": 0.3,
+            "comptia-pentest-plus": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "off-progression",
+    "phase": "specific",
+    "domain": "offensive",
+    "text": "Tu veux une certif offensive plutôt…",
+    "answers": [
+      {
+        "label": "Progressive, étape par étape",
+        "emoji": "🪜",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "ejpt": 0.2,
+            "ecppt": 0.3
+          }
+        }
+      },
+      {
+        "label": "La référence du milieu, celle que tout le monde respecte",
+        "emoji": "👑",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "oscp": 0.4
+          }
+        }
+      },
+      {
+        "label": "Très pratique, réaliste et pas hors de prix",
+        "emoji": "💡",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "pnpt": 0.2,
+            "htb-cpts": 0.3
+          }
+        }
+      },
+      {
+        "label": "Classique, avec un QCM et un nom que les recruteurs connaissent",
+        "emoji": "📇",
+        "effects": {
+          "axes": {
+            "offensive": 1
+          },
+          "certs": {
+            "ceh": 0.3,
+            "comptia-pentest-plus": 0.3,
+            "gpen": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "off-reseau",
+    "phase": "specific",
+    "domain": "offensive",
+    "text": "Avant d'attaquer, tu aimes…",
+    "answers": [
+      {
+        "label": "Scanner le réseau, cartographier chaque port",
+        "emoji": "🗺️",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "network": 1
+          },
+          "certs": {
+            "ejpt": 0.2,
+            "gpen": 0.2,
+            "oscp": 0.2
+          }
+        }
+      },
+      {
+        "label": "Fouiller les sites web à la main",
+        "emoji": "🔎",
+        "effects": {
+          "axes": {
+            "offensive": 2,
+            "dev": 1
+          },
+          "certs": {
+            "oswe": 0.2,
+            "ecppt": 0.2
+          }
+        }
+      },
+      {
+        "label": "Préparer un plan d'attaque type red team",
+        "emoji": "♟️",
+        "effects": {
+          "axes": {
+            "offensive": 2
+          },
+          "certs": {
+            "crto": 0.2,
+            "osep": 0.2,
+            "pnpt": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "def-role",
+    "phase": "specific",
+    "domain": "defensive",
+    "text": "Dans un SOC, tu te vois…",
+    "answers": [
+      {
+        "label": "Analyste qui trie les alertes et repère le louche",
+        "emoji": "🚨",
+        "effects": {
+          "axes": {
+            "defensive": 2
+          },
+          "certs": {
+            "btl1": 0.3,
+            "comptia-cysa-plus": 0.2,
+            "google-cybersecurity": 0.2
+          }
+        }
+      },
+      {
+        "label": "Incident responder, quand ça brûle vraiment",
+        "emoji": "🧯",
+        "effects": {
+          "axes": {
+            "defensive": 3
+          },
+          "certs": {
+            "gcih": 0.4
+          }
+        }
+      },
+      {
+        "label": "Chasseur de menaces, toujours un coup d'avance",
+        "emoji": "🏹",
+        "effects": {
+          "axes": {
+            "defensive": 2,
+            "data": 1
+          },
+          "certs": {
+            "comptia-cysa-plus": 0.3,
+            "sc-200": 0.2
+          }
+        }
+      },
+      {
+        "label": "Celui ou celle qui conçoit la stratégie de défense",
+        "emoji": "🧠",
+        "effects": {
+          "axes": {
+            "defensive": 2,
+            "governance": 1
+          },
+          "certs": {
+            "comptia-securityx": 0.4,
+            "cissp": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "def-siem",
+    "phase": "specific",
+    "domain": "defensive",
+    "text": "Ton outil de détection préféré ?",
+    "answers": [
+      {
+        "label": "Microsoft Sentinel et Defender",
+        "emoji": "🪟",
+        "effects": {
+          "axes": {
+            "defensive": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "sc-200": 0.4
+          }
+        }
+      },
+      {
+        "label": "Splunk ou Elastic",
+        "emoji": "🔦",
+        "effects": {
+          "axes": {
+            "defensive": 2,
+            "data": 1
+          },
+          "certs": {
+            "btl1": 0.2,
+            "comptia-cysa-plus": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je n'en ai jamais utilisé",
+        "emoji": "🙈",
+        "effects": {
+          "axes": {
+            "defensive": 1
+          },
+          "certs": {
+            "comptia-security-plus": 0.2,
+            "google-cybersecurity": 0.2,
+            "cisco-intro-cyber": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "def-forensic",
+    "phase": "specific",
+    "domain": "defensive",
+    "text": "Analyser un poste compromis (mémoire, logs, timeline) ?",
+    "answers": [
+      {
+        "label": "Oui, j'adore reconstituer l'histoire",
+        "emoji": "🕵️",
+        "effects": {
+          "axes": {
+            "defensive": 3
+          },
+          "certs": {
+            "btl1": 0.3,
+            "gcih": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je préfère prévenir que guérir",
+        "emoji": "🛡️",
+        "effects": {
+          "axes": {
+            "defensive": 2,
+            "governance": 1
+          },
+          "certs": {
+            "comptia-security-plus": 0.2,
+            "comptia-securityx": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je découvre tout ça",
+        "emoji": "🐣",
+        "effects": {
+          "axes": {
+            "defensive": 1
+          },
+          "certs": {
+            "google-cybersecurity": 0.2,
+            "cisco-intro-cyber": 0.2,
+            "isc2-cc": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "def-debut",
+    "phase": "specific",
+    "domain": "defensive",
+    "text": "Ton premier pas en cybersécurité, ce serait…",
+    "answers": [
+      {
+        "label": "Un cours en ligne gratuit pour tester",
+        "emoji": "🆓",
+        "effects": {
+          "axes": {
+            "defensive": 1
+          },
+          "certs": {
+            "cisco-intro-cyber": 0.6
+          }
+        }
+      },
+      {
+        "label": "La certif d'entrée la plus reconnue",
+        "emoji": "🎫",
+        "effects": {
+          "axes": {
+            "defensive": 2
+          },
+          "certs": {
+            "comptia-security-plus": 0.4
+          }
+        }
+      },
+      {
+        "label": "Une certif d'association pro, petite et abordable",
+        "emoji": "🪪",
+        "effects": {
+          "axes": {
+            "defensive": 1,
+            "governance": 1
+          },
+          "certs": {
+            "isc2-cc": 0.4
+          }
+        }
+      },
+      {
+        "label": "Un programme guidé sur plusieurs mois",
+        "emoji": "🧭",
+        "effects": {
+          "axes": {
+            "defensive": 2
+          },
+          "certs": {
+            "google-cybersecurity": 0.4
+          }
+        }
+      },
+      {
+        "label": "Déjà fait, je veux la suite",
+        "emoji": "⏭️",
+        "effects": {
+          "axes": {
+            "defensive": 2
+          },
+          "certs": {
+            "comptia-cysa-plus": 0.2,
+            "gcih": 0.2,
+            "btl1": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "def-cloud",
+    "phase": "specific",
+    "domain": "defensive",
+    "text": "Sécuriser le cloud, tu commencerais où ?",
+    "answers": [
+      {
+        "label": "Azure et Microsoft 365",
+        "emoji": "🔷",
+        "effects": {
+          "axes": {
+            "defensive": 1,
+            "cloud": 2
+          },
+          "certs": {
+            "az-500": 0.3,
+            "sc-200": 0.1
+          }
+        }
+      },
+      {
+        "label": "AWS",
+        "emoji": "🟧",
+        "effects": {
+          "axes": {
+            "defensive": 1,
+            "cloud": 2
+          },
+          "certs": {
+            "aws-security-specialty": 0.4
+          }
+        }
+      },
+      {
+        "label": "Kubernetes et les conteneurs",
+        "emoji": "☸️",
+        "effects": {
+          "axes": {
+            "defensive": 1,
+            "cloud": 1,
+            "sysadmin": 1
+          },
+          "certs": {
+            "cks": 0.4
+          }
+        }
+      },
+      {
+        "label": "Pas le cloud, je reste sur le SOC",
+        "emoji": "🏠",
+        "effects": {
+          "axes": {
+            "defensive": 2
+          },
+          "certs": {
+            "btl1": 0.1,
+            "comptia-cysa-plus": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "def-identite",
+    "phase": "specific",
+    "domain": "defensive",
+    "text": "Identité et accès (MFA, Entra ID, rôles) ?",
+    "answers": [
+      {
+        "label": "Je gère ça au quotidien",
+        "emoji": "🔑",
+        "effects": {
+          "axes": {
+            "defensive": 1,
+            "cloud": 1
+          },
+          "certs": {
+            "sc-900": 0.3,
+            "az-500": 0.2
+          }
+        }
+      },
+      {
+        "label": "Un concept clé, je veux la vue d'ensemble",
+        "emoji": "🗺️",
+        "effects": {
+          "axes": {
+            "defensive": 1,
+            "governance": 1
+          },
+          "certs": {
+            "isc2-cc": 0.2,
+            "comptia-security-plus": 0.2
+          }
+        }
+      },
+      {
+        "label": "Pas vraiment mon sujet",
+        "emoji": "🤷",
+        "effects": {
+          "axes": {
+            "defensive": 1
+          },
+          "certs": {
+            "btl1": 0.1,
+            "gcih": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "def-ransomware",
+    "phase": "specific",
+    "domain": "defensive",
+    "text": "Ransomware à 2 h du matin. Ton réflexe ?",
+    "answers": [
+      {
+        "label": "Je contiens, j'éradique, je documente",
+        "emoji": "🧯",
+        "effects": {
+          "axes": {
+            "defensive": 3
+          },
+          "certs": {
+            "gcih": 0.3
+          }
+        }
+      },
+      {
+        "label": "Je regarde les alertes et j'escalade au bon niveau",
+        "emoji": "📟",
+        "effects": {
+          "axes": {
+            "defensive": 2
+          },
+          "certs": {
+            "btl1": 0.2,
+            "google-cybersecurity": 0.2,
+            "comptia-cysa-plus": 0.1
+          }
+        }
+      },
+      {
+        "label": "Je réunis la cellule de crise",
+        "emoji": "🏛️",
+        "effects": {
+          "axes": {
+            "defensive": 1,
+            "governance": 2
+          },
+          "certs": {
+            "comptia-securityx": 0.2,
+            "cissp": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "def-attaquant",
+    "phase": "specific",
+    "domain": "defensive",
+    "text": "Comprendre l'attaquant pour mieux défendre ?",
+    "answers": [
+      {
+        "label": "Oui, je veux jouer des deux côtés",
+        "emoji": "☯️",
+        "effects": {
+          "axes": {
+            "defensive": 2,
+            "offensive": 1
+          },
+          "certs": {
+            "gcih": 0.3,
+            "comptia-cysa-plus": 0.1
+          }
+        }
+      },
+      {
+        "label": "Non, je reste 100 % blue team",
+        "emoji": "💙",
+        "effects": {
+          "axes": {
+            "defensive": 3
+          },
+          "certs": {
+            "btl1": 0.2,
+            "comptia-cysa-plus": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je veux surtout comprendre les bases de la sécu",
+        "emoji": "📘",
+        "effects": {
+          "axes": {
+            "defensive": 1
+          },
+          "certs": {
+            "comptia-security-plus": 0.2,
+            "isc2-cc": 0.1,
+            "cisco-intro-cyber": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "def-examen",
+    "phase": "specific",
+    "domain": "defensive",
+    "text": "L'examen défensif idéal ?",
+    "answers": [
+      {
+        "label": "Une vraie enquête dans un labo, sur 24 h",
+        "emoji": "🧪",
+        "effects": {
+          "axes": {
+            "defensive": 2
+          },
+          "certs": {
+            "btl1": 0.4
+          }
+        }
+      },
+      {
+        "label": "QCM et simulations, à la CompTIA",
+        "emoji": "📝",
+        "effects": {
+          "axes": {
+            "defensive": 2
+          },
+          "certs": {
+            "comptia-cysa-plus": 0.2,
+            "comptia-security-plus": 0.2,
+            "comptia-securityx": 0.1
+          }
+        }
+      },
+      {
+        "label": "Un examen à livre ouvert avec mes notes",
+        "emoji": "📚",
+        "effects": {
+          "axes": {
+            "defensive": 2
+          },
+          "certs": {
+            "gcih": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "def-senior",
+    "phase": "specific",
+    "domain": "defensive",
+    "text": "Dans 5 ans, tu es…",
+    "answers": [
+      {
+        "label": "Architecte sécurité, encore les mains dans la technique",
+        "emoji": "🏗️",
+        "effects": {
+          "axes": {
+            "defensive": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "comptia-securityx": 0.3,
+            "aws-security-specialty": 0.1
+          }
+        }
+      },
+      {
+        "label": "Responsable du SOC",
+        "emoji": "👩‍✈️",
+        "effects": {
+          "axes": {
+            "defensive": 2
+          },
+          "certs": {
+            "comptia-cysa-plus": 0.2,
+            "gcih": 0.2
+          }
+        }
+      },
+      {
+        "label": "RSSI, côté stratégie",
+        "emoji": "🎩",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "defensive": 1
+          },
+          "certs": {
+            "cissp": 0.2,
+            "cism": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-fournisseur",
+    "phase": "specific",
+    "domain": "cloud",
+    "text": "Ton cloud de cœur ?",
+    "answers": [
+      {
+        "label": "AWS",
+        "emoji": "🟧",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "aws-ccp": 0.15,
+            "aws-saa": 0.15,
+            "aws-developer": 0.15,
+            "aws-sap": 0.15,
+            "aws-security-specialty": 0.1
+          }
+        }
+      },
+      {
+        "label": "Azure",
+        "emoji": "🔷",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "az-900": 0.15,
+            "az-104": 0.15,
+            "az-305": 0.15,
+            "az-400": 0.1,
+            "az-500": 0.1
+          }
+        }
+      },
+      {
+        "label": "Google Cloud",
+        "emoji": "🟦",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "gcp-cdl": 0.2,
+            "gcp-ace": 0.2,
+            "gcp-pca": 0.2
+          }
+        }
+      },
+      {
+        "label": "Aucun en particulier, je veux rester neutre",
+        "emoji": "⚖️",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "comptia-cloud-plus": 0.3,
+            "terraform-associate": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-role",
+    "phase": "specific",
+    "domain": "cloud",
+    "text": "Dans le cloud, tu veux surtout…",
+    "answers": [
+      {
+        "label": "Comprendre de quoi on parle (je découvre)",
+        "emoji": "🌱",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "aws-ccp": 0.2,
+            "az-900": 0.2,
+            "gcp-cdl": 0.2
+          }
+        }
+      },
+      {
+        "label": "Administrer : VM, réseaux, stockage",
+        "emoji": "🛠️",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "az-104": 0.2,
+            "gcp-ace": 0.2,
+            "aws-saa": 0.1,
+            "comptia-cloud-plus": 0.2
+          }
+        }
+      },
+      {
+        "label": "Concevoir des architectures robustes",
+        "emoji": "📐",
+        "effects": {
+          "axes": {
+            "cloud": 3
+          },
+          "certs": {
+            "aws-sap": 0.2,
+            "az-305": 0.2,
+            "gcp-pca": 0.2,
+            "aws-saa": 0.2
+          }
+        }
+      },
+      {
+        "label": "Coder et déployer des applis",
+        "emoji": "🚀",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "dev": 2
+          },
+          "certs": {
+            "aws-developer": 0.3,
+            "az-400": 0.2,
+            "ckad": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-iac",
+    "phase": "specific",
+    "domain": "cloud",
+    "text": "Infrastructure as Code ?",
+    "answers": [
+      {
+        "label": "Terraform, évidemment",
+        "emoji": "🟪",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "terraform-associate": 0.5
+          }
+        }
+      },
+      {
+        "label": "CloudFormation ou CDK",
+        "emoji": "🧱",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "dev": 1
+          },
+          "certs": {
+            "aws-developer": 0.2,
+            "aws-saa": 0.1
+          }
+        }
+      },
+      {
+        "label": "Bicep ou ARM",
+        "emoji": "💪",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "az-104": 0.2,
+            "az-400": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je clique dans la console, ça me va",
+        "emoji": "🖱️",
+        "effects": {
+          "axes": {
+            "cloud": 1
+          },
+          "certs": {
+            "aws-ccp": 0.1,
+            "az-900": 0.1,
+            "gcp-cdl": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-k8s",
+    "phase": "specific",
+    "domain": "cloud",
+    "text": "Kubernetes et toi ?",
+    "answers": [
+      {
+        "label": "Je déploie mes applis dessus",
+        "emoji": "📦",
+        "effects": {
+          "axes": {
+            "cloud": 1,
+            "dev": 2
+          },
+          "certs": {
+            "ckad": 0.5
+          }
+        }
+      },
+      {
+        "label": "J'administre les clusters",
+        "emoji": "☸️",
+        "effects": {
+          "axes": {
+            "cloud": 1,
+            "sysadmin": 2
+          },
+          "certs": {
+            "cka": 0.5
+          }
+        }
+      },
+      {
+        "label": "Je le sécurise",
+        "emoji": "🔐",
+        "effects": {
+          "axes": {
+            "cloud": 1,
+            "defensive": 2
+          },
+          "certs": {
+            "cks": 0.5
+          }
+        }
+      },
+      {
+        "label": "Pas encore croisé",
+        "emoji": "👋",
+        "effects": {
+          "axes": {
+            "cloud": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-entreprise",
+    "phase": "specific",
+    "domain": "cloud",
+    "text": "Ton entreprise (ou celle que tu vises) ?",
+    "answers": [
+      {
+        "label": "Microsoft 365 partout",
+        "emoji": "🪟",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "az-104": 0.1,
+            "az-900": 0.1,
+            "sc-900": 0.1,
+            "az-500": 0.1
+          }
+        }
+      },
+      {
+        "label": "Une startup 100 % AWS",
+        "emoji": "🟧",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "aws-saa": 0.1,
+            "aws-developer": 0.1,
+            "aws-ccp": 0.1
+          }
+        }
+      },
+      {
+        "label": "De la data et de l'IA sur Google Cloud",
+        "emoji": "🟦",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "data": 1
+          },
+          "certs": {
+            "gcp-ace": 0.1,
+            "gcp-pca": 0.1,
+            "gcp-cdl": 0.1
+          }
+        }
+      },
+      {
+        "label": "Un mélange sur site et cloud",
+        "emoji": "🏢",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "comptia-cloud-plus": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-migration",
+    "phase": "specific",
+    "domain": "cloud",
+    "text": "Grande migration vers le cloud : ton rôle ?",
+    "answers": [
+      {
+        "label": "Je conçois l'archi multi-comptes et la haute dispo",
+        "emoji": "🏛️",
+        "effects": {
+          "axes": {
+            "cloud": 3
+          },
+          "certs": {
+            "aws-sap": 0.2,
+            "az-305": 0.2,
+            "gcp-pca": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je fais tourner les VM et les réseaux",
+        "emoji": "⚙️",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "network": 1
+          },
+          "certs": {
+            "az-104": 0.2,
+            "gcp-ace": 0.2,
+            "aws-saa": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je présente le business case à la direction",
+        "emoji": "💼",
+        "effects": {
+          "axes": {
+            "cloud": 1,
+            "governance": 1
+          },
+          "certs": {
+            "aws-ccp": 0.2,
+            "gcp-cdl": 0.3,
+            "az-900": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-serverless",
+    "phase": "specific",
+    "domain": "cloud",
+    "text": "Serverless (Lambda, Functions) ?",
+    "answers": [
+      {
+        "label": "Oui, je code des fonctions événementielles",
+        "emoji": "⚡",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "dev": 2
+          },
+          "certs": {
+            "aws-developer": 0.4
+          }
+        }
+      },
+      {
+        "label": "Plutôt les VM et le réseau",
+        "emoji": "🖥️",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "network": 1
+          },
+          "certs": {
+            "aws-saa": 0.2,
+            "az-104": 0.1
+          }
+        }
+      },
+      {
+        "label": "Pipeline CI/CD avant tout",
+        "emoji": "🔁",
+        "effects": {
+          "axes": {
+            "cloud": 1,
+            "dev": 2
+          },
+          "certs": {
+            "az-400": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-neutre",
+    "phase": "specific",
+    "domain": "cloud",
+    "text": "Une certif cloud plutôt…",
+    "answers": [
+      {
+        "label": "Neutre, valable chez tous les fournisseurs",
+        "emoji": "🌐",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "comptia-cloud-plus": 0.3,
+            "terraform-associate": 0.2,
+            "cka": 0.1
+          }
+        }
+      },
+      {
+        "label": "Chez le leader du marché",
+        "emoji": "🥇",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "aws-saa": 0.2,
+            "aws-ccp": 0.1
+          }
+        }
+      },
+      {
+        "label": "Chez celui qu'utilise mon entreprise",
+        "emoji": "🏢",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "az-104": 0.1,
+            "gcp-ace": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-expert",
+    "phase": "specific",
+    "domain": "cloud",
+    "text": "Tu as déjà de l'expérience cloud ?",
+    "answers": [
+      {
+        "label": "Aucune",
+        "emoji": "🐣",
+        "effects": {
+          "axes": {
+            "cloud": 1
+          },
+          "certs": {
+            "aws-ccp": 0.1,
+            "az-900": 0.1,
+            "gcp-cdl": 0.1
+          },
+          "level": 1
+        }
+      },
+      {
+        "label": "Quelques projets",
+        "emoji": "🌿",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "aws-saa": 0.1,
+            "az-104": 0.1,
+            "gcp-ace": 0.1
+          },
+          "level": 2
+        }
+      },
+      {
+        "label": "Plusieurs années, je veux le niveau expert",
+        "emoji": "🌳",
+        "effects": {
+          "axes": {
+            "cloud": 3
+          },
+          "certs": {
+            "aws-sap": 0.2,
+            "az-305": 0.2,
+            "gcp-pca": 0.2
+          },
+          "level": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "net-niveau",
+    "phase": "specific",
+    "domain": "network",
+    "text": "Ton niveau réseau ?",
+    "answers": [
+      {
+        "label": "Je sais ce qu'est une adresse IP",
+        "emoji": "🔢",
+        "effects": {
+          "axes": {
+            "network": 2
+          },
+          "certs": {
+            "comptia-network-plus": 0.3,
+            "comptia-a-plus": 0.1
+          },
+          "level": 1
+        }
+      },
+      {
+        "label": "Je configure des VLAN et du routage",
+        "emoji": "🔀",
+        "effects": {
+          "axes": {
+            "network": 3
+          },
+          "certs": {
+            "ccna": 0.4
+          },
+          "level": 2
+        }
+      },
+      {
+        "label": "BGP, OSPF et SD-WAN au petit-déj",
+        "emoji": "🥐",
+        "effects": {
+          "axes": {
+            "network": 3
+          },
+          "certs": {
+            "ccnp-enterprise": 0.5
+          },
+          "level": 4
+        }
+      }
+    ]
+  },
+  {
+    "id": "net-materiel",
+    "phase": "specific",
+    "domain": "network",
+    "text": "Le matériel réseau, tu le veux…",
+    "answers": [
+      {
+        "label": "Cisco, la référence",
+        "emoji": "🐦",
+        "effects": {
+          "axes": {
+            "network": 3
+          },
+          "certs": {
+            "ccna": 0.3,
+            "ccnp-enterprise": 0.3
+          }
+        }
+      },
+      {
+        "label": "Peu importe la marque",
+        "emoji": "🎛️",
+        "effects": {
+          "axes": {
+            "network": 2
+          },
+          "certs": {
+            "comptia-network-plus": 0.4
+          }
+        }
+      },
+      {
+        "label": "Virtuel, dans le cloud",
+        "emoji": "☁️",
+        "effects": {
+          "axes": {
+            "network": 1,
+            "cloud": 2
+          },
+          "certs": {
+            "aws-saa": 0.2,
+            "az-104": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "net-panne",
+    "phase": "specific",
+    "domain": "network",
+    "text": "Le réseau rame. Tu dégaines…",
+    "answers": [
+      {
+        "label": "Wireshark et j'analyse les trames",
+        "emoji": "🦈",
+        "effects": {
+          "axes": {
+            "network": 2
+          },
+          "certs": {
+            "comptia-network-plus": 0.2,
+            "ccna": 0.2
+          }
+        }
+      },
+      {
+        "label": "La console du routeur",
+        "emoji": "⌨️",
+        "effects": {
+          "axes": {
+            "network": 3
+          },
+          "certs": {
+            "ccna": 0.2,
+            "ccnp-enterprise": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je redémarre la box et j'appelle l'admin",
+        "emoji": "🔁",
+        "effects": {
+          "axes": {
+            "sysadmin": 1,
+            "network": 1
+          },
+          "certs": {
+            "comptia-a-plus": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "net-journee",
+    "phase": "specific",
+    "domain": "network",
+    "text": "Ta journée réseau idéale ?",
+    "answers": [
+      {
+        "label": "Câbler, monter des baies, installer des postes",
+        "emoji": "🧰",
+        "effects": {
+          "axes": {
+            "network": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "comptia-a-plus": 0.3,
+            "comptia-network-plus": 0.2
+          }
+        }
+      },
+      {
+        "label": "Concevoir le réseau d'un campus entier",
+        "emoji": "🏫",
+        "effects": {
+          "axes": {
+            "network": 3
+          },
+          "certs": {
+            "ccnp-enterprise": 0.4
+          }
+        }
+      },
+      {
+        "label": "Durcir les firewalls et les VPN",
+        "emoji": "🧱",
+        "effects": {
+          "axes": {
+            "network": 2,
+            "defensive": 2
+          },
+          "certs": {
+            "comptia-security-plus": 0.2,
+            "cisco-intro-cyber": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "net-poste",
+    "phase": "specific",
+    "domain": "network",
+    "text": "Ton prochain poste visé ?",
+    "answers": [
+      {
+        "label": "Technicien·ne support",
+        "emoji": "🎧",
+        "effects": {
+          "axes": {
+            "network": 1,
+            "sysadmin": 2
+          },
+          "certs": {
+            "comptia-a-plus": 0.4
+          }
+        }
+      },
+      {
+        "label": "Admin réseau junior",
+        "emoji": "🔌",
+        "effects": {
+          "axes": {
+            "network": 3
+          },
+          "certs": {
+            "ccna": 0.3,
+            "comptia-network-plus": 0.2
+          }
+        }
+      },
+      {
+        "label": "Ingénieur·e réseau senior",
+        "emoji": "🛰️",
+        "effects": {
+          "axes": {
+            "network": 3
+          },
+          "certs": {
+            "ccnp-enterprise": 0.4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "net-secu",
+    "phase": "specific",
+    "domain": "network",
+    "text": "Réseau et sécurité, tu préfères…",
+    "answers": [
+      {
+        "label": "Détecter les intrusions qui passent sur le réseau",
+        "emoji": "🛎️",
+        "effects": {
+          "axes": {
+            "network": 1,
+            "defensive": 2
+          },
+          "certs": {
+            "comptia-cysa-plus": 0.2,
+            "btl1": 0.2
+          }
+        }
+      },
+      {
+        "label": "Tester les défenses du réseau",
+        "emoji": "🗡️",
+        "effects": {
+          "axes": {
+            "network": 1,
+            "offensive": 2
+          },
+          "certs": {
+            "ejpt": 0.2,
+            "pnpt": 0.1
+          }
+        }
+      },
+      {
+        "label": "Juste que tout marche, vite et bien",
+        "emoji": "🏎️",
+        "effects": {
+          "axes": {
+            "network": 3
+          },
+          "certs": {
+            "ccna": 0.2,
+            "comptia-network-plus": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "net-protocoles",
+    "phase": "specific",
+    "domain": "network",
+    "text": "Les protocoles (TCP, DNS, DHCP), c'est…",
+    "answers": [
+      {
+        "label": "Ma passion, je lis les RFC",
+        "emoji": "📜",
+        "effects": {
+          "axes": {
+            "network": 3
+          },
+          "certs": {
+            "ccnp-enterprise": 0.2,
+            "ccna": 0.2
+          }
+        }
+      },
+      {
+        "label": "Utile, je veux enfin les comprendre",
+        "emoji": "💡",
+        "effects": {
+          "axes": {
+            "network": 2
+          },
+          "certs": {
+            "comptia-network-plus": 0.3,
+            "cisco-intro-cyber": 0.2
+          }
+        }
+      },
+      {
+        "label": "Des acronymes qui me font peur",
+        "emoji": "😱",
+        "effects": {
+          "axes": {
+            "network": 1
+          },
+          "certs": {
+            "comptia-a-plus": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sys-os",
+    "phase": "specific",
+    "domain": "sysadmin",
+    "text": "Ton système préféré ?",
+    "answers": [
+      {
+        "label": "Linux Red Hat, Fedora, Rocky",
+        "emoji": "🎩",
+        "effects": {
+          "axes": {
+            "sysadmin": 3
+          },
+          "certs": {
+            "rhcsa": 0.3,
+            "rhce": 0.2
+          }
+        }
+      },
+      {
+        "label": "Linux, toutes distributions confondues",
+        "emoji": "🐧",
+        "effects": {
+          "axes": {
+            "sysadmin": 3
+          },
+          "certs": {
+            "lpic-1": 0.3,
+            "comptia-linux-plus": 0.3
+          }
+        }
+      },
+      {
+        "label": "Windows et les postes utilisateurs",
+        "emoji": "🪟",
+        "effects": {
+          "axes": {
+            "sysadmin": 2
+          },
+          "certs": {
+            "comptia-a-plus": 0.3,
+            "az-104": 0.1
+          }
+        }
+      },
+      {
+        "label": "Peu importe, tant que c'est en cluster",
+        "emoji": "☸️",
+        "effects": {
+          "axes": {
+            "sysadmin": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "cka": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sys-auto",
+    "phase": "specific",
+    "domain": "sysadmin",
+    "text": "Pour automatiser, tu sors…",
+    "answers": [
+      {
+        "label": "Ansible",
+        "emoji": "🅰️",
+        "effects": {
+          "axes": {
+            "sysadmin": 2,
+            "dev": 1
+          },
+          "certs": {
+            "rhce": 0.5
+          }
+        }
+      },
+      {
+        "label": "Bash et cron",
+        "emoji": "🐚",
+        "effects": {
+          "axes": {
+            "sysadmin": 3
+          },
+          "certs": {
+            "rhcsa": 0.2,
+            "lpic-1": 0.2,
+            "comptia-linux-plus": 0.2
+          }
+        }
+      },
+      {
+        "label": "PowerShell",
+        "emoji": "💠",
+        "effects": {
+          "axes": {
+            "sysadmin": 2
+          },
+          "certs": {
+            "az-104": 0.2,
+            "comptia-a-plus": 0.1
+          }
+        }
+      },
+      {
+        "label": "Terraform",
+        "emoji": "🟪",
+        "effects": {
+          "axes": {
+            "sysadmin": 1,
+            "cloud": 2
+          },
+          "certs": {
+            "terraform-associate": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sys-examen",
+    "phase": "specific",
+    "domain": "sysadmin",
+    "text": "Ton examen sysadmin idéal ?",
+    "answers": [
+      {
+        "label": "Pratique, devant une vraie VM à configurer",
+        "emoji": "🖥️",
+        "effects": {
+          "axes": {
+            "sysadmin": 3
+          },
+          "certs": {
+            "rhcsa": 0.3,
+            "rhce": 0.2,
+            "cka": 0.1
+          }
+        }
+      },
+      {
+        "label": "Un QCM neutre, sans éditeur",
+        "emoji": "📝",
+        "effects": {
+          "axes": {
+            "sysadmin": 2
+          },
+          "certs": {
+            "lpic-1": 0.3,
+            "comptia-linux-plus": 0.2
+          }
+        }
+      },
+      {
+        "label": "QCM et simulations, pour débuter",
+        "emoji": "🧩",
+        "effects": {
+          "axes": {
+            "sysadmin": 2
+          },
+          "certs": {
+            "comptia-a-plus": 0.2,
+            "comptia-linux-plus": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sys-support",
+    "phase": "specific",
+    "domain": "sysadmin",
+    "text": "Dépanner les utilisateurs ?",
+    "answers": [
+      {
+        "label": "J'adore, c'est humain",
+        "emoji": "🤝",
+        "effects": {
+          "axes": {
+            "sysadmin": 2,
+            "governance": 1
+          },
+          "certs": {
+            "comptia-a-plus": 0.3,
+            "itil4-foundation": 0.2
+          }
+        }
+      },
+      {
+        "label": "Plutôt les serveurs, loin des gens",
+        "emoji": "🗄️",
+        "effects": {
+          "axes": {
+            "sysadmin": 3
+          },
+          "certs": {
+            "rhcsa": 0.2,
+            "lpic-1": 0.2
+          }
+        }
+      },
+      {
+        "label": "Plutôt organiser le support (tickets, process)",
+        "emoji": "🎫",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "itil4-foundation": 0.4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sys-distro",
+    "phase": "specific",
+    "domain": "sysadmin",
+    "text": "Debian ou Red Hat ?",
+    "answers": [
+      {
+        "label": "Red Hat, pour la carrière",
+        "emoji": "🎩",
+        "effects": {
+          "axes": {
+            "sysadmin": 2
+          },
+          "certs": {
+            "rhcsa": 0.3
+          }
+        }
+      },
+      {
+        "label": "Debian ou Ubuntu, pour la liberté",
+        "emoji": "🌀",
+        "effects": {
+          "axes": {
+            "sysadmin": 2
+          },
+          "certs": {
+            "lpic-1": 0.3,
+            "comptia-linux-plus": 0.1
+          }
+        }
+      },
+      {
+        "label": "Je ne sais pas encore",
+        "emoji": "🤷",
+        "effects": {
+          "axes": {
+            "sysadmin": 1
+          },
+          "certs": {
+            "comptia-linux-plus": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sys-itsm",
+    "phase": "specific",
+    "domain": "sysadmin",
+    "text": "Incidents, changements, catalogue de services ?",
+    "answers": [
+      {
+        "label": "J'aime que tout soit cadré",
+        "emoji": "📋",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "itil4-foundation": 0.5
+          }
+        }
+      },
+      {
+        "label": "Tant que ça ne ralentit pas la prod",
+        "emoji": "⏱️",
+        "effects": {
+          "axes": {
+            "sysadmin": 2
+          },
+          "certs": {
+            "rhce": 0.1,
+            "cka": 0.1
+          }
+        }
+      },
+      {
+        "label": "Un mal nécessaire",
+        "emoji": "😅",
+        "effects": {
+          "axes": {
+            "sysadmin": 2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sys-parc",
+    "phase": "specific",
+    "domain": "sysadmin",
+    "text": "Ton parc idéal ?",
+    "answers": [
+      {
+        "label": "Des PC et des imprimantes (qui marchent)",
+        "emoji": "🖨️",
+        "effects": {
+          "axes": {
+            "sysadmin": 2
+          },
+          "certs": {
+            "comptia-a-plus": 0.3
+          }
+        }
+      },
+      {
+        "label": "Des serveurs Linux",
+        "emoji": "🗄️",
+        "effects": {
+          "axes": {
+            "sysadmin": 3
+          },
+          "certs": {
+            "rhcsa": 0.2,
+            "comptia-linux-plus": 0.2,
+            "lpic-1": 0.1
+          }
+        }
+      },
+      {
+        "label": "Des VM dans le cloud",
+        "emoji": "☁️",
+        "effects": {
+          "axes": {
+            "sysadmin": 1,
+            "cloud": 2
+          },
+          "certs": {
+            "az-104": 0.2,
+            "gcp-ace": 0.2
+          }
+        }
+      },
+      {
+        "label": "Des clusters Kubernetes",
+        "emoji": "☸️",
+        "effects": {
+          "axes": {
+            "sysadmin": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "cka": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sys-niveau",
+    "phase": "specific",
+    "domain": "sysadmin",
+    "text": "Ta progression sysadmin ?",
+    "answers": [
+      {
+        "label": "Je pose les bases",
+        "emoji": "🧱",
+        "effects": {
+          "axes": {
+            "sysadmin": 2
+          },
+          "certs": {
+            "comptia-a-plus": 0.1,
+            "comptia-linux-plus": 0.2,
+            "lpic-1": 0.1
+          },
+          "level": 1
+        }
+      },
+      {
+        "label": "Je veux devenir l'admin référent",
+        "emoji": "🧭",
+        "effects": {
+          "axes": {
+            "sysadmin": 3
+          },
+          "certs": {
+            "rhcsa": 0.2,
+            "lpic-1": 0.1
+          },
+          "level": 2
+        }
+      },
+      {
+        "label": "J'automatise à grande échelle",
+        "emoji": "🏭",
+        "effects": {
+          "axes": {
+            "sysadmin": 3,
+            "dev": 1
+          },
+          "certs": {
+            "rhce": 0.3,
+            "cka": 0.1
+          },
+          "level": 3
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-langage",
+    "phase": "specific",
+    "domain": "dev",
+    "text": "Ton langage de cœur ?",
+    "answers": [
+      {
+        "label": "Python",
+        "emoji": "🐍",
+        "effects": {
+          "axes": {
+            "dev": 3
+          },
+          "certs": {
+            "pcep": 0.2,
+            "pcap": 0.2
+          }
+        }
+      },
+      {
+        "label": "Java",
+        "emoji": "☕",
+        "effects": {
+          "axes": {
+            "dev": 3
+          },
+          "certs": {
+            "oracle-java-se": 0.5
+          }
+        }
+      },
+      {
+        "label": "JavaScript ou TypeScript",
+        "emoji": "🟨",
+        "effects": {
+          "axes": {
+            "dev": 3
+          },
+          "certs": {
+            "aws-developer": 0.1,
+            "github-foundations": 0.1
+          }
+        }
+      },
+      {
+        "label": "YAML et Go, pour l'infra",
+        "emoji": "🐹",
+        "effects": {
+          "axes": {
+            "dev": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "ckad": 0.2,
+            "terraform-associate": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-python",
+    "phase": "specific",
+    "domain": "dev",
+    "text": "Et en Python, tu en es où ?",
+    "answers": [
+      {
+        "label": "Je débute (variables, boucles)",
+        "emoji": "🐣",
+        "effects": {
+          "axes": {
+            "dev": 2
+          },
+          "certs": {
+            "pcep": 0.5
+          },
+          "level": 1
+        }
+      },
+      {
+        "label": "À l'aise : classes, modules, exceptions",
+        "emoji": "🦾",
+        "effects": {
+          "axes": {
+            "dev": 3
+          },
+          "certs": {
+            "pcap": 0.5
+          },
+          "level": 2
+        }
+      },
+      {
+        "label": "Je n'en fais pas",
+        "emoji": "🙅",
+        "effects": {
+          "axes": {
+            "dev": 1
+          },
+          "certs": {
+            "oracle-java-se": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-git",
+    "phase": "specific",
+    "domain": "dev",
+    "text": "Git et toi ?",
+    "answers": [
+      {
+        "label": "Je découvre : commit, push, pull request",
+        "emoji": "🌱",
+        "effects": {
+          "axes": {
+            "dev": 2
+          },
+          "certs": {
+            "github-foundations": 0.5
+          }
+        }
+      },
+      {
+        "label": "Je construis des pipelines CI/CD",
+        "emoji": "🔁",
+        "effects": {
+          "axes": {
+            "dev": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "az-400": 0.4
+          }
+        }
+      },
+      {
+        "label": "Je m'en sers tous les jours sans y penser",
+        "emoji": "😎",
+        "effects": {
+          "axes": {
+            "dev": 3
+          },
+          "certs": {
+            "pcap": 0.1,
+            "oracle-java-se": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-methode",
+    "phase": "specific",
+    "domain": "dev",
+    "text": "En équipe, ton rôle naturel ?",
+    "answers": [
+      {
+        "label": "Je code, on me laisse tranquille",
+        "emoji": "🎧",
+        "effects": {
+          "axes": {
+            "dev": 3
+          },
+          "certs": {
+            "pcap": 0.1,
+            "oracle-java-se": 0.1
+          }
+        }
+      },
+      {
+        "label": "Je facilite le Scrum et je débloque l'équipe",
+        "emoji": "🧑‍🏫",
+        "effects": {
+          "axes": {
+            "dev": 1,
+            "governance": 2
+          },
+          "certs": {
+            "psm-1": 0.5
+          }
+        }
+      },
+      {
+        "label": "Je fais le lien entre dev et ops",
+        "emoji": "🌉",
+        "effects": {
+          "axes": {
+            "dev": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "az-400": 0.2,
+            "ckad": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-deploiement",
+    "phase": "specific",
+    "domain": "dev",
+    "text": "Tes applis tournent où ?",
+    "answers": [
+      {
+        "label": "Dans Kubernetes",
+        "emoji": "☸️",
+        "effects": {
+          "axes": {
+            "dev": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "ckad": 0.4
+          }
+        }
+      },
+      {
+        "label": "Sur AWS, en serverless",
+        "emoji": "⚡",
+        "effects": {
+          "axes": {
+            "dev": 2,
+            "cloud": 2
+          },
+          "certs": {
+            "aws-developer": 0.4
+          }
+        }
+      },
+      {
+        "label": "Sur Azure, avec Azure DevOps",
+        "emoji": "🔷",
+        "effects": {
+          "axes": {
+            "dev": 2,
+            "cloud": 2
+          },
+          "certs": {
+            "az-400": 0.4
+          }
+        }
+      },
+      {
+        "label": "Sur des serveurs d'entreprise Java",
+        "emoji": "🏢",
+        "effects": {
+          "axes": {
+            "dev": 3
+          },
+          "certs": {
+            "oracle-java-se": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-projet",
+    "phase": "specific",
+    "domain": "dev",
+    "text": "Ton projet perso du moment ?",
+    "answers": [
+      {
+        "label": "Une API backend robuste",
+        "emoji": "🔧",
+        "effects": {
+          "axes": {
+            "dev": 3
+          },
+          "certs": {
+            "oracle-java-se": 0.2,
+            "aws-developer": 0.1
+          }
+        }
+      },
+      {
+        "label": "Des scripts pour automatiser ma vie",
+        "emoji": "🤖",
+        "effects": {
+          "axes": {
+            "dev": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "pcep": 0.2,
+            "pcap": 0.2
+          }
+        }
+      },
+      {
+        "label": "Un pipeline de données",
+        "emoji": "🚰",
+        "effects": {
+          "axes": {
+            "dev": 1,
+            "data": 2
+          },
+          "certs": {
+            "databricks-de-associate": 0.3,
+            "dp-700": 0.2
+          }
+        }
+      },
+      {
+        "label": "Mon premier dépôt GitHub",
+        "emoji": "🐙",
+        "effects": {
+          "axes": {
+            "dev": 2
+          },
+          "certs": {
+            "github-foundations": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-certif",
+    "phase": "specific",
+    "domain": "dev",
+    "text": "Une certif dev, pour prouver…",
+    "answers": [
+      {
+        "label": "Que je sais vraiment coder",
+        "emoji": "💪",
+        "effects": {
+          "axes": {
+            "dev": 3
+          },
+          "certs": {
+            "pcap": 0.2,
+            "oracle-java-se": 0.2,
+            "pcep": 0.1
+          }
+        }
+      },
+      {
+        "label": "Que je sais livrer en production",
+        "emoji": "📦",
+        "effects": {
+          "axes": {
+            "dev": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "az-400": 0.2,
+            "ckad": 0.2,
+            "aws-developer": 0.2
+          }
+        }
+      },
+      {
+        "label": "Que je sais organiser une équipe agile",
+        "emoji": "🌀",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "dev": 1
+          },
+          "certs": {
+            "psm-1": 0.4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "dev-qualite",
+    "phase": "specific",
+    "domain": "dev",
+    "text": "Qualité du code : ton obsession ?",
+    "answers": [
+      {
+        "label": "Les tests et l'intégration continue",
+        "emoji": "✅",
+        "effects": {
+          "axes": {
+            "dev": 3
+          },
+          "certs": {
+            "az-400": 0.2,
+            "github-foundations": 0.2
+          }
+        }
+      },
+      {
+        "label": "Trouver les failles avant les autres",
+        "emoji": "🔍",
+        "effects": {
+          "axes": {
+            "dev": 2,
+            "offensive": 2
+          },
+          "certs": {
+            "oswe": 0.3
+          }
+        }
+      },
+      {
+        "label": "Un code lisible par le stagiaire",
+        "emoji": "📖",
+        "effects": {
+          "axes": {
+            "dev": 3
+          },
+          "certs": {
+            "pcep": 0.1,
+            "pcap": 0.1,
+            "oracle-java-se": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "data-outil",
+    "phase": "specific",
+    "domain": "data",
+    "text": "Ton outil data préféré ?",
+    "answers": [
+      {
+        "label": "Excel ou Google Sheets",
+        "emoji": "📗",
+        "effects": {
+          "axes": {
+            "data": 2
+          },
+          "certs": {
+            "google-data-analytics": 0.4
+          }
+        }
+      },
+      {
+        "label": "Power BI",
+        "emoji": "📊",
+        "effects": {
+          "axes": {
+            "data": 3
+          },
+          "certs": {
+            "pl-300": 0.5
+          }
+        }
+      },
+      {
+        "label": "Tableau",
+        "emoji": "📈",
+        "effects": {
+          "axes": {
+            "data": 3
+          },
+          "certs": {
+            "tableau-specialist": 0.5
+          }
+        }
+      },
+      {
+        "label": "Spark et Databricks",
+        "emoji": "✨",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "dev": 1
+          },
+          "certs": {
+            "databricks-de-associate": 0.5
+          }
+        }
+      },
+      {
+        "label": "SQL dans le cloud Microsoft",
+        "emoji": "🗃️",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "dp-900": 0.3,
+            "dp-700": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "data-role",
+    "phase": "specific",
+    "domain": "data",
+    "text": "Côté data, tu es plutôt…",
+    "answers": [
+      {
+        "label": "Analyste : je fais parler les chiffres",
+        "emoji": "🔎",
+        "effects": {
+          "axes": {
+            "data": 3
+          },
+          "certs": {
+            "pl-300": 0.2,
+            "tableau-specialist": 0.2,
+            "google-data-analytics": 0.2
+          }
+        }
+      },
+      {
+        "label": "Data engineer : je construis les pipelines",
+        "emoji": "🏗️",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "dev": 2
+          },
+          "certs": {
+            "databricks-de-associate": 0.3,
+            "dp-700": 0.3
+          }
+        }
+      },
+      {
+        "label": "Curieux·se : je découvre la data",
+        "emoji": "🌱",
+        "effects": {
+          "axes": {
+            "data": 2
+          },
+          "certs": {
+            "dp-900": 0.3,
+            "google-data-analytics": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "data-ecosysteme",
+    "phase": "specific",
+    "domain": "data",
+    "text": "Ton écosystème data ?",
+    "answers": [
+      {
+        "label": "Microsoft (Fabric, Azure, Power BI)",
+        "emoji": "🪟",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "dp-900": 0.2,
+            "pl-300": 0.2,
+            "dp-700": 0.2
+          }
+        }
+      },
+      {
+        "label": "Databricks",
+        "emoji": "🧱",
+        "effects": {
+          "axes": {
+            "data": 2
+          },
+          "certs": {
+            "databricks-de-associate": 0.4
+          }
+        }
+      },
+      {
+        "label": "Salesforce et Tableau",
+        "emoji": "☁️",
+        "effects": {
+          "axes": {
+            "data": 2
+          },
+          "certs": {
+            "tableau-specialist": 0.4
+          }
+        }
+      },
+      {
+        "label": "Google",
+        "emoji": "🔍",
+        "effects": {
+          "axes": {
+            "data": 2
+          },
+          "certs": {
+            "google-data-analytics": 0.4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "data-python",
+    "phase": "specific",
+    "domain": "data",
+    "text": "Python pour la data (pandas, notebooks) ?",
+    "answers": [
+      {
+        "label": "Oui, c'est mon quotidien",
+        "emoji": "🐼",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "dev": 2
+          },
+          "certs": {
+            "pcap": 0.2,
+            "databricks-de-associate": 0.2
+          }
+        }
+      },
+      {
+        "label": "J'aimerais m'y mettre",
+        "emoji": "🌱",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "dev": 1
+          },
+          "certs": {
+            "pcep": 0.3
+          }
+        }
+      },
+      {
+        "label": "Non, SQL et quelques clics suffisent",
+        "emoji": "🖱️",
+        "effects": {
+          "axes": {
+            "data": 3
+          },
+          "certs": {
+            "pl-300": 0.2,
+            "tableau-specialist": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "data-volume",
+    "phase": "specific",
+    "domain": "data",
+    "text": "Tes données, c'est plutôt…",
+    "answers": [
+      {
+        "label": "Des millions de lignes en flux continu",
+        "emoji": "🌊",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "dp-700": 0.3,
+            "databricks-de-associate": 0.2
+          }
+        }
+      },
+      {
+        "label": "Un tableau de bord à mettre à jour chaque semaine",
+        "emoji": "🗓️",
+        "effects": {
+          "axes": {
+            "data": 3
+          },
+          "certs": {
+            "pl-300": 0.2,
+            "tableau-specialist": 0.2
+          }
+        }
+      },
+      {
+        "label": "Une première analyse pour me faire la main",
+        "emoji": "🧪",
+        "effects": {
+          "axes": {
+            "data": 2
+          },
+          "certs": {
+            "google-data-analytics": 0.3,
+            "dp-900": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "data-secu",
+    "phase": "specific",
+    "domain": "data",
+    "text": "La data au service de…",
+    "answers": [
+      {
+        "label": "La détection d'attaques dans les logs",
+        "emoji": "🛡️",
+        "effects": {
+          "axes": {
+            "data": 1,
+            "defensive": 2
+          },
+          "certs": {
+            "sc-200": 0.3,
+            "comptia-cysa-plus": 0.1
+          }
+        }
+      },
+      {
+        "label": "L'audit et le contrôle interne",
+        "emoji": "🔏",
+        "effects": {
+          "axes": {
+            "data": 1,
+            "governance": 2
+          },
+          "certs": {
+            "cisa": 0.3
+          }
+        }
+      },
+      {
+        "label": "Des décisions business",
+        "emoji": "💼",
+        "effects": {
+          "axes": {
+            "data": 3
+          },
+          "certs": {
+            "pl-300": 0.2,
+            "google-data-analytics": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "data-apprendre",
+    "phase": "specific",
+    "domain": "data",
+    "text": "Comment tu apprends le mieux ?",
+    "answers": [
+      {
+        "label": "Un parcours guidé avec vidéos et exercices",
+        "emoji": "🎥",
+        "effects": {
+          "axes": {
+            "data": 2
+          },
+          "certs": {
+            "google-data-analytics": 0.3
+          }
+        }
+      },
+      {
+        "label": "La doc officielle et des labs gratuits",
+        "emoji": "📚",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "dp-900": 0.3,
+            "pl-300": 0.1
+          }
+        }
+      },
+      {
+        "label": "En construisant un vrai projet",
+        "emoji": "🛠️",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "dev": 1
+          },
+          "certs": {
+            "databricks-de-associate": 0.2,
+            "dp-700": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gov-role",
+    "phase": "specific",
+    "domain": "governance",
+    "text": "Ton rôle cible ?",
+    "answers": [
+      {
+        "label": "RSSI",
+        "emoji": "🎩",
+        "effects": {
+          "axes": {
+            "governance": 3,
+            "defensive": 1
+          },
+          "certs": {
+            "cism": 0.3,
+            "cissp": 0.2
+          }
+        }
+      },
+      {
+        "label": "Auditeur·rice des systèmes d'information",
+        "emoji": "🔏",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "cisa": 0.4,
+            "iso27001-la": 0.1
+          }
+        }
+      },
+      {
+        "label": "Chef·fe de projet",
+        "emoji": "📅",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "pmp": 0.3,
+            "prince2-foundation": 0.2
+          }
+        }
+      },
+      {
+        "label": "Pilote de la conformité ISO 27001",
+        "emoji": "🏅",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "iso27001-li": 0.4
+          }
+        }
+      },
+      {
+        "label": "Responsable des services IT",
+        "emoji": "🧩",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "itil4-foundation": 0.4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gov-experience",
+    "phase": "specific",
+    "domain": "governance",
+    "text": "Ton expérience en management ou en sécurité ?",
+    "answers": [
+      {
+        "label": "5 ans et plus",
+        "emoji": "🧓",
+        "effects": {
+          "axes": {
+            "governance": 2
+          },
+          "certs": {
+            "cissp": 0.2,
+            "cism": 0.2,
+            "cisa": 0.1,
+            "pmp": 0.1
+          },
+          "level": 4
+        }
+      },
+      {
+        "label": "Quelques années",
+        "emoji": "🧑",
+        "effects": {
+          "axes": {
+            "governance": 2
+          },
+          "certs": {
+            "iso27001-li": 0.1,
+            "iso27001-la": 0.1,
+            "pmp": 0.1
+          },
+          "level": 3
+        }
+      },
+      {
+        "label": "Je débute",
+        "emoji": "🐣",
+        "effects": {
+          "axes": {
+            "governance": 2
+          },
+          "certs": {
+            "isc2-cc": 0.2,
+            "itil4-foundation": 0.1,
+            "prince2-foundation": 0.1,
+            "sc-900": 0.1
+          },
+          "level": 1
+        }
+      }
+    ]
+  },
+  {
+    "id": "gov-referentiel",
+    "phase": "specific",
+    "domain": "governance",
+    "text": "Ton référentiel de chevet ?",
+    "answers": [
+      {
+        "label": "ISO 27001",
+        "emoji": "📘",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "iso27001-li": 0.2,
+            "iso27001-la": 0.2
+          }
+        }
+      },
+      {
+        "label": "Les 8 domaines du CBK",
+        "emoji": "📕",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "defensive": 1
+          },
+          "certs": {
+            "cissp": 0.5
+          }
+        }
+      },
+      {
+        "label": "COBIT et les contrôles",
+        "emoji": "📗",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "cisa": 0.3
+          }
+        }
+      },
+      {
+        "label": "ITIL",
+        "emoji": "📙",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "itil4-foundation": 0.3
+          }
+        }
+      },
+      {
+        "label": "PMBOK ou PRINCE2",
+        "emoji": "📓",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "pmp": 0.2,
+            "prince2-foundation": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gov-audit",
+    "phase": "specific",
+    "domain": "governance",
+    "text": "Audit : tu préfères…",
+    "answers": [
+      {
+        "label": "Auditer les autres",
+        "emoji": "🔍",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "iso27001-la": 0.4,
+            "cisa": 0.2
+          }
+        }
+      },
+      {
+        "label": "Mettre en place le système qu'on auditera",
+        "emoji": "🏗️",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "iso27001-li": 0.4,
+            "cism": 0.1
+          }
+        }
+      },
+      {
+        "label": "Ni l'un ni l'autre, je pilote des projets",
+        "emoji": "🚦",
+        "effects": {
+          "axes": {
+            "governance": 2
+          },
+          "certs": {
+            "pmp": 0.2,
+            "prince2-foundation": 0.2,
+            "psm-1": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gov-projet",
+    "phase": "specific",
+    "domain": "governance",
+    "text": "Ta façon de mener un projet ?",
+    "answers": [
+      {
+        "label": "Agile, en sprints",
+        "emoji": "🌀",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "dev": 1
+          },
+          "certs": {
+            "psm-1": 0.4
+          }
+        }
+      },
+      {
+        "label": "Classique, gros projets, gros budgets",
+        "emoji": "🏗️",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "pmp": 0.4
+          }
+        }
+      },
+      {
+        "label": "Méthode structurée, très utilisée en Europe",
+        "emoji": "🇪🇺",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "prince2-foundation": 0.4
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gov-public",
+    "phase": "specific",
+    "domain": "governance",
+    "text": "Tu préfères convaincre…",
+    "answers": [
+      {
+        "label": "Le comité de direction",
+        "emoji": "🏛️",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "cism": 0.2,
+            "cissp": 0.2
+          }
+        }
+      },
+      {
+        "label": "Les équipes techniques",
+        "emoji": "🛠️",
+        "effects": {
+          "axes": {
+            "governance": 1,
+            "defensive": 1,
+            "sysadmin": 1
+          },
+          "certs": {
+            "itil4-foundation": 0.2,
+            "comptia-security-plus": 0.1
+          }
+        }
+      },
+      {
+        "label": "Les auditeurs externes",
+        "emoji": "🧾",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "iso27001-li": 0.2,
+            "cisa": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gov-risque",
+    "phase": "specific",
+    "domain": "governance",
+    "text": "Les risques, tu les…",
+    "answers": [
+      {
+        "label": "Analyse et traite avec la direction",
+        "emoji": "⚖️",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "cism": 0.3,
+            "iso27001-li": 0.1
+          }
+        }
+      },
+      {
+        "label": "Contrôle et vérifie",
+        "emoji": "✔️",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "cisa": 0.3,
+            "iso27001-la": 0.1
+          }
+        }
+      },
+      {
+        "label": "Couvre avec des mesures techniques",
+        "emoji": "🛡️",
+        "effects": {
+          "axes": {
+            "governance": 1,
+            "defensive": 2
+          },
+          "certs": {
+            "cissp": 0.2,
+            "comptia-securityx": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gov-microsoft",
+    "phase": "specific",
+    "domain": "governance",
+    "text": "Conformité dans Microsoft 365 (Purview, étiquettes) ?",
+    "answers": [
+      {
+        "label": "Oui, c'est mon environnement",
+        "emoji": "🪟",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "cloud": 1
+          },
+          "certs": {
+            "sc-900": 0.5
+          }
+        }
+      },
+      {
+        "label": "Je préfère les référentiels indépendants",
+        "emoji": "📚",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "iso27001-li": 0.1,
+            "cissp": 0.1
+          }
+        }
+      },
+      {
+        "label": "Connais pas",
+        "emoji": "🤷",
+        "effects": {
+          "axes": {
+            "governance": 1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gov-reconnaissance",
+    "phase": "specific",
+    "domain": "governance",
+    "text": "Ta certif doit surtout être…",
+    "answers": [
+      {
+        "label": "La plus reconnue au monde en sécurité",
+        "emoji": "🌍",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "defensive": 1
+          },
+          "certs": {
+            "cissp": 0.6
+          }
+        }
+      },
+      {
+        "label": "Taillée pour le management de la sécu",
+        "emoji": "👔",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "cism": 0.4
+          }
+        }
+      },
+      {
+        "label": "Une première marche abordable",
+        "emoji": "🪜",
+        "effects": {
+          "axes": {
+            "governance": 1,
+            "defensive": 1
+          },
+          "certs": {
+            "isc2-cc": 0.3,
+            "sc-900": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "gov-mix",
+    "phase": "specific",
+    "domain": "governance",
+    "text": "Gouvernance et technique ?",
+    "answers": [
+      {
+        "label": "100 % gouvernance",
+        "emoji": "📑",
+        "effects": {
+          "axes": {
+            "governance": 3
+          },
+          "certs": {
+            "cism": 0.2,
+            "cisa": 0.2,
+            "pmp": 0.1
+          }
+        }
+      },
+      {
+        "label": "Un mix des deux",
+        "emoji": "🔀",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "defensive": 2
+          },
+          "certs": {
+            "cissp": 0.2,
+            "comptia-securityx": 0.2
+          }
+        }
+      },
+      {
+        "label": "Gouvernance des services IT au quotidien",
+        "emoji": "🛎️",
+        "effects": {
+          "axes": {
+            "governance": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "itil4-foundation": 0.3
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-console",
+    "phase": "specific",
+    "domain": "cloud",
+    "text": "Ta première console cloud ?",
+    "answers": [
+      {
+        "label": "La console AWS",
+        "emoji": "🟧",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "aws-ccp": 0.4,
+            "aws-saa": 0.1
+          }
+        }
+      },
+      {
+        "label": "Le portail Azure",
+        "emoji": "🔷",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "az-900": 0.3,
+            "az-104": 0.2
+          }
+        }
+      },
+      {
+        "label": "La console Google Cloud",
+        "emoji": "🟦",
+        "effects": {
+          "axes": {
+            "cloud": 2
+          },
+          "certs": {
+            "gcp-cdl": 0.3,
+            "gcp-ace": 0.2
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "cloud-admin",
+    "phase": "specific",
+    "domain": "cloud",
+    "text": "Administrer le cloud au quotidien, c'est…",
+    "answers": [
+      {
+        "label": "Azure : VM, Entra ID, stockage, réseaux virtuels",
+        "emoji": "🔷",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "az-104": 0.5
+          }
+        }
+      },
+      {
+        "label": "Google Cloud : projets, IAM, GKE",
+        "emoji": "🟦",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "sysadmin": 1
+          },
+          "certs": {
+            "gcp-ace": 0.5
+          }
+        }
+      },
+      {
+        "label": "AWS : EC2, VPC, S3",
+        "emoji": "🟧",
+        "effects": {
+          "axes": {
+            "cloud": 2,
+            "network": 1
+          },
+          "certs": {
+            "aws-saa": 0.4
+          }
+        }
+      },
+      {
+        "label": "Pas pour moi, je conçois ou je code",
+        "emoji": "✏️",
+        "effects": {
+          "axes": {
+            "cloud": 1,
+            "dev": 1
+          },
+          "certs": {
+            "aws-developer": 0.1,
+            "az-305": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "net-wifi",
+    "phase": "specific",
+    "domain": "network",
+    "text": "Wi-Fi et VPN ?",
+    "answers": [
+      {
+        "label": "Je déploie le Wi-Fi d'une entreprise entière",
+        "emoji": "📶",
+        "effects": {
+          "axes": {
+            "network": 3
+          },
+          "certs": {
+            "ccna": 0.2,
+            "ccnp-enterprise": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je fais marcher celui de la maison",
+        "emoji": "🏠",
+        "effects": {
+          "axes": {
+            "network": 1,
+            "sysadmin": 1
+          },
+          "certs": {
+            "comptia-network-plus": 0.2,
+            "comptia-a-plus": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je préfère auditer leur sécurité",
+        "emoji": "🔓",
+        "effects": {
+          "axes": {
+            "network": 1,
+            "offensive": 2
+          },
+          "certs": {
+            "ejpt": 0.1,
+            "comptia-pentest-plus": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "data-restitution",
+    "phase": "specific",
+    "domain": "data",
+    "text": "Tu présentes tes analyses comment ?",
+    "answers": [
+      {
+        "label": "Un rapport Power BI interactif",
+        "emoji": "📊",
+        "effects": {
+          "axes": {
+            "data": 3
+          },
+          "certs": {
+            "pl-300": 0.3
+          }
+        }
+      },
+      {
+        "label": "Une belle visualisation Tableau",
+        "emoji": "🎨",
+        "effects": {
+          "axes": {
+            "data": 3
+          },
+          "certs": {
+            "tableau-specialist": 0.3
+          }
+        }
+      },
+      {
+        "label": "Des slides avec quelques graphes",
+        "emoji": "🖼️",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "governance": 1
+          },
+          "certs": {
+            "google-data-analytics": 0.3
+          }
+        }
+      },
+      {
+        "label": "Un notebook qu'on peut rejouer",
+        "emoji": "📓",
+        "effects": {
+          "axes": {
+            "data": 2,
+            "dev": 1
+          },
+          "certs": {
+            "databricks-de-associate": 0.2,
+            "pcap": 0.1
+          }
+        }
+      }
+    ]
+  },
+  {
+    "id": "sys-windows",
+    "phase": "specific",
+    "domain": "sysadmin",
+    "text": "Active Directory côté administration ?",
+    "answers": [
+      {
+        "label": "Je gère les comptes, les groupes et les GPO",
+        "emoji": "👥",
+        "effects": {
+          "axes": {
+            "sysadmin": 3
+          },
+          "certs": {
+            "comptia-a-plus": 0.2,
+            "az-104": 0.2
+          }
+        }
+      },
+      {
+        "label": "Je le migre vers Entra ID",
+        "emoji": "🔷",
+        "effects": {
+          "axes": {
+            "sysadmin": 1,
+            "cloud": 2
+          },
+          "certs": {
+            "az-104": 0.3,
+            "sc-900": 0.1
+          }
+        }
+      },
+      {
+        "label": "Je préfère Linux",
+        "emoji": "🐧",
+        "effects": {
+          "axes": {
+            "sysadmin": 2
+          },
+          "certs": {
+            "rhcsa": 0.1,
+            "lpic-1": 0.1,
+            "comptia-linux-plus": 0.1
+          }
         }
       }
     ]

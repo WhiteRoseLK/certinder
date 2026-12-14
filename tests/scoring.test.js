@@ -3,30 +3,30 @@ import {
   AXES,
   computeProfile,
   decodeAnswers,
+  dominantAxes,
   encodeAnswers,
   levelFactor,
   pathFor,
-  dominantAxes,
   profileSummary,
   recommend,
   scoreCert,
 } from '../src/scoring.js';
-import { answersFrom, certsData, questions } from './helpers.js';
+import { answersFrom, certs, questions, questionsById } from './helpers.js';
 
-const certs = certsData.certs;
 const ids = (result) => result.picks.map((p) => p.cert.id);
+const profileOf = (choices) => computeProfile(answersFrom(choices), questionsById);
 
-// Index des réponses dans data/questions.json
-const OFFENSIVE = { film: 0, vendredi: 1, jouet: 0, vibe: 0, interlocuteur: 0, terminal: 3, cloud: 2, code: 0, mission: 0 };
-const GOVERNANCE = { film: 4, vendredi: 3, jouet: 4, vibe: 5, interlocuteur: 1, terminal: 2, cloud: 1, code: 4, mission: 5 };
-const CLOUD = { film: 3, vendredi: 2, jouet: 3, vibe: 3, interlocuteur: 0, terminal: 1, cloud: 0, code: 1, mission: 2 };
+// Index des réponses dans data/questions.json (phase générale)
+const OFFENSIVE = { verbe: 0, mission: 0, vendredi: 1, jouet: 0 };
+const GOVERNANCE = { verbe: 6, mission: 7, vendredi: 5, jouet: 5 };
+const CLOUD = { verbe: 4, mission: 2, vendredi: 2, jouet: 3 };
 const BEGINNER = { situation: 0, niveau: 0 };
 const EXPERT = { situation: 3, niveau: 3 };
 const NO_LIMITS = { temps: 3, langue: 0, format: 2 };
 
 describe('computeProfile', () => {
   it('normalise les axes sur 100 et met l’axe dominant à 100', () => {
-    const p = computeProfile(answersFrom({ ...OFFENSIVE, ...BEGINNER, ...NO_LIMITS }), questions);
+    const p = profileOf({ ...OFFENSIVE, ...BEGINNER, ...NO_LIMITS });
     expect(p.axes.offensive).toBe(100);
     for (const a of AXES) expect(p.axes[a]).toBeGreaterThanOrEqual(0);
     expect(p.level).toBe(1);
@@ -35,15 +35,23 @@ describe('computeProfile', () => {
   });
 
   it('lit les contraintes', () => {
-    const p = computeProfile(answersFrom({ ...OFFENSIVE, ...EXPERT, temps: 0, langue: 1, format: 1 }), questions);
+    const p = profileOf({ ...OFFENSIVE, ...EXPERT, temps: 0, langue: 1, format: 1 });
     expect(p).toMatchObject({ level: 4, maxWeeks: 4, lang: 'fr', format: 'pratique' });
+  });
+
+  it('cumule les bonus d’affinité par certif', () => {
+    const p = profileOf({ ...OFFENSIVE, 'off-plateforme': 0, 'off-progression': 2 });
+    expect(p.certBonus['htb-cpts']).toBeCloseTo(0.7);
+  });
+
+  it('ignore une réponse inconnue', () => {
+    expect(computeProfile([{ q: 'nope', a: 0 }], questionsById).axes.offensive).toBe(0);
   });
 });
 
 describe('dominantAxes / profileSummary', () => {
   it('met l’axe dominant en premier', () => {
-    const p = computeProfile(answersFrom({ ...GOVERNANCE, ...NO_LIMITS }), questions);
-    expect(dominantAxes(p.axes)[0]).toBe('governance');
+    expect(dominantAxes(profileOf({ ...GOVERNANCE, ...NO_LIMITS }).axes)[0]).toBe('governance');
   });
 
   it('résume le profil en une phrase sobre', () => {
@@ -65,24 +73,38 @@ describe('levelFactor', () => {
   });
 });
 
+describe('scoreCert', () => {
+  it('donne l’avantage à la certif désignée par une réponse spécifique', () => {
+    const base = profileOf({ ...OFFENSIVE, ...EXPERT, ...NO_LIMITS });
+    const withBonus = profileOf({ ...OFFENSIVE, ...EXPERT, ...NO_LIMITS, 'off-c2': 0 });
+    const crto = certs.find((c) => c.id === 'crto');
+    expect(scoreCert(crto, withBonus)).toBeGreaterThan(scoreCert(crto, base));
+  });
+
+  it('reste entre 0 et 1, bonus plafonné compris', () => {
+    const p = { ...profileOf({ ...OFFENSIVE, ...BEGINNER }), certBonus: { ejpt: 99 } };
+    const ejpt = certs.find((c) => c.id === 'ejpt');
+    expect(scoreCert(ejpt, p)).toBeLessThanOrEqual(1);
+    expect(scoreCert(ejpt, p)).toBeGreaterThan(0);
+  });
+});
+
 describe('recommend', () => {
   it('donne 3 certifs offensives à un pentesteur débutant, sans OSCP', () => {
-    const p = computeProfile(answersFrom({ ...OFFENSIVE, ...BEGINNER, ...NO_LIMITS }), questions);
-    const r = recommend(p, certs);
+    const r = recommend(profileOf({ ...OFFENSIVE, ...BEGINNER, ...NO_LIMITS }), certs);
     expect(r.picks).toHaveLength(3);
     expect(ids(r)).toContain('ejpt');
     expect(ids(r)).not.toContain('oscp');
     for (const pick of r.picks) expect(pick.cert.axes.offensive).toBeGreaterThan(0);
   });
 
-  it('propose l’OSCP à un pentesteur confirmé sans contrainte', () => {
-    const p = computeProfile(answersFrom({ ...OFFENSIVE, ...EXPERT, ...NO_LIMITS }), questions);
-    expect(ids(recommend(p, certs))).toContain('oscp');
+  it('propose l’OSCP à un pentesteur confirmé qui vise la référence', () => {
+    const r = recommend(profileOf({ ...OFFENSIVE, ...EXPERT, ...NO_LIMITS, 'off-progression': 1 }), certs);
+    expect(ids(r)[0]).toBe('oscp');
   });
 
   it('respecte la langue française', () => {
-    const p = computeProfile(answersFrom({ ...GOVERNANCE, ...EXPERT, temps: 3, langue: 1, format: 2 }), questions);
-    const r = recommend(p, certs);
+    const r = recommend(profileOf({ ...GOVERNANCE, ...EXPERT, temps: 3, langue: 1, format: 2 }), certs);
     expect(r.relaxed).toEqual([]);
     for (const { cert } of r.picks) {
       expect(cert.languages).toContain('fr');
@@ -91,42 +113,37 @@ describe('recommend', () => {
   });
 
   it('oriente un profil cloud débutant vers des certifs cloud d’entrée', () => {
-    const p = computeProfile(answersFrom({ ...CLOUD, ...BEGINNER, ...NO_LIMITS }), questions);
-    const r = recommend(p, certs);
-    for (const { cert } of r.picks) {
+    for (const { cert } of recommend(profileOf({ ...CLOUD, ...BEGINNER, ...NO_LIMITS }), certs).picks) {
       expect(cert.axes.cloud).toBeGreaterThan(0.5);
       expect(cert.level).toBeLessThanOrEqual(2);
     }
   });
 
-  it('relâche les filtres et le signale quand il reste moins de 3 certifs', () => {
-    const p = computeProfile(answersFrom({ ...OFFENSIVE, ...EXPERT, temps: 0, langue: 1, format: 1 }), questions);
-    const r = recommend(p, certs);
+  it('relâche les filtres et le signale quand rien ne colle', () => {
+    const r = recommend(profileOf({ ...OFFENSIVE, ...EXPERT, temps: 0, langue: 1, format: 1 }), certs);
     expect(r.picks).toHaveLength(3);
     expect(r.relaxed.length).toBeGreaterThan(0);
   });
 
   it('ne signale que les filtres réellement actifs', () => {
-    const p = computeProfile(answersFrom({ ...OFFENSIVE, ...EXPERT, temps: 3, langue: 0, format: 1 }), questions);
-    expect(recommend(p, certs).relaxed).not.toContain('lang');
-  });
-
-  it('ne tient pas compte du prix', () => {
-    const p = computeProfile(answersFrom({ ...OFFENSIVE, ...EXPERT, ...NO_LIMITS }), questions);
-    const withPrice = (eur) => certs.map((c) => ({ ...c, priceEur: eur }));
-    expect(ids(recommend(p, withPrice(0)))).toEqual(ids(recommend(p, certs)));
-    expect(ids(recommend(p, withPrice(5000)))).toEqual(ids(recommend(p, certs)));
-    expect(scoreCert({ ...certs[0], priceEur: 0 }, p)).toBe(scoreCert({ ...certs[0], priceEur: 5000 }, p));
+    const r = recommend(profileOf({ ...OFFENSIVE, ...EXPERT, temps: 3, langue: 0, format: 1 }), certs);
+    expect(r.relaxed).not.toContain('lang');
   });
 
   it('est déterministe', () => {
-    const p = computeProfile(answersFrom({ ...CLOUD, ...NO_LIMITS }), questions);
+    const p = profileOf({ ...CLOUD, ...NO_LIMITS });
     expect(ids(recommend(p, certs))).toEqual(ids(recommend(p, certs)));
   });
 
+  it('ne tient pas compte du prix', () => {
+    const p = profileOf({ ...OFFENSIVE, ...EXPERT, ...NO_LIMITS });
+    const withPrice = (eur) => certs.map((c) => ({ ...c, priceEur: eur }));
+    expect(ids(recommend(p, withPrice(0)))).toEqual(ids(recommend(p, certs)));
+    expect(ids(recommend(p, withPrice(5000)))).toEqual(ids(recommend(p, certs)));
+  });
+
   it('donne des raisons et un parcours qui commence par la certif', () => {
-    const p = computeProfile(answersFrom({ ...OFFENSIVE, ...BEGINNER, ...NO_LIMITS }), questions);
-    for (const pick of recommend(p, certs).picks) {
+    for (const pick of recommend(profileOf({ ...OFFENSIVE, ...BEGINNER, ...NO_LIMITS }), certs).picks) {
       expect(pick.reasons.length).toBeGreaterThan(0);
       expect(pick.path[0]).toBe(pick.cert);
       expect(pick.match).toBeGreaterThan(0);
@@ -143,15 +160,20 @@ describe('pathFor', () => {
 });
 
 describe('lien de partage', () => {
-  it('encode puis décode à l’identique', () => {
-    const answers = answersFrom({ ...CLOUD, temps: 2, langue: 1 });
-    expect(decodeAnswers(encodeAnswers(answers), questions)).toEqual(answers);
+  it('encode puis décode à l’identique, dans l’ordre', () => {
+    const answers = answersFrom({ ...CLOUD, ...BEGINNER, 'cloud-k8s': 2, 'gov-mix': 1 });
+    const code = encodeAnswers(answers, questions);
+    expect(code).toMatch(/^[0-9a-z]+$/);
+    expect(decodeAnswers(code, questions)).toEqual(answers);
   });
 
   it('rejette un code invalide', () => {
-    expect(decodeAnswers('abc', questions)).toBeNull();
-    expect(decodeAnswers('9'.repeat(questions.length), questions)).toBeNull();
-    expect(decodeAnswers('0'.repeat(questions.length - 1), questions)).toBeNull();
+    expect(decodeAnswers('', questions)).toBeNull();
+    expect(decodeAnswers('0102', questions)).toBeNull(); // longueur pas multiple de 3
+    expect(decodeAnswers('zz0', questions)).toBeNull(); // question inexistante
+    expect(decodeAnswers('009', questions)).toBeNull(); // réponse hors limites
+    expect(decodeAnswers('000000', questions)).toBeNull(); // question en double
+    expect(decodeAnswers('01020304010310', questions)).toBeNull(); // ancien lien v0
     expect(decodeAnswers(undefined, questions)).toBeNull();
   });
 });

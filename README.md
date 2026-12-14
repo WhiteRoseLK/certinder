@@ -1,6 +1,6 @@
 # certinder
 
-Quiz fun pour trouver la certification IT faite pour toi : 14 questions, un radar de ton profil et ton top 3 des certifications (prix, difficulté, parcours conseillé). Site statique, sans compte ni backend.
+Quiz fun pour trouver la certification IT faite pour toi : un quiz adaptatif (15 à 30 questions tirées d'une banque de 83, plus longues quand ton profil est flou), un radar de ton profil et ton top 3 des certifications (prix, difficulté, parcours conseillé). Site statique, sans compte ni backend.
 
 ## Lancer en local
 
@@ -22,4 +22,6 @@ Les captures des tests e2e sont écrites dans `test-results/screens/`.
 
 ## Documentation
 
-- [Données et scoring](docs/data.md) : schéma des certifications, vérification des prix, logique de recommandation.
+- [Données et scoring](docs/data.md) : schéma des certifications et des questions, vérification des prix, recommandation, quiz adaptatif et son calibrage.
+
+`node scripts/simulate.mjs` simule le quiz (longueur, certifs atteignables).

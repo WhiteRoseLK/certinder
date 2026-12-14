@@ -179,6 +179,22 @@ h2:focus {
   transition: width 0.25s ease;
 }
 
+.progress-label {
+  margin: -20px 0 20px;
+  font-size: 0.85rem;
+  color: var(--muted);
+}
+
+.finish-now {
+  display: block;
+  margin: 24px auto 0;
+}
+
+.answered {
+  color: var(--muted);
+  margin: 4px 0 0;
+}
+
 .question h2 {
   font-size: clamp(1.5rem, 4.5vw, 2.3rem);
   margin: 0 0 24px;

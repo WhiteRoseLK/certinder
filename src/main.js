@@ -2,12 +2,14 @@ import { el } from './dom.js';
 import { radarSvg } from './radar.js';
 import { drawCard } from './share.js';
 import { FORMAT_LABELS, RELAX_LABELS, difficulty, languages, price } from './format.js';
-import { computeProfile, decodeAnswers, encodeAnswers, profileSummary, recommend } from './scoring.js';
+import { createQuiz, MAX_QUESTIONS, MIN_QUESTIONS } from './adaptive.js';
+import { decodeAnswers, encodeAnswers, profileSummary, recommend } from './scoring.js';
 
 const app = document.getElementById('app');
 let data;
-let answers = [];
-let current = 0;
+let quiz;
+let answers = []; // [{ q: id de question, a: index de réponse }]
+let currentQuestion = null;
 
 async function loadData() {
   const [certs, questions] = await Promise.all(
@@ -30,7 +32,7 @@ function renderHome() {
       { class: 'screen home' },
       el('p', { class: 'logo', 'aria-hidden': 'true' }, '🔥'),
       el('h1', { tabindex: '-1', 'data-autofocus': true }, 'Certinder'),
-      el('p', { class: 'pitch' }, `Swipe ton avenir. ${data.questions.length} questions, zéro jugement (ou presque), et on te présente les certifs IT faites pour toi.`),
+      el('p', { class: 'pitch' }, `Swipe ton avenir. ${MIN_QUESTIONS} à ${MAX_QUESTIONS} questions qui s’adaptent à tes réponses, zéro jugement (ou presque), et on te présente les certifs IT faites pour toi.`),
       el(
         'ul',
         { class: 'home-points' },
@@ -39,24 +41,45 @@ function renderHome() {
         el('li', {}, '🙈 Pas de compte, rien ne quitte ton navigateur'),
       ),
       el('button', { class: 'btn btn-primary', onclick: startQuiz }, 'C’est parti'),
-      el('p', { class: 'hint' }, 'Au clavier : chiffres 1 à 6 pour répondre, Retour arrière pour revenir.'),
+      el('p', { class: 'hint' }, 'Au clavier : chiffres pour répondre, Retour arrière pour revenir.'),
     ),
   );
 }
 
 function startQuiz() {
   answers = [];
-  current = 0;
   history.replaceState(null, '', location.pathname);
-  renderQuestion();
+  advance();
 }
 
-function renderQuestion() {
-  const q = data.questions[current];
-  const total = data.questions.length;
-  const progress = Math.round((current / total) * 100);
+/** Affiche la question suivante, ou le résultat quand le quiz a fini. */
+function advance() {
+  currentQuestion = quiz.next(answers);
+  if (currentQuestion) renderQuestion(currentQuestion);
+  else finish();
+}
+
+function finish() {
+  history.pushState(null, '', `#r=${encodeAnswers(answers, data.questions)}`);
+  renderResult(answers);
+}
+
+/**
+ * Jauge : pendant l'échauffement, l'avancée dans les questions générales ;
+ * ensuite, la netteté du top 3 (100 % = le quiz peut s'arrêter).
+ */
+function gauge() {
+  if (quiz.inGeneralPhase(answers)) {
+    return { label: 'Échauffement', value: Math.round((answers.length / quiz.general.length) * 100), title: 'Questions générales' };
+  }
+  return { label: 'Netteté du match', value: Math.round(quiz.clarity(answers) * 100), title: 'Netteté de ton top 3' };
+}
+
+function renderQuestion(q) {
+  const { label, value, title } = gauge();
   const bar = el('div', { class: 'progress-bar' });
-  bar.style.width = `${progress}%`; // CSSOM : autorisé par la CSP, contrairement à un attribut style
+  bar.style.width = `${value}%`; // CSSOM : autorisé par la CSP, contrairement à un attribut style
+  const canFinish = !quiz.inGeneralPhase(answers);
   show(
     el(
       'section',
@@ -65,13 +88,14 @@ function renderQuestion() {
         'div',
         { class: 'progress-row' },
         el('button', { class: 'btn btn-ghost', onclick: goBack, 'aria-label': 'Question précédente' }, '← Retour'),
-        el('span', { class: 'progress-text' }, `${current + 1} / ${total}`),
+        el('span', { class: 'progress-text' }, `Question ${answers.length + 1}`),
       ),
       el(
         'div',
-        { class: 'progress', role: 'progressbar', 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(progress) },
+        { class: 'progress', role: 'progressbar', 'aria-label': title, 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(value) },
         bar,
       ),
+      el('p', { class: 'progress-label' }, `${label} : ${value} %`),
       el('h2', { tabindex: '-1', 'data-autofocus': true }, q.text),
       el(
         'div',
@@ -86,27 +110,21 @@ function renderQuestion() {
           ),
         ),
       ),
+      canFinish ? el('button', { class: 'btn btn-secondary finish-now', onclick: finish }, 'Voir mon résultat maintenant') : null,
     ),
   );
 }
 
 function choose(index) {
-  answers[current] = index;
-  if (current < data.questions.length - 1) {
-    current += 1;
-    renderQuestion();
-  } else {
-    const code = encodeAnswers(answers);
-    history.pushState(null, '', `#r=${code}`);
-    renderResult(answers);
-  }
+  answers = [...answers, { q: currentQuestion.id, a: index }];
+  advance();
 }
 
 function goBack() {
-  if (current === 0) renderHome();
+  if (!answers.length) renderHome();
   else {
-    current -= 1;
-    renderQuestion();
+    answers = answers.slice(0, -1);
+    advance();
   }
 }
 
@@ -159,8 +177,8 @@ function formatDate(iso) {
   return new Date(`${iso}T00:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
-function renderResult(answerIndexes) {
-  const profile = computeProfile(answerIndexes, data.questions);
+function renderResult(givenAnswers) {
+  const profile = quiz.profileOf(givenAnswers);
   const { picks, relaxed } = recommend(profile, data.certsData.certs);
   const summary = profileSummary(profile.axes);
 
@@ -173,6 +191,7 @@ function renderResult(answerIndexes) {
         'div',
         { class: 'result-profile' },
         el('p', { class: 'match-title' }, '🔥 It’s a match !'),
+        el('p', { class: 'answered' }, `Après ${givenAnswers.length} questions`),
         el('h2', { tabindex: '-1', 'data-autofocus': true }, 'Ton profil : ', el('span', { class: 'accent' }, summary)),
         radarSvg(profile.axes),
         el(
@@ -212,9 +231,9 @@ function downloadCard(profile, summary, picks) {
 }
 
 function route() {
-  const match = location.hash.match(/^#r=(\d+)$/);
+  const match = location.hash.match(/^#r=([0-9a-z]+)$/);
   const decoded = match && decodeAnswers(match[1], data.questions);
-  if (decoded) {
+  if (decoded && quiz.isPlayable(decoded)) {
     answers = decoded;
     renderResult(decoded);
   } else renderHome();
@@ -223,7 +242,7 @@ function route() {
 document.addEventListener('keydown', (event) => {
   if (!app.querySelector('.question') || event.ctrlKey || event.metaKey || event.altKey) return;
   const n = Number(event.key);
-  if (Number.isInteger(n) && n >= 1 && n <= data.questions[current].answers.length) {
+  if (Number.isInteger(n) && n >= 1 && n <= currentQuestion.answers.length) {
     event.preventDefault();
     choose(n - 1);
   } else if (event.key === 'Backspace') {
@@ -237,6 +256,7 @@ window.addEventListener('popstate', route);
 loadData()
   .then((loaded) => {
     data = loaded;
+    quiz = createQuiz(data.questions, data.certsData.certs);
     route();
   })
   .catch(() => show(el('p', { class: 'loading' }, 'Oups, impossible de charger les données. Recharge la page ?')));
