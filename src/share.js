@@ -1,12 +1,10 @@
-import { AXES } from './scoring.js';
-import { radarPoints } from './radar.js';
 import { price } from './format.js';
 
 const W = 1080;
 const H = 1080;
 
-/** Dessine la carte de résultat partageable et renvoie le canvas. */
-export function drawCard(profile, summary, picks) {
+/** Dessine la carte de résultat partageable (métier et premières certifs du parcours) et renvoie le canvas. */
+export function drawCard(job, picks) {
   const canvas = document.createElement('canvas');
   canvas.width = W;
   canvas.height = H;
@@ -21,38 +19,30 @@ export function drawCard(profile, summary, picks) {
   ctx.fillStyle = '#fff';
   ctx.textAlign = 'center';
   ctx.font = 'bold 48px system-ui, sans-serif';
-  ctx.fillText('🔥 Certinder · It’s a match !', W / 2, 110);
+  ctx.fillText('🔥 Certinder · It’s a match !', W / 2, 120);
   ctx.font = '34px system-ui, sans-serif';
-  ctx.fillText('Mon profil', W / 2, 220);
-  ctx.font = 'bold 56px system-ui, sans-serif';
-  wrap(ctx, summary, W / 2, 300, W - 120, 64);
+  ctx.fillText('Mon futur métier', W / 2, 260);
+  ctx.font = 'bold 64px system-ui, sans-serif';
+  const y = wrap(ctx, job.name, W / 2, 350, W - 120, 74);
+  ctx.font = '30px system-ui, sans-serif';
+  wrap(ctx, job.summary, W / 2, y + 70, W - 200, 40);
 
-  // Radar
-  const cx = W / 2;
-  const cy = 560;
-  const radius = 150;
-  ctx.strokeStyle = 'rgba(255,255,255,0.35)';
-  ctx.lineWidth = 2;
-  for (const level of [50, 100]) {
-    polygon(ctx, radarPoints(Object.fromEntries(AXES.map((a) => [a, level])), cx, cy, radius));
-    ctx.stroke();
-  }
-  ctx.fillStyle = 'rgba(255,255,255,0.75)';
-  polygon(ctx, radarPoints(profile.axes, cx, cy, radius));
-  ctx.fill();
-
-  ctx.textAlign = 'left';
-  picks.forEach((pick, i) => {
-    const y = 790 + i * 80;
+  ctx.font = 'bold 34px system-ui, sans-serif';
+  ctx.fillText('Mes prochaines certifs', W / 2, 700);
+  picks.slice(0, 3).forEach((pick, i) => {
+    const top = 740 + i * 80;
     ctx.fillStyle = 'rgba(255,255,255,0.18)';
-    ctx.fillRect(80, y - 50, W - 160, 66);
+    ctx.fillRect(80, top, W - 160, 66);
     ctx.fillStyle = '#fff';
-    ctx.font = 'bold 34px system-ui, sans-serif';
-    ctx.fillText(`${i + 1}. ${truncate(ctx, pick.cert.name, W - 420)}`, 105, y - 5);
     ctx.textAlign = 'right';
     ctx.font = '30px system-ui, sans-serif';
-    ctx.fillText(`${pick.match} % · ${price(pick.cert)}`, W - 105, y - 5);
+    const cost = price(pick.cert);
+    ctx.fillText(cost, W - 105, top + 44);
+    // Le nom s'arrête avant le prix, avec une marge
+    const room = W - 105 - ctx.measureText(cost).width - 40 - 105;
     ctx.textAlign = 'left';
+    ctx.font = 'bold 32px system-ui, sans-serif';
+    ctx.fillText(truncate(ctx, pick.cert.name, room), 105, top + 44);
   });
   ctx.textAlign = 'center';
   ctx.font = '24px system-ui, sans-serif';
@@ -61,18 +51,13 @@ export function drawCard(profile, summary, picks) {
   return canvas;
 }
 
-function polygon(ctx, points) {
-  ctx.beginPath();
-  points.forEach((p, i) => (i ? ctx.lineTo(p.x, p.y) : ctx.moveTo(p.x, p.y)));
-  ctx.closePath();
-}
-
 function truncate(ctx, text, maxWidth) {
   let t = text;
   while (ctx.measureText(t).width > maxWidth && t.length > 3) t = t.slice(0, -1);
   return t === text ? t : `${t.trimEnd()}…`;
 }
 
+/** Écrit le texte sur plusieurs lignes ; renvoie l'ordonnée de la dernière ligne. */
 function wrap(ctx, text, x, y, maxWidth, lineHeight) {
   const words = text.split(' ');
   let line = '';
@@ -85,4 +70,5 @@ function wrap(ctx, text, x, y, maxWidth, lineHeight) {
     } else line = test;
   }
   ctx.fillText(line, x, y);
+  return y;
 }

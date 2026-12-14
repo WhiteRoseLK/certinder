@@ -1,6 +1,6 @@
 # certinder
 
-Quiz fun pour trouver la certification IT faite pour toi : un quiz adaptatif (15 à 30 questions tirées d'une banque de 83, plus longues quand ton profil est flou), un radar de ton profil et ton top 3 des certifications (prix, difficulté, parcours conseillé). Site statique, sans compte ni backend.
+Quiz pour trouver ton futur métier dans l'informatique ou la cyber, puis les certifications qui comptent pour ce métier. Les questions sont concrètes (tâches, livrables, outils) et s'adaptent à tes réponses : 13 à 22 questions, plus si ton profil est flou. Le résultat donne ton métier, une alternative proche en cas de doute, et un parcours de certifications débutant → confirmé → expert (prix, difficulté, justification). 22 métiers, d'après les référentiels de l'ANSSI, de l'ENISA (ECSF) et du Cigref. Site statique, sans compte ni backend.
 
 **En ligne : https://whiterose.fr/certinder/** (https://whiteroselk.github.io/certinder/ y redirige)
 
@@ -15,7 +15,7 @@ npm start          # http://localhost:4173
 
 ```sh
 npm run lint
-npm test           # scoring + validité des données (Vitest)
+npm test           # quiz adaptatif, parcours + validité des données (Vitest)
 npx playwright install chromium
 npm run test:e2e   # quiz de bout en bout, ordinateur et mobile (Playwright)
 ```
@@ -24,9 +24,9 @@ Les captures des tests e2e sont écrites dans `test-results/screens/`.
 
 ## Documentation
 
-- [Données et scoring](docs/data.md) : schéma des certifications et des questions, vérification des prix, recommandation, quiz adaptatif et son calibrage.
+- [Données et recommandation](docs/data.md) : métiers et référentiels, schéma des métiers, des questions et des certifications, vérification des prix, quiz adaptatif et son calibrage.
 
-`node scripts/simulate.mjs` simule le quiz (longueur, certifs atteignables).
+`node scripts/simulate.mjs` simule le quiz (métier retrouvé, longueur du quiz).
 
 ## Déploiement
 

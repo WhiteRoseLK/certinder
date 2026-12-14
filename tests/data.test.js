@@ -1,13 +1,13 @@
 import { describe, expect, it } from 'vitest';
-import { AXES } from '../src/scoring.js';
-import { certs, certsData, questions } from './helpers.js';
+import { STAGES } from '../src/paths.js';
+import { certs, certsData, jobs, questions } from './helpers.js';
 
 describe('data/certs.json', () => {
   it('a un avertissement sur les prix', () => {
     expect(certsData.pricesDisclaimer).toBeTruthy();
   });
 
-  it('contient une soixantaine de certifs aux id uniques', () => {
+  it('contient des certifs aux id uniques', () => {
     expect(certs.length).toBeGreaterThanOrEqual(55);
     expect(new Set(certs.map((c) => c.id)).size).toBe(certs.length);
   });
@@ -20,9 +20,7 @@ describe('data/certs.json', () => {
     expect(c.prepWeeks).toBeGreaterThan(0);
     expect(['qcm', 'pratique', 'mixte']).toContain(c.exam.format);
     expect(c.languages.length).toBeGreaterThan(0);
-    expect(Object.keys(c.axes).sort()).toEqual([...AXES].sort());
-    for (const v of Object.values(c.axes)) expect(v >= 0 && v <= 1).toBe(true);
-    expect(Math.max(...Object.values(c.axes))).toBeGreaterThan(0);
+    expect(c).not.toHaveProperty('axes');
     if (c.priceCheck.verified) {
       expect(c.priceCheck.checkedAt).toMatch(/^\d{4}-\d{2}-\d{2}$/);
       expect(c.priceCheck.source).toMatch(/^https:\/\//);
@@ -31,70 +29,95 @@ describe('data/certs.json', () => {
       // Un prix non vérifié ne porte ni date ni source : il ne peut pas passer pour vérifié
       expect(c.priceCheck).toEqual({ verified: false, checkedAt: null, source: null, official: null });
     }
-    for (const next of c.next) expect(certs.some((o) => o.id === next)).toBe(true);
   });
 
   it('ne marque jamais vérifié un total d’abonnement estimé', () => {
     for (const c of certs.filter((x) => /abonnement/i.test(x.note ?? ''))) expect(c.priceCheck.verified).toBe(false);
   });
+});
 
-  it('a au moins une certif par axe et une option gratuite', () => {
-    for (const a of AXES) expect(certs.some((c) => c.axes[a] >= 0.8)).toBe(true);
-    expect(certs.some((c) => c.priceEur === 0)).toBe(true);
+describe('data/jobs.json', () => {
+  const certIds = new Set(certs.map((c) => c.id));
+  const specialtyQuestions = new Map(questions.filter((q) => q.kind === 'specialty').map((q) => [q.id, q]));
+
+  it('a une vingtaine de métiers aux id uniques, rattachés à un référentiel', () => {
+    expect(jobs.length).toBeGreaterThanOrEqual(18);
+    expect(new Set(jobs.map((j) => j.id)).size).toBe(jobs.length);
+    for (const j of jobs) {
+      expect(j.name && j.of && j.summary, j.id).toBeTruthy();
+      expect(j.refs.length, j.id).toBeGreaterThan(0);
+      for (const ref of j.refs) expect(ref, j.id).toMatch(/^(ANSSI|ECSF|Cigref) : /);
+    }
+  });
+
+  it('donne à chaque métier un parcours en trois étapes, pour chaque spécialité', () => {
+    for (const j of jobs) {
+      const specialties = j.specialty ? specialtyQuestions.get(j.specialty).answers.map((a) => a.specialty) : [null];
+      for (const s of specialties) {
+        for (const stage of STAGES) {
+          const picks = j.track.filter((t) => t.stage === stage && (!t.specialty || t.specialty === s));
+          expect(picks.length, `${j.id} ${s} ${stage}`).toBeGreaterThanOrEqual(1);
+          expect(picks.length, `${j.id} ${s} ${stage}`).toBeLessThanOrEqual(4);
+        }
+      }
+    }
+  });
+
+  it('justifie chaque certif d’un parcours et n’utilise que des certifs et spécialités qui existent', () => {
+    for (const j of jobs)
+      for (const t of j.track) {
+        expect(certIds.has(t.cert), `${j.id} → ${t.cert}`).toBe(true);
+        expect(STAGES).toContain(t.stage);
+        expect(t.why.length, `${j.id} → ${t.cert}`).toBeGreaterThan(20);
+        if (t.specialty) expect(specialtyQuestions.get(j.specialty).answers.map((a) => a.specialty)).toContain(t.specialty);
+      }
+  });
+
+  it('place chaque certif du catalogue dans au moins un parcours', () => {
+    const used = new Set(jobs.flatMap((j) => j.track.map((t) => t.cert)));
+    for (const c of certs) expect(used.has(c.id), c.id).toBe(true);
   });
 });
 
 describe('data/questions.json', () => {
-  const general = questions.filter((q) => q.phase === 'general');
-  const certIds = new Set(certs.map((c) => c.id));
+  const jobIds = new Set(jobs.map((j) => j.id));
+  const jobQuestions = questions.filter((q) => q.kind === 'job');
 
-  it('a une banque de 80 à 100 questions aux id uniques', () => {
-    expect(questions.length).toBeGreaterThanOrEqual(80);
-    expect(questions.length).toBeLessThanOrEqual(100);
+  it('a des questions aux id uniques, dont une seule sur l’expérience', () => {
     expect(new Set(questions.map((q) => q.id)).size).toBe(questions.length);
+    for (const q of questions) expect(['job', 'specialty', 'level']).toContain(q.kind);
+    expect(questions.filter((q) => q.kind === 'level')).toHaveLength(1);
+    expect(questions.find((q) => q.kind === 'level').text).toContain('{metier}');
+    expect(questions.find((q) => q.kind === 'level').answers.map((a) => a.stage)).toEqual(STAGES);
   });
 
-  it('commence par 6 à 8 questions générales', () => {
-    expect(general.length).toBeGreaterThanOrEqual(6);
-    expect(general.length).toBeLessThanOrEqual(8);
-    expect(questions.slice(0, general.length)).toEqual(general);
-  });
-
-  it('a au plus 10 réponses par question (un chiffre dans le lien de partage)', () => {
-    for (const q of questions) {
-      expect(q.answers.length).toBeGreaterThanOrEqual(2);
-      expect(q.answers.length).toBeLessThanOrEqual(10);
+  it('a de 4 à 9 réponses par question métier (un chiffre dans le lien de partage)', () => {
+    for (const q of jobQuestions) {
+      expect(q.answers.length, q.id).toBeGreaterThanOrEqual(4);
+      expect(q.answers.length, q.id).toBeLessThanOrEqual(9);
     }
   });
 
-  it('rattache chaque question spécifique à un axe ou aux contraintes', () => {
-    for (const q of questions.filter((x) => x.phase !== 'general')) expect([...AXES, 'constraint']).toContain(q.domain);
-  });
-
-  it('n’utilise que des axes et des certifs qui existent', () => {
-    for (const q of questions)
+  it('rattache chaque réponse à 1 à 3 métiers qui existent : aucune réponse fourre-tout', () => {
+    for (const q of jobQuestions)
       for (const a of q.answers) {
-        for (const axis of Object.keys(a.effects.axes ?? {})) expect(AXES).toContain(axis);
-        for (const [id, bonus] of Object.entries(a.effects.certs ?? {})) {
-          expect(certIds.has(id), `${q.id} → ${id}`).toBe(true);
-          expect(bonus).toBeGreaterThan(0);
-        }
+        expect(a.jobs.length, `${q.id} : ${a.label}`).toBeGreaterThanOrEqual(1);
+        expect(a.jobs.length, `${q.id} : ${a.label}`).toBeLessThanOrEqual(3);
+        for (const j of a.jobs) expect(jobIds.has(j), `${q.id} → ${j}`).toBe(true);
+        expect(a.label).not.toMatch(/peu importe|un peu de tout|je ne sais pas|aucune idée/i);
       }
   });
 
-  it('rattache chaque question d’axe à des certifs qu’elle départage', () => {
-    for (const q of questions.filter((x) => x.phase !== 'general' && AXES.includes(x.domain))) {
-      const named = new Set(q.answers.flatMap((a) => Object.keys(a.effects.certs ?? {})));
-      expect(named.size, q.id).toBeGreaterThanOrEqual(2);
-    }
+  it('cite chaque métier dans au moins 8 questions', () => {
+    for (const j of jobIds) expect(jobQuestions.filter((q) => q.answers.some((a) => a.jobs.includes(j))).length, j).toBeGreaterThanOrEqual(8);
   });
 
-  it('a au moins une réponse qui désigne chaque certif', () => {
-    const named = new Set(questions.flatMap((q) => q.answers.flatMap((a) => Object.keys(a.effects.certs ?? {}))));
-    for (const c of certs) expect(named.has(c.id), c.id).toBe(true);
+  it('pose une question de spécialité qui existe pour chaque métier qui en a une', () => {
+    const ids = new Set(questions.filter((q) => q.kind === 'specialty').map((q) => q.id));
+    for (const j of jobs.filter((x) => x.specialty)) expect(ids.has(j.specialty), j.id).toBe(true);
   });
 
-  it('ne parle pas de budget', () => {
-    for (const q of questions) for (const a of q.answers) expect(a.effects).not.toHaveProperty('budgetMax');
+  it('ne parle ni de budget ni de contraintes', () => {
+    for (const q of questions) for (const a of q.answers) for (const key of ['budgetMax', 'maxWeeks', 'lang', 'format', 'axes']) expect(a).not.toHaveProperty(key);
   });
 });

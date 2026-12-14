@@ -2,7 +2,7 @@
   "name": "certinder",
   "version": "0.1.0",
   "private": true,
-  "description": "Quiz fun pour trouver la certification IT faite pour toi",
+  "description": "Quiz pour trouver son métier IT ou cyber, puis les certifications qui vont avec",
   "type": "module",
   "scripts": {
     "start": "node scripts/serve.mjs",

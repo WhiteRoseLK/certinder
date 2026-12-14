@@ -1,110 +1,131 @@
 import { describe, expect, it } from 'vitest';
-import { AXES, TOP, rankCerts } from '../src/scoring.js';
-import { DOMAIN_MIN, MAX_QUESTIONS, MIN_QUESTIONS, NET_MARGIN, STABLE_ANSWERS, createQuiz } from '../src/adaptive.js';
-import { findWinningAnswers, play, rng } from '../scripts/simulate.mjs';
-import { certs, questions } from './helpers.js';
+import {
+  ALTERNATIVE_MIN,
+  CONFIDENT,
+  EARLY_FINISH,
+  MAX_JOB_QUESTIONS,
+  MIN_JOB_QUESTIONS,
+  NOISE,
+  createQuiz,
+  likelihood,
+} from '../src/adaptive.js';
+import { jobPlayer, play, randomPlayer, rng, simulate } from '../scripts/simulate.mjs';
+import { jobs, questions } from './helpers.js';
 
-const quiz = createQuiz(questions, certs);
-const randomPlayer = (seed) => {
-  const random = rng(seed);
-  return (q) => Math.floor(random() * q.answers.length);
-};
+const quiz = createQuiz(questions, jobs);
+const byId = new Map(questions.map((q) => [q.id, q]));
+const kinds = (answers) => answers.map((x) => byId.get(x.q).kind);
+
+describe('vraisemblance', () => {
+  it('fait une distribution sur les réponses, pour chaque métier et chaque question', () => {
+    for (const q of quiz.jobQuestions)
+      for (const j of jobs) {
+        const total = q.answers.reduce((s, _, a) => s + likelihood(q, a, j.id), 0);
+        expect(total).toBeCloseTo(1, 10);
+      }
+  });
+
+  it('favorise les réponses qui citent le métier, sans exclure les autres', () => {
+    const q = byId.get('outil');
+    const pentest = q.answers.findIndex((a) => a.jobs.includes('pentester'));
+    expect(likelihood(q, pentest, 'pentester')).toBeCloseTo(1 - NOISE);
+    expect(likelihood(q, (pentest + 1) % q.answers.length, 'pentester')).toBeGreaterThan(0);
+  });
+});
 
 describe('quiz adaptatif', () => {
-  it('pose d’abord les questions générales, dans l’ordre', () => {
-    const answers = play(quiz, () => 0);
-    expect(answers.slice(0, quiz.general.length).map((x) => x.q)).toEqual(quiz.general.map((q) => q.id));
+  it('démarre avec des métiers équiprobables et la question la plus informative', () => {
+    const ps = quiz.probabilities([]);
+    for (const p of ps) expect(p).toBeCloseTo(1 / jobs.length);
+    const first = quiz.next([]);
+    const gains = quiz.jobQuestions.map((q) => quiz.informationGain(q, ps));
+    expect(quiz.informationGain(first, ps)).toBe(Math.max(...gains));
   });
 
   it('est déterministe : deux parties identiques posent les mêmes questions', () => {
-    const first = play(createQuiz(questions, certs), randomPlayer(7));
-    const second = play(createQuiz(questions, certs), randomPlayer(7));
+    const first = play(createQuiz(questions, jobs), randomPlayer(rng(7)));
+    const second = play(createQuiz(questions, jobs), randomPlayer(rng(7)));
     expect(second).toEqual(first);
   });
 
-  it('ne repose jamais une question et ne touche pas aux domaines écartés', () => {
-    for (let seed = 1; seed <= 100; seed += 1) {
-      const answers = [];
-      const choose = randomPlayer(seed);
-      for (let q = quiz.next(answers); q; q = quiz.next(answers)) {
-        expect(answers.some((x) => x.q === q.id)).toBe(false);
-        if (answers.length >= quiz.general.length && AXES.includes(q.domain)) {
-          // Domaines figés à la fin de la phase générale
-          const afterGeneral = quiz.profileOf(answers.slice(0, quiz.general.length));
-          expect(afterGeneral.axes[q.domain]).toBeGreaterThanOrEqual(DOMAIN_MIN);
-        }
-        answers.push({ q: q.id, a: choose(q) });
-      }
-    }
-  });
-
-  it('dure entre 15 et 30 questions, sans s’arrêter presque toujours à 15 (200 profils simulés)', () => {
-    const lengths = Array.from({ length: 200 }, (_, i) => play(quiz, randomPlayer(1000 + i)).length).sort((a, b) => a - b);
-    expect(lengths[0]).toBeGreaterThanOrEqual(MIN_QUESTIONS);
-    expect(lengths.at(-1)).toBeLessThanOrEqual(MAX_QUESTIONS);
-    const median = lengths[100];
-    expect(median).toBeGreaterThanOrEqual(17);
-    expect(median).toBeLessThanOrEqual(25);
-    expect(lengths.filter((l) => l === MIN_QUESTIONS).length).toBeLessThan(lengths.length * 0.4);
-    // Les profils incohérents peuvent aller jusqu'au maximum, mais pas la majorité
-    expect(lengths.filter((l) => l >= MAX_QUESTIONS).length).toBeLessThan(lengths.length * 0.35);
-  });
-
-  it('ne s’arrête tout seul que sur un top 3 net et stable', () => {
+  it('pose les questions métier, puis la spécialité éventuelle, puis l’expérience, sans jamais répéter', () => {
     for (let seed = 1; seed <= 60; seed += 1) {
-      const answers = play(quiz, randomPlayer(seed));
-      if (answers.length >= MAX_QUESTIONS || !quiz.eligible(answers).length) continue;
-      // Écart suffisant entre la 3e et la 4e certif…
-      const { pool } = rankCerts(quiz.profileOf(answers), certs);
-      expect(pool[TOP - 1].score - pool[TOP].score).toBeGreaterThanOrEqual(NET_MARGIN);
-      // …et même top 3 avant chacune des dernières réponses
-      const top3 = (a) => rankCerts(quiz.profileOf(a), certs).pool.slice(0, TOP).map((x) => x.cert.id).sort().join();
-      for (let k = 1; k <= STABLE_ANSWERS; k += 1) expect(top3(answers.slice(0, -k))).toBe(top3(answers));
-      expect(quiz.isNet(answers)).toBe(true);
+      const answers = play(quiz, randomPlayer(rng(seed)));
+      expect(new Set(answers.map((x) => x.q)).size).toBe(answers.length);
+      const k = kinds(answers);
+      expect(k.at(-1)).toBe('level');
+      const n = k.filter((x) => x === 'job').length;
+      expect(k.slice(0, n).every((x) => x === 'job')).toBe(true);
+      const { job } = quiz.result(answers);
+      expect(k.slice(n, -1)).toEqual(job.specialty ? ['specialty'] : []);
+      if (job.specialty) expect(answers[n].q).toBe(job.specialty);
     }
   });
 
-  it('pose en moyenne plus de questions à un profil flou qu’à un profil clair', () => {
-    const mean = (xs) => xs.reduce((sum, x) => sum + x, 0) / xs.length;
-    // Profil clair : toujours la réponse qui donne le plus de points sur un même axe (contraintes ouvertes)
-    const clearPlayer = (axis) => (q) => {
-      const value = ({ effects: e }) => (e.axes?.[axis] ?? 0) * 10 + (e.maxWeeks === null || e.lang === 'any' || e.format === 'any' ? 1 : 0);
-      return q.answers.reduce((best, x, i) => (value(x) > value(q.answers[best]) ? i : best), 0);
-    };
-    const clear = mean(AXES.map((axis) => play(quiz, clearPlayer(axis)).length));
-    const blurry = mean(Array.from({ length: 60 }, (_, i) => play(quiz, randomPlayer(500 + i)).length));
-    expect(blurry).toBeGreaterThan(clear + 2);
-  });
-
-  it('ne s’arrête avant le maximum que si le top 3 est net ou s’il n’y a plus rien à demander', () => {
-    for (let seed = 1; seed <= 50; seed += 1) {
-      const answers = play(quiz, randomPlayer(seed));
-      if (answers.length < MAX_QUESTIONS && quiz.clarity(answers) < 1) expect(quiz.eligible(answers)).toEqual([]);
+  it('pose entre MIN et MAX questions métier, et ne s’arrête avant le max que sur un métier sûr', () => {
+    for (let seed = 1; seed <= 60; seed += 1) {
+      const answers = play(quiz, randomPlayer(rng(100 + seed)));
+      const jobAnswers = quiz.jobAnswers(answers);
+      expect(jobAnswers.length).toBeGreaterThanOrEqual(MIN_JOB_QUESTIONS);
+      expect(jobAnswers.length).toBeLessThanOrEqual(MAX_JOB_QUESTIONS);
+      if (jobAnswers.length < MAX_JOB_QUESTIONS) expect(quiz.ranking(jobAnswers)[0].p).toBeGreaterThanOrEqual(CONFIDENT);
     }
   });
 
-  it('n’affiche une netteté de 100 % que lorsque le quiz peut s’arrêter', () => {
-    for (let seed = 1; seed <= 30; seed += 1) {
-      const answers = play(quiz, randomPlayer(seed));
-      // Tant que le quiz continue (moins de 15 questions, ou top 3 encore instable), la jauge reste sous 100 %
-      for (let n = quiz.general.length; n < answers.length; n += 1) {
-        expect(quiz.clarity(answers.slice(0, n))).toBeLessThan(1);
-      }
+  it('n’affiche une certitude de 100 % que lorsque la recherche du métier peut s’arrêter', () => {
+    for (let seed = 1; seed <= 20; seed += 1) {
+      const answers = quiz.jobAnswers(play(quiz, randomPlayer(rng(200 + seed))));
+      for (let n = 0; n < answers.length; n += 1) expect(quiz.clarity(answers.slice(0, n))).toBeLessThan(1);
+      expect(quiz.clarity(answers)).toBeLessThanOrEqual(1);
     }
   });
 
-  it('n’accepte comme partie jouable que ce que le quiz a pu poser', () => {
-    const answers = play(quiz, randomPlayer(11));
+  it('permet de passer aux dernières questions après EARLY_FINISH questions métier', () => {
+    const answers = quiz.jobAnswers(play(quiz, jobPlayer('cloud', rng(3))));
+    const prefix = answers.slice(0, EARLY_FINISH - 1);
+    expect(quiz.canFinishEarly(prefix)).toBe(false);
+    expect(quiz.next(prefix, { finishNow: true }).kind).toBe('job');
+    const early = answers.slice(0, EARLY_FINISH);
+    expect(quiz.canFinishEarly(early)).toBe(true);
+    const spe = quiz.next(early, { finishNow: true });
+    expect(spe.id).toBe('spe-cloud');
+    const withSpe = [...early, { q: spe.id, a: 1 }];
+    expect(quiz.next(withSpe).kind).toBe('level');
+    const done = [...withSpe, { q: 'experience', a: 0 }];
+    expect(quiz.next(done)).toBeNull();
+    expect(quiz.isPlayable(done)).toBe(true);
+    expect(quiz.result(done)).toMatchObject({ specialty: 'azure', stage: 'debutant' });
+  });
+
+  it('n’accepte comme partie jouable qu’une partie complète que le quiz a pu poser', () => {
+    const answers = play(quiz, randomPlayer(rng(11)));
     expect(quiz.isPlayable(answers)).toBe(true);
-    expect(quiz.isPlayable(answers.slice(0, quiz.general.length + 1))).toBe(true); // résultat demandé plus tôt
-    expect(quiz.isPlayable(answers.slice(0, quiz.general.length - 1))).toBe(false); // phase générale incomplète
-    expect(quiz.isPlayable([...answers.slice(0, 9), answers[10], answers[9]])).toBe(false); // ordre impossible
-    const forged = [...answers.slice(0, quiz.general.length), ...questions.filter((q) => q.phase !== 'general').map((q) => ({ q: q.id, a: 0 }))];
+    expect(quiz.isPlayable(answers.slice(0, -1))).toBe(false); // pas finie
+    expect(quiz.isPlayable([answers[1], answers[0], ...answers.slice(2)])).toBe(false); // ordre impossible
+    expect(quiz.isPlayable([...answers.slice(0, 3), ...answers.slice(-1)])).toBe(false); // fin trop tôt
+    const forged = [...quiz.jobQuestions.map((q) => ({ q: q.id, a: 0 })), { q: 'experience', a: 0 }];
     expect(quiz.isPlayable(forged)).toBe(false);
   });
 
-  it('permet à chaque certif de sortir en tête avec au moins un jeu de réponses', () => {
-    const missing = certs.filter((c) => !findWinningAnswers(quiz, c.id)).map((c) => c.id);
-    expect(missing).toEqual([]);
+  it('retrouve chaque métier pour un joueur cohérent, et presque toujours avec 20 % de hasard', () => {
+    const { coherent, noisy } = simulate(quiz, { perJob: 10, randoms: 0 });
+    expect(coherent.found).toBe(coherent.total);
+    expect(noisy.top1 / noisy.total).toBeGreaterThanOrEqual(0.9);
+    expect(noisy.top2 / noisy.total).toBeGreaterThanOrEqual(0.98);
+  });
+
+  it('pose plus de questions à un profil flou qu’à un profil clair', () => {
+    const median = (xs) => [...xs].sort((a, b) => a - b)[Math.floor(xs.length / 2)];
+    const { coherent, random } = simulate(quiz, { perJob: 3, randoms: 60, noise: 0 });
+    expect(median(random.lengths)).toBeGreaterThanOrEqual(median(coherent.lengths) + 3);
+  });
+
+  it('propose une alternative quand le 2e métier reste plausible', () => {
+    for (let seed = 1; seed <= 40; seed += 1) {
+      const answers = play(quiz, randomPlayer(rng(300 + seed)));
+      const [, second] = quiz.ranking(answers);
+      const { alternative } = quiz.result(answers);
+      expect(Boolean(alternative)).toBe(second.p >= ALTERNATIVE_MIN);
+    }
   });
 });
