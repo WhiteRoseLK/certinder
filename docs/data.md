@@ -1,14 +1,85 @@
-# Données et scoring
+# Données et recommandation
+
+Le quiz commence par chercher le **métier** visé. Il recommande ensuite le **parcours de certifications** de ce métier, de débutant à expert.
 
 ## Fichiers
 
-- `data/certs.json` : catalogue des certifications (réutilisable pour un futur catalogue).
-- `data/questions.json` : la banque de questions et l'effet de chaque réponse.
-- `src/scoring.js` : logique de recommandation, sans DOM (testée dans `tests/scoring.test.js`).
-- `src/adaptive.js` : choix de la question suivante et règle d'arrêt (testés dans `tests/adaptive.test.js`).
-- `scripts/simulate.mjs` : simulation du quiz (`node scripts/simulate.mjs`).
+- `data/jobs.json` : les métiers et leur parcours de certifications.
+- `data/questions.json` : la banque de questions.
+- `data/certs.json` : le catalogue des certifications (prix, examen, langues).
+- `src/adaptive.js` : le quiz adaptatif, c'est-à-dire la probabilité de chaque métier, le choix de la question suivante et la règle d'arrêt (`tests/adaptive.test.js`).
+- `src/paths.js` : le parcours d'un métier selon la spécialité choisie (`tests/paths.test.js`).
+- `src/link.js` : le lien de partage (`tests/link.test.js`).
+- `scripts/simulate.mjs` : la simulation du quiz (`node scripts/simulate.mjs`).
 
-## Schéma d'une certification
+## Métiers et référentiels
+
+La liste des métiers s'appuie sur trois référentiels :
+
+- [ECSF](https://www.enisa.europa.eu/topics/skills-and-competences/skills-development/european-cybersecurity-skills-framework-ecsf) (European Cybersecurity Skills Framework, ENISA, 2022) : ses 12 profils de la cybersécurité ;
+- [Panorama des métiers de la cybersécurité](https://cyber.gouv.fr/publications/panorama-des-metiers-de-la-cybersecurite-0) (ANSSI, édition 2020) ;
+- [Nomenclature des profils métiers du SI](https://www.cigref.fr/nomenclature-des-profils-metiers-du-si-version-2022) (Cigref, version 2022) : les métiers de l'informatique en général.
+
+Chaque métier cite ses fiches de référence (champ `refs`). Un métier n'est retenu que s'il remplit deux conditions : des questions concrètes doivent le distinguer des autres, et il doit avoir un parcours de certifications crédible. D'où ces choix :
+
+| Référentiel | Profil | Dans Certinder |
+|---|---|---|
+| ECSF | Penetration Tester | Pentester |
+| ECSF | Cyber Incident Responder, Digital Forensics Investigator | Analyste réponse à incident et forensic (la détection au quotidien relève de l'Analyste SOC, fiche ANSSI « Opérateur analyste SOC ») |
+| ECSF | Cybersecurity Implementer | Ingénieur·e sécurité ; Ingénieur·e IAM et Ingénieur·e cybersécurité industrielle (OT) en sont des spécialisations (fiche ANSSI « Spécialiste sécurité d'un domaine technique ») |
+| ECSF | Cybersecurity Architect | Architecte sécurité |
+| ECSF | Chief Information Security Officer | RSSI |
+| ECSF | Cybersecurity Risk Manager, Cyber Legal, Policy and Compliance Officer | Consultant·e GRC (risques et conformité) |
+| ECSF | Cybersecurity Auditor | Auditeur·rice sécurité |
+| ECSF | Cyber Threat Intelligence Specialist | Non retenu à part : trop proche du SOC et de la réponse à incident pour être distingué de façon fiable, et sans parcours de certifications en trois étapes |
+| ECSF | Cybersecurity Educator, Cybersecurity Researcher | Non retenus : métiers sans parcours de certifications propre |
+| Cigref | Technicien support, Administrateur systèmes, Administrateur réseaux, Administrateur de bases de données, Expert cloud, Architecte, Ingénieur de production (DevOps), Développeur, Ingénieur tests et validation, Data analyst, Data engineer, Chef de projet SI | Un métier chacun |
+
+Data scientist (Cigref) n'est pas encore au catalogue : il faudrait d'abord ajouter des certifications et vérifier leurs prix.
+
+## Schéma d'un métier (`data/jobs.json`)
+
+| Champ | Sens |
+|---|---|
+| `id` | identifiant unique et stable |
+| `name`, `of` | nom affiché, et forme « de … » utilisée dans la question sur l'expérience (« d'analyste SOC ») |
+| `summary` | une phrase sur le quotidien du métier |
+| `refs` | fiches des référentiels (`ANSSI : …`, `ECSF : …`, `Cigref : …`) |
+| `specialty` | facultatif : id de la question de spécialité à poser pour ce métier (ex. `spe-cloud`) |
+| `track` | le parcours : liste de `{ cert, stage, why, specialty? }` |
+
+Dans `track`, `stage` vaut `debutant`, `confirme` ou `expert`, et `why` justifie la certification par le métier. Une entrée qui porte une `specialty` (ex. `azure`) n'est montrée qu'aux joueurs qui l'ont choisie. Les tests imposent pour chaque métier, et pour chaque spécialité possible, de 1 à 4 certifications par étape. Chaque certification du catalogue doit aussi apparaître dans au moins un parcours.
+
+## Banque de questions (`data/questions.json`)
+
+Il existe trois sortes de questions (`kind`) :
+
+- `job` : les questions métier. Elles portent sur des tâches, des livrables, des outils ou des situations concrètes. Chaque réponse a un `label`, un `emoji` et `jobs`, la liste des **1 à 3 métiers** pour lesquels cette réponse est typique. Aucune réponse fourre-tout (« peu importe », « un peu de tout »). Il y a de 4 à 9 réponses par question, et chaque métier est cité dans au moins 8 questions.
+- `specialty` : choix qui change les certifications, posé seulement si le métier trouvé en a un : fournisseur cloud (AWS, Azure, Google Cloud), ou pentest web ou interne. Chaque réponse porte une `specialty`.
+- `level` : la question sur l'expérience. Son texte contient `{metier}`, remplacé par le métier trouvé (« Où en es-tu dans le métier de pentester ? »). Chaque réponse porte un `stage` : l'étape où commence le parcours.
+
+## Quiz adaptatif
+
+1. **Probabilité des métiers.** Au départ, tous les métiers sont équiprobables. Après chaque réponse, la probabilité de chaque métier est mise à jour (règle de Bayes). Pour une question qui cite un métier, les réponses qui le citent se partagent 85 % de vraisemblance et les autres 15 % (`NOISE`). Un vrai pentester peut donc donner une réponse hors profil sans être écarté. Une question qui ne cite pas un métier ne change rien pour lui.
+2. **Question suivante** : parmi les questions métier pas encore posées, celle qui apporte le plus d'information, c'est-à-dire qui fait le plus baisser, en moyenne, l'entropie de la distribution des métiers. Une égalité est départagée par l'ordre de la banque, donc le quiz est déterministe.
+3. **Arrêt de la recherche du métier.** Elle s'arrête après au moins 12 questions métier, dès que le métier n°1 atteint 90 % de probabilité. Elle s'arrête au plus tard à 20 questions métier, ou plus tôt s'il n'en reste plus. À partir de 6 questions métier, le bouton « Passer aux dernières questions » permet d'abréger.
+4. **Dernières questions** : la spécialité, si le métier trouvé en a une, puis l'expérience.
+5. **Résultat** : le métier n°1 et sa certitude. Un 2e métier au-dessus de 15 % est affiché comme alternative proche. Sous 50 % de certitude (`UNSURE`), le résultat invite à refaire le quiz. Vient ensuite le parcours en trois étapes, filtré par la spécialité ; l'étape qui correspond à l'expérience est marquée « Commence ici ». Le prix est affiché mais n'entre jamais dans le calcul, et il n'y a ni contrainte de temps, ni de format, ni de langue.
+6. La jauge affiche la certitude sur le métier n°1 rapportée à 90 %. Elle plafonne à 95 % tant que la recherche ne peut pas s'arrêter.
+
+### Calibrage (simulation)
+
+`node scripts/simulate.mjs`, graines fixes, 22 métiers, 33 questions métier. Un joueur « cohérent » vise un métier : il choisit une réponse qui le cite quand il y en a une, sinon une réponse au hasard. Un joueur « bruité » fait de même, mais répond au hasard une fois sur cinq.
+
+| Population | Métier retrouvé | Longueur totale du quiz |
+|---|---|---|
+| 1 100 joueurs cohérents (50 par métier) | 100 % en n°1 | min 13, médiane 13, max 14 |
+| 1 100 joueurs bruités (20 % de hasard) | 99,2 % en n°1, 99,4 % dans le top 2 | min 13, médiane 13, p90 14, max 22 |
+| 200 joueurs au hasard (profils incohérents) | sans objet ; alternative affichée dans 38,5 % des cas | min 13, médiane 21, max 22 |
+
+Un minimum de 10 questions métier donnait une médiane de 11 questions pour les profils cohérents, sans meilleure précision. Le minimum de 12 évite un quiz trop court, avec le même taux de réussite. Les profils flous continuent jusqu'au maximum : c'est voulu, leurs réponses ne désignent aucun métier.
+
+## Schéma d'une certification (`data/certs.json`)
 
 | Champ | Sens |
 |---|---|
@@ -16,12 +87,10 @@
 | `name`, `vendor`, `url` | nom, organisme, page officielle |
 | `priceEur` | prix en euros **approximatif**, affiché à titre d'information (il n'influence pas la recommandation) |
 | `priceCheck` | `{ verified, checkedAt, source, official }` (voir plus bas) |
-| `level` | difficulté de 1 (débutant) à 4 (expert) |
+| `level` | difficulté de 1 (débutant) à 4 (expert), affichée en piments |
 | `prepWeeks` | durée de préparation estimée, en semaines |
 | `exam` | `{ format: "qcm" \| "pratique" \| "mixte", hours }` |
 | `languages` | langues de l'examen (`en`, `fr`) |
-| `axes` | poids de 0 à 1 sur les 8 axes : `offensive`, `defensive`, `cloud`, `network`, `sysadmin`, `dev`, `data`, `governance` |
-| `next` | ids des certifications suivantes du parcours conseillé |
 | `note` | précision facultative (prérequis, pack formation…) |
 
 ## Prix : vérifiés ou indicatifs
@@ -31,64 +100,17 @@
 
 Pour vérifier un prix : ouvre la page officielle, renseigne `official`, `source`, `checkedAt` (AAAA-MM-JJ), passe `verified` à `true` et recalcule `priceEur`.
 
-## Banque de questions
+Certifications ajoutées avec les métiers (le 15/12/2026) :
 
-Chaque question a un `id` stable, une `phase` (`general` ou `specific`), un `domain` (un des 8 axes, `axes`, `level` ou `constraint`), un `text` et des `answers`. Chaque réponse a un `label`, un `emoji` et des `effects` :
-
-| Effet | Sens |
-|---|---|
-| `axes` | points ajoutés sur les axes |
-| `certs` | bonus d'affinité par id de certif (ex. « J'en rêve : simuler un vrai groupe d'attaquants » → `crto`) |
-| `level` | niveau de 1 à 4 (moyenne de toutes les réponses qui en donnent un) |
-| `maxWeeks`, `lang`, `format` | contraintes : temps de prépa, examen en français obligatoire ou non, format préféré |
-
-Les questions générales sont en tête du fichier, dans l'ordre où elles sont posées. Les tests imposent 80 à 100 questions, 6 à 8 générales, au plus 10 réponses par question, des axes et des certifs qui existent, et au moins une réponse qui désigne chaque certif.
-
-## Scoring
-
-1. **Profil** : chaque réponse ajoute des points sur les axes ; le total est ramené sur 100 (axe le plus fort = 100). Le niveau est la moyenne arrondie des réponses qui en donnent un. Les bonus `certs` s'additionnent par certif.
-2. **Adéquation d'une certif** (0 à 1) = similarité cosinus entre le profil et les axes de la certif, × un facteur de niveau (-30 % par niveau au-dessus du tien, -10 % par niveau en dessous), × 0,85 si le format ne correspond pas (`mixte` convient à tous).
-3. **Score** = adéquation × (1 + 0,6 × affinité) / 1,6, où l'affinité est le bonus cumulé de la certif rapporté au plafond de 0,6.
-4. **Filtres durs** : temps, langue. Tant qu'il n'y a pas 3 certifs avec une adéquation ≥ 0,5, on relâche le temps, puis la langue, et le résultat le dit. Le budget n'entre pas en compte : le prix est seulement affiché.
-5. **Résultat** : axes dominants (ceux à au moins 60 % de l'axe principal, 3 maximum), top 3 avec raisons et parcours (chaîne des `next`, 3 étapes maximum).
-
-## Quiz adaptatif
-
-1. Les questions générales sont posées d'abord, dans l'ordre.
-2. À la fin de la phase générale, chaque domaine dont l'axe est sous **25/100** est écarté une fois pour toutes : ses questions ne sont jamais posées, même si l'axe remonte ensuite. Les questions `constraint` (format d'examen) restent posables.
-3. **Question suivante** : parmi les questions éligibles, celle dont les réponses changeraient le plus les écarts entre les 6 certifs de tête. Pour chaque réponse possible, on recalcule leurs scores (centrés sur leur moyenne) ; l'utilité est la variance de ces scores d'une réponse à l'autre. Égalité départagée par l'ordre de la banque, donc le quiz est déterministe.
-4. **Arrêt** : dès 15 questions si le top 3 est net, c'est-à-dire si deux conditions sont réunies. L'écart de score entre la 3e et la 4e certif doit atteindre **0,06**. Le top 3 doit aussi être resté le même avant chacune des **3 dernières réponses**. Sinon, le quiz s'arrête à **30 questions**, ou plus tôt s'il ne reste aucune question utile. Un profil clair finit vite ; un profil flou continue tant que ses réponses font encore bouger le top 3. Le bouton « Voir mon résultat maintenant » est proposé dès la fin de la phase générale.
-5. La jauge affiche l'avancée de l'échauffement, puis la netteté du top 3 (écart / 0,06). Elle plafonne à 95 % tant que le quiz ne peut pas s'arrêter (moins de 15 questions ou top 3 encore instable).
-
-### Calibrage (simulation)
-
-`node scripts/simulate.mjs`, graines fixes, banque de 83 questions et 66 certifs :
-
-| Population | Longueur du quiz |
-|---|---|
-| 200 profils aléatoires (réponses au hasard, donc incohérents) | min 15, médiane 20, p90 30, max 30 ; 55 arrêts au maximum |
-| 66 profils cohérents (un joueur qui vise chaque certif) | min 15, médiane 19, max 30 |
-| 8 profils très clairs (toujours la réponse la plus forte sur un même axe) | 15 à 20, moyenne 17,6 |
-
-L'ancien critère (écart de 0,04 seul, maximum 25) arrêtait presque tous les quiz à 15 questions (médiane 15). Le propriétaire a demandé un arrêt plus exigeant, sans relever le minimum.
-
-Réglages essayés sur 200 profils aléatoires, en notant l'écart demandé, le nombre de réponses sans changement du top 3, puis le maximum :
-
-| Réglage | Médiane | Arrêts au maximum |
-|---|---|---|
-| 0,04 / 2 / 30 | 16 | 19 |
-| 0,04 / 3 / 30 | 18 | 26 |
-| 0,06 / 2 / 30 | 18 | 50 |
-| **0,06 / 3 / 30** | **20** | **55** |
-| 0,06 / 4 / 30 | 21 | 61 |
-| 0,08 / 4 / 35 | 24 | 64 |
-
-Le réglage retenu, 0,06 / 3 / 30, fait durer les profils flous (médiane 20) sans allonger les profils clairs (15 à 20). Les arrêts au maximum concernent surtout des profils aléatoires, donc incohérents.
-
-Avec moins de 15 questions, on peut toujours voir son résultat via le bouton dédié.
-
-**Chaque certif peut sortir n°1** : pour chaque certif, un joueur glouton répond ce qui la sert le mieux (puis, s'il le faut, avec une part de hasard à graine fixe). Les 66 certifs finissent en tête (`tests/adaptive.test.js`).
+- **Prix vérifiés** :
+  - GCFA, GICSP, GRID : 999 USD la tentative, d'après la grille GIAC. GCIH et GPEN suivent la même grille et sont passés en vérifié.
+  - TOGAF EA Foundation : 405 USD, d'après la grille de The Open Group.
+  - ISA/IEC 62443 Fundamentals Specialist : à partir de 2 268 USD pour la formation IC32, qui est obligatoire.
+- **Prix indicatifs** :
+  - SC-300 et DP-300 : prix Microsoft selon le pays.
+  - Oracle 1Z0-071 et OCP : page officielle inaccessible sans compte.
+  - ISTQB CTFL, CTAL-TA, CTAL-TAE : prix fixé par chaque centre d'examen.
 
 ## Lien de partage
 
-`#r=` suivi, pour chaque réponse, de la position de la question dans la banque en base 36 sur 2 caractères puis de l'index de la réponse (1 chiffre). Le résultat est recalculé dans le navigateur. Le lien n'est accepté que s'il correspond à une partie que le quiz a pu produire : chaque question est celle qu'il aurait posée à ce moment, et la partie compte au moins la phase générale. Un lien invalide ou fabriqué, ou un ancien lien de la v0, renvoie à l'accueil. Conséquence : modifier la banque de questions ou les seuils du quiz invalide les liens déjà partagés.
+Le lien est `#r=` suivi, pour chaque réponse, de deux éléments : la position de la question dans la banque, en base 36 sur 2 caractères, puis l'index de la réponse (1 chiffre). Le résultat est recalculé dans le navigateur. Le lien n'est accepté que pour une partie complète que le quiz a pu produire : chaque question doit être celle qu'il aurait posée, avec ou sans le bouton « Passer aux dernières questions ». Sinon, retour à l'accueil. C'est le cas d'un lien invalide, fabriqué ou incomplet, comme d'un lien d'une version précédente. Conséquence : modifier la banque de questions, les métiers ou les seuils du quiz invalide les liens déjà partagés.

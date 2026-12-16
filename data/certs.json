@@ -16,19 +16,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.2,
-        "cloud": 0,
-        "network": 0.4,
-        "sysadmin": 0.8,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "comptia-network-plus"
-      ],
       "note": "Deux examens (Core 1 et Core 2).",
       "priceCheck": {
         "verified": false,
@@ -52,20 +39,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 1,
-        "sysadmin": 0.3,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "comptia-security-plus",
-        "ccna"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -87,20 +60,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 0.2,
-        "defensive": 0.8,
-        "cloud": 0,
-        "network": 0.3,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.4
-      },
-      "next": [
-        "comptia-cysa-plus",
-        "comptia-pentest-plus"
       ],
       "priceCheck": {
         "verified": false,
@@ -124,19 +83,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 1,
-        "cloud": 0,
-        "network": 0.2,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0.2,
-        "governance": 0
-      },
-      "next": [
-        "comptia-securityx"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -158,19 +104,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 1,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0.2,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.2
-      },
-      "next": [
-        "oscp"
       ],
       "priceCheck": {
         "verified": false,
@@ -194,19 +127,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 1,
-        "dev": 0.2,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "rhcsa"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -228,20 +148,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0.9,
-        "network": 0.2,
-        "sysadmin": 0.4,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "aws-saa",
-        "az-104"
       ],
       "priceCheck": {
         "verified": false,
@@ -265,17 +171,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.8,
-        "cloud": 0.2,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.6
-      },
-      "next": [],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -297,20 +192,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 1,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0.3,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "pnpt",
-        "htb-cpts"
       ],
       "priceCheck": {
         "verified": false,
@@ -334,19 +215,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 1,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0.2,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "oscp"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -368,19 +236,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 1,
-        "defensive": 0.1,
-        "cloud": 0,
-        "network": 0.3,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "oscp"
       ],
       "note": "Examen de 5 jours + rapport + debrief oral.",
       "priceCheck": {
@@ -405,19 +260,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 1,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0.2,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "oscp"
-      ],
       "note": "Prix du voucher ; les modules Academy demandent un abonnement.",
       "priceCheck": {
         "verified": false,
@@ -440,20 +282,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 1,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0.3,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "osep",
-        "oswe"
       ],
       "note": "Prix du pack cours + 1 tentative.",
       "priceCheck": {
@@ -478,17 +306,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 1,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0.2,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [],
       "priceCheck": {
         "verified": true,
         "checkedAt": "2026-12-13",
@@ -511,17 +328,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0.9,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0.5,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [],
       "priceCheck": {
         "verified": true,
         "checkedAt": "2026-12-13",
@@ -544,19 +350,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 1,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0.2,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "osep"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -578,19 +371,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 0.8,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0.2,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.2
-      },
-      "next": [
-        "oscp"
       ],
       "note": "Très demandé dans les appels d'offres, moins prisé des techs.",
       "priceCheck": {
@@ -615,23 +395,12 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 1,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0.2,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [],
       "note": "Prix de la tentative seule ; la formation SANS coûte beaucoup plus.",
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-15",
+        "source": "https://www.giac.org/pricing/",
+        "official": "999 USD (tentative seule)"
       }
     },
     {
@@ -648,20 +417,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 1,
-        "cloud": 0,
-        "network": 0.2,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0.2,
-        "governance": 0
-      },
-      "next": [
-        "comptia-cysa-plus",
-        "sc-200"
       ],
       "priceCheck": {
         "verified": true,
@@ -685,22 +440,11 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0.3,
-        "defensive": 1,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-15",
+        "source": "https://www.giac.org/pricing/",
+        "official": "999 USD (tentative seule)"
       }
     },
     {
@@ -718,19 +462,6 @@
       "languages": [
         "en",
         "fr"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.5,
-        "cloud": 0.4,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.5
-      },
-      "next": [
-        "sc-200"
       ],
       "priceCheck": {
         "verified": false,
@@ -755,19 +486,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.9,
-        "cloud": 0.5,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0.2,
-        "governance": 0
-      },
-      "next": [
-        "az-500"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -789,20 +507,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.6,
-        "cloud": 0,
-        "network": 0.2,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.6
-      },
-      "next": [
-        "comptia-security-plus",
-        "cissp"
       ],
       "note": "Le programme d'examen gratuit « One Million Certified » a fermé aux nouvelles inscriptions en 2026 (à confirmer sur le site d'ISC2).",
       "priceCheck": {
@@ -826,20 +530,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.6,
-        "cloud": 0,
-        "network": 0.4,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.3
-      },
-      "next": [
-        "ccna",
-        "isc2-cc"
       ],
       "note": "Cours en ligne gratuit avec badge.",
       "priceCheck": {
@@ -865,17 +555,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.5,
-        "cloud": 0,
-        "network": 0.2,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 1
-      },
-      "next": [],
       "note": "Exige 5 ans d'expérience (sinon statut « Associate »).",
       "priceCheck": {
         "verified": false,
@@ -899,17 +578,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.3,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 1
-      },
-      "next": [],
       "note": "Exige 5 ans d'expérience pour la certification complète.",
       "priceCheck": {
         "verified": true,
@@ -934,17 +602,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0.2,
-        "governance": 1
-      },
-      "next": [],
       "priceCheck": {
         "verified": true,
         "checkedAt": "2026-12-13",
@@ -967,20 +624,6 @@
       "languages": [
         "en",
         "fr"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.2,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 1
-      },
-      "next": [
-        "iso27001-la",
-        "cissp"
       ],
       "note": "Souvent vendu avec 5 jours de formation (prix du pack).",
       "priceCheck": {
@@ -1006,19 +649,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 1
-      },
-      "next": [
-        "cisa"
-      ],
       "note": "Souvent vendu avec 5 jours de formation (prix du pack).",
       "priceCheck": {
         "verified": false,
@@ -1043,17 +673,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0.3,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.9
-      },
-      "next": [],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -1076,17 +695,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0.5,
-        "data": 0,
-        "governance": 0.6
-      },
-      "next": [],
       "priceCheck": {
         "verified": true,
         "checkedAt": "2026-12-13",
@@ -1110,17 +718,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 1
-      },
-      "next": [],
       "note": "Exige de l'expérience en gestion de projet + 35 h de formation.",
       "priceCheck": {
         "verified": false,
@@ -1145,19 +742,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.9
-      },
-      "next": [
-        "pmp"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -1180,20 +764,6 @@
       "languages": [
         "en",
         "fr"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 1,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.2
-      },
-      "next": [
-        "aws-saa",
-        "aws-developer"
       ],
       "priceCheck": {
         "verified": true,
@@ -1218,20 +788,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 1,
-        "network": 0.3,
-        "sysadmin": 0.3,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "aws-sap",
-        "aws-security-specialty"
-      ],
       "priceCheck": {
         "verified": true,
         "checkedAt": "2026-12-13",
@@ -1254,19 +810,6 @@
       "languages": [
         "en",
         "fr"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0.8,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0.7,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "aws-sap"
       ],
       "priceCheck": {
         "verified": true,
@@ -1291,17 +834,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 1,
-        "network": 0.3,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [],
       "priceCheck": {
         "verified": true,
         "checkedAt": "2026-12-13",
@@ -1324,17 +856,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.7,
-        "cloud": 0.8,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.2
-      },
-      "next": [],
       "priceCheck": {
         "verified": true,
         "checkedAt": "2026-12-13",
@@ -1357,20 +878,6 @@
       "languages": [
         "en",
         "fr"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 1,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "az-104",
-        "dp-900"
       ],
       "priceCheck": {
         "verified": false,
@@ -1395,20 +902,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 1,
-        "network": 0.3,
-        "sysadmin": 0.6,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "az-305",
-        "az-500"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -1432,17 +925,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 1,
-        "network": 0.2,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.2
-      },
-      "next": [],
       "note": "Nécessite aussi l'AZ-104.",
       "priceCheck": {
         "verified": false,
@@ -1467,17 +949,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.7,
-        "cloud": 0.8,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -1501,17 +972,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0.7,
-        "network": 0,
-        "sysadmin": 0.4,
-        "dev": 0.7,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [],
       "note": "Nécessite aussi l'AZ-104 ou l'AZ-204.",
       "priceCheck": {
         "verified": false,
@@ -1535,19 +995,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 1,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.3
-      },
-      "next": [
-        "gcp-ace"
-      ],
       "priceCheck": {
         "verified": true,
         "checkedAt": "2026-12-13",
@@ -1569,19 +1016,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 1,
-        "network": 0,
-        "sysadmin": 0.4,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "gcp-pca"
       ],
       "priceCheck": {
         "verified": true,
@@ -1605,17 +1039,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 1,
-        "network": 0.2,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0.2
-      },
-      "next": [],
       "priceCheck": {
         "verified": true,
         "checkedAt": "2026-12-13",
@@ -1637,19 +1060,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0.7,
-        "network": 0.2,
-        "sysadmin": 0.9,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "cks"
       ],
       "note": "Deux tentatives incluses.",
       "priceCheck": {
@@ -1674,19 +1084,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0.7,
-        "network": 0,
-        "sysadmin": 0.3,
-        "dev": 0.7,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "cka"
-      ],
       "note": "Deux tentatives incluses.",
       "priceCheck": {
         "verified": true,
@@ -1710,17 +1107,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.7,
-        "cloud": 0.6,
-        "network": 0,
-        "sysadmin": 0.6,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [],
       "note": "Nécessite le CKA.",
       "priceCheck": {
         "verified": true,
@@ -1744,19 +1130,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0.8,
-        "network": 0,
-        "sysadmin": 0.4,
-        "dev": 0.5,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "cka"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -1778,19 +1151,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 1,
-        "sysadmin": 0.2,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "ccnp-enterprise"
       ],
       "priceCheck": {
         "verified": true,
@@ -1814,17 +1174,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 1,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [],
       "note": "Deux examens (tronc commun + spécialité).",
       "priceCheck": {
         "verified": false,
@@ -1849,19 +1198,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0.2,
-        "sysadmin": 1,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "rhce"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -1885,17 +1221,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 1,
-        "dev": 0.4,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [],
       "note": "Nécessite le RHCSA ; centré sur Ansible.",
       "priceCheck": {
         "verified": false,
@@ -1918,19 +1243,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 1,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "rhcsa"
       ],
       "note": "Deux examens (101 et 102).",
       "priceCheck": {
@@ -1955,19 +1267,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 1,
-        "data": 0.3,
-        "governance": 0
-      },
-      "next": [
-        "pcap"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -1990,17 +1289,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 1,
-        "data": 0.3,
-        "governance": 0
-      },
-      "next": [],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -2023,17 +1311,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 1,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -2055,19 +1332,6 @@
       },
       "languages": [
         "en"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0.2,
-        "dev": 0.8,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "az-400"
       ],
       "priceCheck": {
         "verified": false,
@@ -2092,20 +1356,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0.5,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 1,
-        "governance": 0
-      },
-      "next": [
-        "pl-300",
-        "dp-700"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -2129,19 +1379,6 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 1,
-        "governance": 0
-      },
-      "next": [
-        "dp-700"
-      ],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -2164,17 +1401,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0.5,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0.3,
-        "data": 1,
-        "governance": 0
-      },
-      "next": [],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -2197,20 +1423,6 @@
       "languages": [
         "en",
         "fr"
-      ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 1,
-        "governance": 0
-      },
-      "next": [
-        "pl-300",
-        "tableau-specialist"
       ],
       "note": "Abonnement Coursera : 49 USD par mois aux États-Unis et au Canada selon le site officiel (consulté le 13/12/2026). Le total affiché suppose environ 4 mois : il dépend de ta vitesse.",
       "priceCheck": {
@@ -2235,17 +1447,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0,
-        "data": 1,
-        "governance": 0
-      },
-      "next": [],
       "priceCheck": {
         "verified": false,
         "checkedAt": null,
@@ -2268,17 +1469,6 @@
       "languages": [
         "en"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0,
-        "cloud": 0.4,
-        "network": 0,
-        "sysadmin": 0,
-        "dev": 0.5,
-        "data": 0.9,
-        "governance": 0
-      },
-      "next": [],
       "priceCheck": {
         "verified": true,
         "checkedAt": "2026-12-13",
@@ -2302,21 +1492,285 @@
         "en",
         "fr"
       ],
-      "axes": {
-        "offensive": 0,
-        "defensive": 0.8,
-        "cloud": 0,
-        "network": 0.3,
-        "sysadmin": 0.2,
-        "dev": 0,
-        "data": 0,
-        "governance": 0
-      },
-      "next": [
-        "comptia-security-plus",
-        "btl1"
-      ],
       "note": "Abonnement Coursera : 49 USD par mois aux États-Unis et au Canada selon le site officiel (consulté le 13/12/2026). Le total affiché suppose environ 4 mois : il dépend de ta vitesse.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "gcfa",
+      "name": "GIAC GCFA (Certified Forensic Analyst)",
+      "vendor": "GIAC",
+      "url": "https://www.giac.org/certifications/certified-forensic-analyst-gcfa/",
+      "priceEur": 900,
+      "level": 4,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "mixte",
+        "hours": 3
+      },
+      "languages": [
+        "en"
+      ],
+      "note": "Prix de la tentative seule ; la formation SANS FOR508 coûte beaucoup plus.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-15",
+        "source": "https://www.giac.org/pricing/",
+        "official": "999 USD (tentative seule)"
+      }
+    },
+    {
+      "id": "gicsp",
+      "name": "GIAC GICSP (Global Industrial Cyber Security Professional)",
+      "vendor": "GIAC",
+      "url": "https://www.giac.org/certifications/global-industrial-cyber-security-professional-gicsp/",
+      "priceEur": 900,
+      "level": 3,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "mixte",
+        "hours": 3
+      },
+      "languages": [
+        "en"
+      ],
+      "note": "Prix de la tentative seule ; la formation SANS ICS410 coûte beaucoup plus.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-15",
+        "source": "https://www.giac.org/pricing/",
+        "official": "999 USD (tentative seule)"
+      }
+    },
+    {
+      "id": "grid",
+      "name": "GIAC GRID (Response and Industrial Defense)",
+      "vendor": "GIAC",
+      "url": "https://www.giac.org/certifications/response-industrial-defense-grid/",
+      "priceEur": 900,
+      "level": 4,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "mixte",
+        "hours": 3
+      },
+      "languages": [
+        "en"
+      ],
+      "note": "Prix de la tentative seule ; la formation SANS ICS515 coûte beaucoup plus.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-15",
+        "source": "https://www.giac.org/pricing/",
+        "official": "999 USD (tentative seule)"
+      }
+    },
+    {
+      "id": "isa-62443-cfs",
+      "name": "ISA/IEC 62443 Cybersecurity Fundamentals Specialist",
+      "vendor": "ISA",
+      "url": "https://www.isa.org/certification/certificate-programs/isa-iec-62443-cybersecurity-certificate-program",
+      "priceEur": 2040,
+      "level": 2,
+      "prepWeeks": 4,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "note": "Certificat obtenu en suivant la formation IC32 puis en réussissant son examen ; prix de la formation.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-15",
+        "source": "https://www.isa.org/certification/certificate-programs/isa-iec-62443-cybersecurity-certificate-program",
+        "official": "à partir de 2 268 USD (formation IC32)"
+      }
+    },
+    {
+      "id": "togaf-foundation",
+      "name": "TOGAF Enterprise Architecture Foundation",
+      "vendor": "The Open Group",
+      "url": "https://www.opengroup.org/certifications/togaf",
+      "priceEur": 365,
+      "level": 3,
+      "prepWeeks": 6,
+      "exam": {
+        "format": "qcm",
+        "hours": 1
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "note": "Examen Part 1 (OGEA-101) ; le niveau Practitioner (Part 2) est un second examen.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-15",
+        "source": "https://certification.opengroup.org/docs/exam-fee-schedule-retail.pdf",
+        "official": "405 USD (OGEA-101, réservation directe)"
+      }
+    },
+    {
+      "id": "sc-300",
+      "name": "Microsoft SC-300 (Identity and Access Administrator)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/identity-and-access-administrator/",
+      "priceEur": 126,
+      "level": 3,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "dp-300",
+      "name": "Microsoft DP-300 (Azure Database Administrator)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/azure-database-administrator-associate/",
+      "priceEur": 126,
+      "level": 3,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "oracle-sql",
+      "name": "Oracle Database SQL Certified Associate (1Z0-071)",
+      "vendor": "Oracle",
+      "url": "https://education.oracle.com/oracle-database-sql/pexam_1Z0-071",
+      "priceEur": 220,
+      "level": 2,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "oracle-dba-ocp",
+      "name": "Oracle Database Administration Certified Professional",
+      "vendor": "Oracle",
+      "url": "https://education.oracle.com/oracle-database-administration-i/pexam_1Z0-082",
+      "priceEur": 440,
+      "level": 4,
+      "prepWeeks": 16,
+      "exam": {
+        "format": "qcm",
+        "hours": 4
+      },
+      "languages": [
+        "en"
+      ],
+      "note": "Deux examens (1Z0-082 puis 1Z0-083).",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "istqb-ctfl",
+      "name": "ISTQB Certified Tester Foundation Level (CTFL)",
+      "vendor": "ISTQB",
+      "url": "https://www.istqb.org/certifications/certified-tester-foundation-level-ctfl-v4-0/",
+      "priceEur": 200,
+      "level": 1,
+      "prepWeeks": 4,
+      "exam": {
+        "format": "qcm",
+        "hours": 1
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "note": "Examen passé en France auprès du CFTL ou d’un centre accrédité ; le prix varie selon le centre.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "istqb-ctal-ta",
+      "name": "ISTQB Advanced Level Test Analyst (CTAL-TA)",
+      "vendor": "ISTQB",
+      "url": "https://istqb.org/certifications/certified-tester-advanced-level-test-analyst/",
+      "priceEur": 250,
+      "level": 3,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "note": "Nécessite le CTFL.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "istqb-ctal-tae",
+      "name": "ISTQB Advanced Level Test Automation Engineering (CTAL-TAE)",
+      "vendor": "ISTQB",
+      "url": "https://www.istqb.org/certifications/certified-tester-advanced-level-test-automation-engineering-ctal-tae-v2-0/",
+      "priceEur": 250,
+      "level": 4,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "note": "Nécessite le CTFL.",
       "priceCheck": {
         "verified": false,
         "checkedAt": null,

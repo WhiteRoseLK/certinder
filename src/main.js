@@ -1,9 +1,9 @@
 import { el } from './dom.js';
-import { radarSvg } from './radar.js';
 import { drawCard } from './share.js';
-import { FORMAT_LABELS, RELAX_LABELS, difficulty, languages, price } from './format.js';
-import { createQuiz, MAX_QUESTIONS, MIN_QUESTIONS } from './adaptive.js';
-import { decodeAnswers, encodeAnswers, profileSummary, recommend } from './scoring.js';
+import { FORMAT_LABELS, difficulty, languages, price } from './format.js';
+import { UNSURE, createQuiz } from './adaptive.js';
+import { decodeAnswers, encodeAnswers } from './link.js';
+import { firstPicks, pathFor, startStage } from './paths.js';
 
 const app = document.getElementById('app');
 let data;
@@ -12,10 +12,10 @@ let answers = []; // [{ q: id de question, a: index de réponse }]
 let currentQuestion = null;
 
 async function loadData() {
-  const [certs, questions] = await Promise.all(
-    ['data/certs.json', 'data/questions.json'].map((f) => fetch(f).then((r) => r.json())),
+  const [certsData, questions, { jobs }] = await Promise.all(
+    ['data/certs.json', 'data/questions.json', 'data/jobs.json'].map((f) => fetch(f).then((r) => r.json())),
   );
-  return { certsData: certs, questions };
+  return { certsData, questions, jobs, certsById: new Map(certsData.certs.map((c) => [c.id, c])) };
 }
 
 function show(...nodes) {
@@ -32,12 +32,16 @@ function renderHome() {
       { class: 'screen home' },
       el('p', { class: 'logo', 'aria-hidden': 'true' }, '🔥'),
       el('h1', { tabindex: '-1', 'data-autofocus': true }, 'Certinder'),
-      el('p', { class: 'pitch' }, `Swipe ton avenir. ${MIN_QUESTIONS} à ${MAX_QUESTIONS} questions qui s’adaptent à tes réponses, zéro jugement (ou presque), et on te présente les certifs IT faites pour toi.`),
+      el(
+        'p',
+        { class: 'pitch' },
+        'Des questions concrètes sur ce que tu veux faire au quotidien pour trouver ton futur métier dans l’informatique ou la cyber, puis les certifications qui comptent pour ce métier.',
+      ),
       el(
         'ul',
         { class: 'home-points' },
-        el('li', {}, '🎯 Offensif, défensif, cloud, réseau, sysadmin, dev, data, gouvernance'),
-        el('li', {}, `📚 ${data.certsData.certs.length} certifs dans le catalogue`),
+        el('li', {}, `🧭 ${data.jobs.length} métiers, d’après les référentiels de l’ANSSI, de l’ENISA et du Cigref`),
+        el('li', {}, `📚 ${data.certsData.certs.length} certifs, en parcours débutant → expert`),
         el('li', {}, '🙈 Pas de compte, rien ne quitte ton navigateur'),
       ),
       el('button', { class: 'btn btn-primary', onclick: startQuiz }, 'C’est parti'),
@@ -65,21 +69,25 @@ function finish() {
 }
 
 /**
- * Jauge : pendant l'échauffement, l'avancée dans les questions générales ;
- * ensuite, la netteté du top 3 (100 % = le quiz peut s'arrêter).
+ * Jauge : pendant la recherche du métier, la certitude sur le métier n°1 (100 % = le quiz peut passer
+ * aux dernières questions) ; ensuite, les dernières questions.
  */
-function gauge() {
-  if (quiz.inGeneralPhase(answers)) {
-    return { label: 'Échauffement', value: Math.round((answers.length / quiz.general.length) * 100), title: 'Questions générales' };
-  }
-  return { label: 'Netteté du match', value: Math.round(quiz.clarity(answers) * 100), title: 'Netteté de ton top 3' };
+function gauge(q) {
+  if (q.kind !== 'job') return { text: 'Presque fini : dernières questions', value: 100, title: 'Dernières questions' };
+  const value = Math.round(quiz.clarity(answers) * 100);
+  return { text: `Certitude sur ton métier : ${value} %`, value, title: 'Certitude sur ton métier' };
+}
+
+/** Texte de la question ; celle sur l'expérience nomme le métier trouvé. */
+function questionText(q) {
+  return q.text.replace('{metier}', () => quiz.ranking(answers)[0].job.of);
 }
 
 function renderQuestion(q) {
-  const { label, value, title } = gauge();
+  const { text, value, title } = gauge(q);
   const bar = el('div', { class: 'progress-bar' });
   bar.style.width = `${value}%`; // CSSOM : autorisé par la CSP, contrairement à un attribut style
-  const canFinish = !quiz.inGeneralPhase(answers);
+  const canFinish = q.kind === 'job' && quiz.canFinishEarly(answers);
   show(
     el(
       'section',
@@ -95,8 +103,8 @@ function renderQuestion(q) {
         { class: 'progress', role: 'progressbar', 'aria-label': title, 'aria-valuemin': '0', 'aria-valuemax': '100', 'aria-valuenow': String(value) },
         bar,
       ),
-      el('p', { class: 'progress-label' }, `${label} : ${value} %`),
-      el('h2', { tabindex: '-1', 'data-autofocus': true }, q.text),
+      el('p', { class: 'progress-label' }, text),
+      el('h2', { tabindex: '-1', 'data-autofocus': true }, questionText(q)),
       el(
         'div',
         { class: 'answers' },
@@ -110,9 +118,15 @@ function renderQuestion(q) {
           ),
         ),
       ),
-      canFinish ? el('button', { class: 'btn btn-secondary finish-now', onclick: finish }, 'Voir mon résultat maintenant') : null,
+      canFinish ? el('button', { class: 'btn btn-secondary finish-now', onclick: finishEarly }, 'Passer aux dernières questions') : null,
     ),
   );
+}
+
+/** Bouton du joueur : on arrête de chercher le métier et on passe à la spécialité et à l'expérience. */
+function finishEarly() {
+  currentQuestion = quiz.next(answers, { finishNow: true });
+  renderQuestion(currentQuestion);
 }
 
 function choose(index) {
@@ -128,18 +142,12 @@ function goBack() {
   }
 }
 
-function certCard(pick, rank) {
-  const { cert } = pick;
+function certCard({ cert, why }) {
   return el(
     'article',
     { class: 'cert-card' },
-    el(
-      'header',
-      { class: 'cert-head' },
-      el('span', { class: 'cert-rank' }, `#${rank}`),
-      el('div', {}, el('h3', {}, cert.name), el('p', { class: 'cert-vendor' }, cert.vendor)),
-      el('span', { class: 'cert-match', title: 'Compatibilité' }, `${pick.match} %`),
-    ),
+    el('header', { class: 'cert-head' }, el('h4', {}, cert.name), el('p', { class: 'cert-vendor' }, cert.vendor)),
+    el('p', { class: 'cert-why' }, why),
     el(
       'dl',
       { class: 'cert-facts' },
@@ -149,11 +157,7 @@ function certCard(pick, rank) {
       el('div', {}, el('dt', {}, 'Langues'), el('dd', {}, languages(cert))),
       el('div', {}, el('dt', {}, 'Prépa'), el('dd', {}, `≈ ${cert.prepWeeks} sem.`)),
     ),
-    el('ul', { class: 'cert-reasons' }, pick.reasons.map((r) => el('li', {}, r))),
     cert.note ? el('p', { class: 'cert-note' }, cert.note) : null,
-    pick.path.length > 1
-      ? el('p', { class: 'cert-path' }, el('strong', {}, 'Parcours conseillé : '), pick.path.map((c) => c.name.split(' (')[0]).join(' → '))
-      : null,
     el('a', { class: 'cert-link', href: cert.url, target: '_blank', rel: 'noopener noreferrer' }, 'Site officiel ↗'),
   );
 }
@@ -169,18 +173,24 @@ function priceBadge(cert) {
   return el('span', { class: 'badge badge-warn' }, 'indicatif, non vérifié');
 }
 
-function listFr(items) {
-  return items.length > 1 ? `${items.slice(0, -1).join(', ')} et ${items.at(-1)}` : items[0];
-}
-
 function formatDate(iso) {
   return new Date(`${iso}T00:00:00`).toLocaleDateString('fr-FR', { day: 'numeric', month: 'short', year: 'numeric' });
 }
 
+const percent = (p) => `${Math.round(p * 100)} %`;
+
+function stageSection(step, isStart) {
+  return el(
+    'section',
+    { class: `stage${isStart ? ' stage-start' : ''}` },
+    el('h3', {}, step.label, isStart ? el('span', { class: 'badge badge-start' }, 'Commence ici') : null),
+    step.picks.map(certCard),
+  );
+}
+
 function renderResult(givenAnswers) {
-  const profile = quiz.profileOf(givenAnswers);
-  const { picks, relaxed } = recommend(profile, data.certsData.certs);
-  const summary = profileSummary(profile.axes);
+  const { job, p, alternative, specialty, stage } = quiz.result(givenAnswers);
+  const path = pathFor(job, specialty, data.certsById);
 
   const copyBtn = el('button', { class: 'btn btn-secondary', onclick: () => copyLink(copyBtn) }, '🔗 Copier le lien');
   show(
@@ -192,12 +202,23 @@ function renderResult(givenAnswers) {
         { class: 'result-profile' },
         el('p', { class: 'match-title' }, '🔥 It’s a match !'),
         el('p', { class: 'answered' }, `Après ${givenAnswers.length} questions`),
-        el('h2', { tabindex: '-1', 'data-autofocus': true }, 'Ton profil : ', el('span', { class: 'accent' }, summary)),
-        radarSvg(profile.axes),
+        el('h2', { tabindex: '-1', 'data-autofocus': true }, 'Ton métier : ', el('span', { class: 'accent' }, job.name)),
+        el('p', { class: 'job-summary' }, job.summary),
+        el('p', { class: 'job-certainty' }, `Certitude : ${percent(p)}`),
+        p < UNSURE ? el('p', { class: 'job-hint' }, 'Tes réponses partent dans plusieurs directions : refais le quiz en pensant à ton quotidien idéal pour affiner.') : null,
+        alternative
+          ? el(
+              'div',
+              { class: 'job-alternative' },
+              el('p', {}, el('strong', {}, 'Proche aussi : '), `${alternative.job.name} (${percent(alternative.p)})`),
+              el('p', { class: 'job-summary' }, alternative.job.summary),
+            )
+          : null,
+        el('p', { class: 'job-refs' }, `Référentiels : ${job.refs.join(' · ')}`),
         el(
           'div',
           { class: 'actions' },
-          el('button', { class: 'btn btn-primary', onclick: () => downloadCard(profile, summary, picks) }, '📸 Télécharger ma carte'),
+          el('button', { class: 'btn btn-primary', onclick: () => downloadCard(job, firstPicks(path, stage)) }, '📸 Télécharger ma carte'),
           copyBtn,
           el('button', { class: 'btn btn-ghost', onclick: startQuiz }, '↺ Recommencer'),
         ),
@@ -205,11 +226,8 @@ function renderResult(givenAnswers) {
       el(
         'div',
         { class: 'result-picks' },
-        el('h2', {}, 'Ton top 3'),
-        relaxed.length
-          ? el('p', { class: 'relaxed' }, `On a un peu triché sur ${listFr(relaxed.map((r) => RELAX_LABELS[r]))} : avec tes contraintes, rien ne collait vraiment.`)
-          : null,
-        picks.map((p, i) => certCard(p, i + 1)),
+        el('h2', {}, 'Ton parcours de certifications'),
+        path.filter((step) => step.picks.length).map((step) => stageSection(step, step.stage === startStage(stage))),
         el('p', { class: 'disclaimer' }, data.certsData.pricesDisclaimer),
       ),
     ),
@@ -225,8 +243,8 @@ async function copyLink(button) {
   }
 }
 
-function downloadCard(profile, summary, picks) {
-  const link = el('a', { href: drawCard(profile, summary, picks).toDataURL('image/png'), download: 'certinder-resultat.png' });
+function downloadCard(job, picks) {
+  const link = el('a', { href: drawCard(job, picks).toDataURL('image/png'), download: 'certinder-resultat.png' });
   link.click();
 }
 
@@ -256,7 +274,7 @@ window.addEventListener('popstate', route);
 loadData()
   .then((loaded) => {
     data = loaded;
-    quiz = createQuiz(data.questions, data.certsData.certs);
+    quiz = createQuiz(data.questions, data.jobs);
     route();
   })
   .catch(() => show(el('p', { class: 'loading' }, 'Oups, impossible de charger les données. Recharge la page ?')));

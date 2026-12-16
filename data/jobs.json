@@ -1,0 +1,918 @@
+{
+  "jobs": [
+    {
+      "id": "support",
+      "name": "Technicien·ne support",
+      "of": "de technicien·ne support",
+      "family": "it",
+      "summary": "Tu dépannes les postes, les comptes et les logiciels des utilisateurs, et tu traites leurs tickets.",
+      "refs": [
+        "Cigref : Technicien support"
+      ],
+      "track": [
+        {
+          "cert": "comptia-a-plus",
+          "stage": "debutant",
+          "why": "La référence du dépannage : matériel, Windows, réseau du poste, sécurité de base."
+        },
+        {
+          "cert": "itil4-foundation",
+          "stage": "debutant",
+          "why": "Le vocabulaire des tickets : incident, demande, SLA, gestion des changements."
+        },
+        {
+          "cert": "comptia-network-plus",
+          "stage": "confirme",
+          "why": "Pour diagnostiquer seul les problèmes réseau des utilisateurs."
+        },
+        {
+          "cert": "comptia-security-plus",
+          "stage": "confirme",
+          "why": "Tu es en première ligne face au phishing et aux comptes compromis."
+        },
+        {
+          "cert": "comptia-linux-plus",
+          "stage": "expert",
+          "why": "La passerelle vers l’administration des serveurs Linux."
+        },
+        {
+          "cert": "az-104",
+          "stage": "expert",
+          "why": "La passerelle vers l’administration de Microsoft 365 et Azure."
+        }
+      ]
+    },
+    {
+      "id": "sysadmin",
+      "name": "Administrateur·rice systèmes",
+      "of": "d’administrateur·rice systèmes",
+      "family": "it",
+      "summary": "Tu installes, mets à jour et surveilles les serveurs, les sauvegardes et l’annuaire de l’entreprise.",
+      "refs": [
+        "Cigref : Administrateur systèmes"
+      ],
+      "track": [
+        {
+          "cert": "comptia-linux-plus",
+          "stage": "debutant",
+          "why": "Les bases de l’administration Linux : services, droits, stockage, scripts."
+        },
+        {
+          "cert": "lpic-1",
+          "stage": "debutant",
+          "why": "Linux sans dépendre d’une distribution, reconnu en Europe."
+        },
+        {
+          "cert": "rhcsa",
+          "stage": "confirme",
+          "why": "Un examen 100 % pratique sur Red Hat, très demandé en production."
+        },
+        {
+          "cert": "az-104",
+          "stage": "confirme",
+          "why": "Si ton parc est Windows et Azure : identités, machines, stockage, réseau."
+        },
+        {
+          "cert": "rhce",
+          "stage": "expert",
+          "why": "Automatiser tout un parc avec Ansible."
+        },
+        {
+          "cert": "cka",
+          "stage": "expert",
+          "why": "Administrer les clusters Kubernetes qui remplacent peu à peu les serveurs classiques."
+        }
+      ]
+    },
+    {
+      "id": "network",
+      "name": "Ingénieur·e réseau",
+      "of": "d’ingénieur·e réseau",
+      "family": "it",
+      "summary": "Tu conçois et maintiens le réseau : routage, switchs, VLAN, Wi-Fi, VPN et pare-feu.",
+      "refs": [
+        "Cigref : Administrateur réseaux et télécoms"
+      ],
+      "track": [
+        {
+          "cert": "comptia-network-plus",
+          "stage": "debutant",
+          "why": "Les fondamentaux : modèle OSI, adressage IP, protocoles, dépannage."
+        },
+        {
+          "cert": "ccna",
+          "stage": "confirme",
+          "why": "Le standard du métier : routage, switching et configuration Cisco."
+        },
+        {
+          "cert": "comptia-security-plus",
+          "stage": "confirme",
+          "why": "Pare-feu, VPN, segmentation : la sécurité fait partie du réseau."
+        },
+        {
+          "cert": "ccnp-enterprise",
+          "stage": "expert",
+          "why": "Concevoir et opérer des réseaux d’entreprise complexes."
+        }
+      ]
+    },
+    {
+      "id": "dba",
+      "name": "Administrateur·rice de bases de données",
+      "of": "d’administrateur·rice de bases de données",
+      "family": "it",
+      "summary": "Tu installes, sauvegardes et optimises les bases de données, et tu garantis leur disponibilité.",
+      "refs": [
+        "Cigref : Administrateur de bases de données"
+      ],
+      "track": [
+        {
+          "cert": "dp-900",
+          "stage": "debutant",
+          "why": "Les notions de base : relationnel, NoSQL, analytique, dans Azure."
+        },
+        {
+          "cert": "oracle-sql",
+          "stage": "debutant",
+          "why": "Le SQL à maîtriser avant d’administrer une base Oracle."
+        },
+        {
+          "cert": "dp-300",
+          "stage": "confirme",
+          "why": "Administrer SQL Server et Azure SQL : sauvegardes, performances, haute disponibilité."
+        },
+        {
+          "cert": "oracle-dba-ocp",
+          "stage": "expert",
+          "why": "La référence pour administrer les bases Oracle critiques."
+        },
+        {
+          "cert": "az-305",
+          "stage": "expert",
+          "why": "Concevoir des plateformes de données dans le cloud, quand les bases y migrent."
+        }
+      ]
+    },
+    {
+      "id": "cloud",
+      "name": "Ingénieur·e cloud",
+      "of": "d’ingénieur·e cloud",
+      "family": "it",
+      "specialty": "spe-cloud",
+      "summary": "Tu crées et administres l’infrastructure dans le cloud : réseaux virtuels, machines, stockage, coûts.",
+      "refs": [
+        "Cigref : Expert systèmes d’exploitation et cloud"
+      ],
+      "track": [
+        {
+          "cert": "comptia-cloud-plus",
+          "stage": "debutant",
+          "why": "Les notions du cloud, sans dépendre d’un fournisseur."
+        },
+        {
+          "cert": "aws-ccp",
+          "stage": "debutant",
+          "why": "Les services et la facturation d’AWS.",
+          "specialty": "aws"
+        },
+        {
+          "cert": "az-900",
+          "stage": "debutant",
+          "why": "Les services et la facturation d’Azure.",
+          "specialty": "azure"
+        },
+        {
+          "cert": "gcp-cdl",
+          "stage": "debutant",
+          "why": "Les services et la facturation de Google Cloud.",
+          "specialty": "gcp"
+        },
+        {
+          "cert": "aws-saa",
+          "stage": "confirme",
+          "why": "La certification AWS la plus demandée : concevoir et déployer sur AWS.",
+          "specialty": "aws"
+        },
+        {
+          "cert": "az-104",
+          "stage": "confirme",
+          "why": "Administrer Azure au quotidien : identités, machines, réseau, stockage.",
+          "specialty": "azure"
+        },
+        {
+          "cert": "gcp-ace",
+          "stage": "confirme",
+          "why": "Déployer et exploiter des projets Google Cloud.",
+          "specialty": "gcp"
+        },
+        {
+          "cert": "terraform-associate",
+          "stage": "confirme",
+          "why": "Décrire l’infrastructure en code, sur n’importe quel cloud."
+        },
+        {
+          "cert": "aws-sap",
+          "stage": "expert",
+          "why": "Les architectures AWS complexes et multi-comptes.",
+          "specialty": "aws"
+        },
+        {
+          "cert": "az-305",
+          "stage": "expert",
+          "why": "Concevoir des solutions Azure complètes.",
+          "specialty": "azure"
+        },
+        {
+          "cert": "gcp-pca",
+          "stage": "expert",
+          "why": "Concevoir des solutions Google Cloud complètes.",
+          "specialty": "gcp"
+        },
+        {
+          "cert": "cka",
+          "stage": "expert",
+          "why": "Kubernetes, le socle des plateformes cloud modernes."
+        }
+      ]
+    },
+    {
+      "id": "architect",
+      "name": "Architecte SI et cloud",
+      "of": "d’architecte SI et cloud",
+      "family": "it",
+      "specialty": "spe-cloud",
+      "summary": "Tu conçois l’architecture des systèmes : composants, flux, choix techniques, coûts, trajectoire.",
+      "refs": [
+        "Cigref : Architecte d’entreprise, Architecte technique"
+      ],
+      "track": [
+        {
+          "cert": "aws-saa",
+          "stage": "debutant",
+          "why": "Les briques d’une architecture AWS et leurs compromis.",
+          "specialty": "aws"
+        },
+        {
+          "cert": "az-104",
+          "stage": "debutant",
+          "why": "Les briques d’Azure, avant de les assembler.",
+          "specialty": "azure"
+        },
+        {
+          "cert": "gcp-ace",
+          "stage": "debutant",
+          "why": "Les briques de Google Cloud, avant de les assembler.",
+          "specialty": "gcp"
+        },
+        {
+          "cert": "togaf-foundation",
+          "stage": "confirme",
+          "why": "Le cadre de référence de l’architecture d’entreprise."
+        },
+        {
+          "cert": "aws-sap",
+          "stage": "expert",
+          "why": "La référence des architectes AWS.",
+          "specialty": "aws"
+        },
+        {
+          "cert": "az-305",
+          "stage": "expert",
+          "why": "La référence des architectes Azure.",
+          "specialty": "azure"
+        },
+        {
+          "cert": "gcp-pca",
+          "stage": "expert",
+          "why": "La référence des architectes Google Cloud.",
+          "specialty": "gcp"
+        }
+      ]
+    },
+    {
+      "id": "devops",
+      "name": "Ingénieur·e DevOps / SRE",
+      "of": "d’ingénieur·e DevOps / SRE",
+      "family": "it",
+      "summary": "Tu automatises le build, les tests et le déploiement, et tu garantis la fiabilité de la production.",
+      "refs": [
+        "Cigref : Ingénieur de production, Intégrateur d’exploitation"
+      ],
+      "track": [
+        {
+          "cert": "github-foundations",
+          "stage": "debutant",
+          "why": "Git, les pull requests et GitHub Actions : la base de toute chaîne CI/CD."
+        },
+        {
+          "cert": "comptia-linux-plus",
+          "stage": "debutant",
+          "why": "La production tourne sous Linux : il faut y être à l’aise."
+        },
+        {
+          "cert": "terraform-associate",
+          "stage": "confirme",
+          "why": "L’infrastructure en code, l’outil central du métier."
+        },
+        {
+          "cert": "cka",
+          "stage": "confirme",
+          "why": "Exploiter des clusters Kubernetes en production."
+        },
+        {
+          "cert": "az-400",
+          "stage": "expert",
+          "why": "Concevoir toute une chaîne DevOps : CI/CD, supervision, sécurité."
+        },
+        {
+          "cert": "cks",
+          "stage": "expert",
+          "why": "Sécuriser les clusters et la chaîne d’approvisionnement logicielle."
+        }
+      ]
+    },
+    {
+      "id": "developer",
+      "name": "Développeur·se",
+      "of": "de développeur·se",
+      "family": "it",
+      "summary": "Tu écris, testes et livres le code des applications, de la fonctionnalité à la mise en production.",
+      "refs": [
+        "Cigref : Développeur"
+      ],
+      "track": [
+        {
+          "cert": "pcep",
+          "stage": "debutant",
+          "why": "Valider les bases de la programmation en Python."
+        },
+        {
+          "cert": "github-foundations",
+          "stage": "debutant",
+          "why": "Git et le travail en équipe sur le code."
+        },
+        {
+          "cert": "pcap",
+          "stage": "confirme",
+          "why": "Python avancé : objets, modules, exceptions."
+        },
+        {
+          "cert": "oracle-java-se",
+          "stage": "confirme",
+          "why": "Java, toujours très présent en entreprise."
+        },
+        {
+          "cert": "aws-developer",
+          "stage": "expert",
+          "why": "Développer des applications pour le cloud AWS."
+        },
+        {
+          "cert": "ckad",
+          "stage": "expert",
+          "why": "Concevoir et déployer des applications sur Kubernetes."
+        }
+      ]
+    },
+    {
+      "id": "qa",
+      "name": "Testeur·se / ingénieur·e QA",
+      "of": "de testeur·se / ingénieur·e QA",
+      "family": "it",
+      "summary": "Tu conçois les tests, automatises leur exécution et décides si une version est prête à partir.",
+      "refs": [
+        "Cigref : Responsable et ingénieur tests et validation"
+      ],
+      "track": [
+        {
+          "cert": "istqb-ctfl",
+          "stage": "debutant",
+          "why": "Le socle international du métier de testeur."
+        },
+        {
+          "cert": "istqb-ctal-ta",
+          "stage": "confirme",
+          "why": "Les techniques de conception de tests avancées."
+        },
+        {
+          "cert": "pcap",
+          "stage": "confirme",
+          "why": "Écrire des tests automatisés en Python."
+        },
+        {
+          "cert": "istqb-ctal-tae",
+          "stage": "expert",
+          "why": "Concevoir l’architecture de l’automatisation des tests."
+        }
+      ]
+    },
+    {
+      "id": "data-analyst",
+      "name": "Data analyst",
+      "of": "de data analyst",
+      "family": "it",
+      "summary": "Tu transformes les données en indicateurs, tableaux de bord et recommandations pour les équipes.",
+      "refs": [
+        "Cigref : Data analyst"
+      ],
+      "track": [
+        {
+          "cert": "google-data-analytics",
+          "stage": "debutant",
+          "why": "Le parcours complet : tableur, SQL, visualisation."
+        },
+        {
+          "cert": "tableau-specialist",
+          "stage": "debutant",
+          "why": "Les tableaux de bord avec Tableau."
+        },
+        {
+          "cert": "pl-300",
+          "stage": "confirme",
+          "why": "Power BI, l’outil d’analyse le plus répandu en entreprise."
+        },
+        {
+          "cert": "dp-700",
+          "stage": "expert",
+          "why": "Construire toute la chaîne analytique dans Microsoft Fabric."
+        }
+      ]
+    },
+    {
+      "id": "data-engineer",
+      "name": "Data engineer",
+      "of": "de data engineer",
+      "family": "it",
+      "summary": "Tu construis les pipelines qui collectent, transforment et chargent les données dans l’entrepôt.",
+      "refs": [
+        "Cigref : Data engineer"
+      ],
+      "track": [
+        {
+          "cert": "dp-900",
+          "stage": "debutant",
+          "why": "Les notions de base sur les données dans le cloud."
+        },
+        {
+          "cert": "pcep",
+          "stage": "debutant",
+          "why": "Python, le langage des pipelines de données."
+        },
+        {
+          "cert": "databricks-de-associate",
+          "stage": "confirme",
+          "why": "Spark et le lakehouse avec Databricks."
+        },
+        {
+          "cert": "pcap",
+          "stage": "confirme",
+          "why": "Un Python solide pour des pipelines maintenables."
+        },
+        {
+          "cert": "dp-700",
+          "stage": "expert",
+          "why": "L’ingénierie des données de bout en bout dans Microsoft Fabric."
+        }
+      ]
+    },
+    {
+      "id": "project-manager",
+      "name": "Chef·fe de projet IT",
+      "of": "de chef·fe de projet IT",
+      "family": "it",
+      "summary": "Tu pilotes les projets informatiques : planning, budget, risques, équipes et comités.",
+      "refs": [
+        "Cigref : Chef de projet SI, Directeur de projet SI"
+      ],
+      "track": [
+        {
+          "cert": "psm-1",
+          "stage": "debutant",
+          "why": "Le rôle de Scrum Master dans les projets agiles."
+        },
+        {
+          "cert": "prince2-foundation",
+          "stage": "debutant",
+          "why": "Une méthode de gestion de projet structurée, courante en Europe."
+        },
+        {
+          "cert": "itil4-foundation",
+          "stage": "confirme",
+          "why": "Faire le lien entre le projet et l’exploitation qui le reprendra."
+        },
+        {
+          "cert": "pmp",
+          "stage": "expert",
+          "why": "La référence mondiale des chefs de projet expérimentés."
+        }
+      ]
+    },
+    {
+      "id": "soc-analyst",
+      "name": "Analyste SOC",
+      "of": "d’analyste SOC",
+      "family": "cyber",
+      "summary": "Tu surveilles les alertes de sécurité, tu tries les faux positifs et tu escalades les vraies attaques.",
+      "refs": [
+        "ANSSI : Opérateur analyste SOC",
+        "ECSF : Cyber Incident Responder (détection)"
+      ],
+      "track": [
+        {
+          "cert": "cisco-intro-cyber",
+          "stage": "debutant",
+          "why": "Une introduction gratuite aux menaces et aux défenses."
+        },
+        {
+          "cert": "google-cybersecurity",
+          "stage": "debutant",
+          "why": "Un parcours pensé pour devenir analyste SOC junior : SIEM, Linux, SQL."
+        },
+        {
+          "cert": "comptia-security-plus",
+          "stage": "debutant",
+          "why": "Le socle reconnu de la sécurité, souvent exigé à l’embauche."
+        },
+        {
+          "cert": "btl1",
+          "stage": "confirme",
+          "why": "Un examen pratique d’analyste : logs, phishing, forensic de base."
+        },
+        {
+          "cert": "comptia-cysa-plus",
+          "stage": "confirme",
+          "why": "Analyse des menaces, détection et gestion des vulnérabilités."
+        },
+        {
+          "cert": "sc-200",
+          "stage": "confirme",
+          "why": "Microsoft Sentinel et Defender, très utilisés en SOC."
+        },
+        {
+          "cert": "gcih",
+          "stage": "expert",
+          "why": "Gérer les incidents de bout en bout, au niveau d’un analyste senior."
+        }
+      ]
+    },
+    {
+      "id": "incident-responder",
+      "name": "Analyste réponse à incident et forensic",
+      "of": "d’analyste réponse à incident",
+      "family": "cyber",
+      "summary": "Tu enquêtes après une intrusion : tu contiens l’attaque, tu collectes les preuves et tu reconstitues la chronologie.",
+      "refs": [
+        "ANSSI : Analyste réponse aux incidents de sécurité",
+        "ECSF : Cyber Incident Responder, Digital Forensics Investigator"
+      ],
+      "track": [
+        {
+          "cert": "comptia-security-plus",
+          "stage": "debutant",
+          "why": "Le socle de la sécurité avant de traiter des incidents."
+        },
+        {
+          "cert": "btl1",
+          "stage": "debutant",
+          "why": "Un premier examen pratique : analyse de logs, de mails et de disques."
+        },
+        {
+          "cert": "gcih",
+          "stage": "confirme",
+          "why": "La méthode de gestion d’incident et les techniques des attaquants."
+        },
+        {
+          "cert": "gcfa",
+          "stage": "expert",
+          "why": "La référence du forensic : mémoire, disques, chronologie d’une intrusion."
+        }
+      ]
+    },
+    {
+      "id": "pentester",
+      "name": "Pentester",
+      "of": "de pentester",
+      "family": "cyber",
+      "specialty": "spe-pentest",
+      "summary": "Tu attaques les systèmes de tes clients, avec leur accord, pour trouver leurs failles et les expliquer dans un rapport.",
+      "refs": [
+        "ECSF : Penetration Tester",
+        "ANSSI : Auditeur de sécurité technique"
+      ],
+      "track": [
+        {
+          "cert": "ejpt",
+          "stage": "debutant",
+          "why": "Un premier examen pratique de pentest, accessible."
+        },
+        {
+          "cert": "comptia-pentest-plus",
+          "stage": "debutant",
+          "why": "La méthode du pentest, du cadrage au rapport."
+        },
+        {
+          "cert": "htb-cpts",
+          "stage": "confirme",
+          "why": "Un examen pratique exigeant, web et réseau interne, avec rapport."
+        },
+        {
+          "cert": "ecppt",
+          "stage": "confirme",
+          "why": "Pentest pratique avec une bonne part d’applications web.",
+          "specialty": "web"
+        },
+        {
+          "cert": "pnpt",
+          "stage": "confirme",
+          "why": "Pentest pratique centré sur Active Directory, avec debrief oral.",
+          "specialty": "infra"
+        },
+        {
+          "cert": "crto",
+          "stage": "confirme",
+          "why": "Les techniques d’une équipe rouge dans un Active Directory.",
+          "specialty": "infra"
+        },
+        {
+          "cert": "ceh",
+          "stage": "confirme",
+          "why": "Souvent exigé dans les appels d’offres des clients."
+        },
+        {
+          "cert": "oscp",
+          "stage": "expert",
+          "why": "La référence pratique des pentesters."
+        },
+        {
+          "cert": "oswe",
+          "stage": "expert",
+          "why": "L’audit de code et l’exploitation avancée d’applications web.",
+          "specialty": "web"
+        },
+        {
+          "cert": "osep",
+          "stage": "expert",
+          "why": "Contourner les défenses et attaquer des environnements durcis.",
+          "specialty": "infra"
+        },
+        {
+          "cert": "gpen",
+          "stage": "expert",
+          "why": "Une certification reconnue par les grands comptes et le secteur public."
+        }
+      ]
+    },
+    {
+      "id": "security-engineer",
+      "name": "Ingénieur·e sécurité",
+      "of": "d’ingénieur·e sécurité",
+      "family": "cyber",
+      "summary": "Tu déploies et configures les protections : pare-feu, EDR, durcissement, sécurité du cloud.",
+      "refs": [
+        "ECSF : Cybersecurity Implementer",
+        "ANSSI : Administrateur de solutions de sécurité"
+      ],
+      "track": [
+        {
+          "cert": "comptia-security-plus",
+          "stage": "debutant",
+          "why": "Le socle des protections à déployer."
+        },
+        {
+          "cert": "sc-900",
+          "stage": "debutant",
+          "why": "Les briques de sécurité de Microsoft 365 et Azure."
+        },
+        {
+          "cert": "az-500",
+          "stage": "confirme",
+          "why": "Sécuriser Azure : identités, réseau, données, supervision."
+        },
+        {
+          "cert": "aws-security-specialty",
+          "stage": "confirme",
+          "why": "Sécuriser AWS : IAM, chiffrement, détection."
+        },
+        {
+          "cert": "cks",
+          "stage": "expert",
+          "why": "Durcir Kubernetes et la chaîne de déploiement."
+        },
+        {
+          "cert": "comptia-securityx",
+          "stage": "expert",
+          "why": "Concevoir et intégrer la sécurité à l’échelle de l’entreprise."
+        }
+      ]
+    },
+    {
+      "id": "security-architect",
+      "name": "Architecte sécurité",
+      "of": "d’architecte sécurité",
+      "family": "cyber",
+      "summary": "Tu conçois la sécurité des systèmes dès le départ : modèles de menace, cloisonnement, choix des contrôles.",
+      "refs": [
+        "ECSF : Cybersecurity Architect",
+        "ANSSI : Architecte sécurité"
+      ],
+      "track": [
+        {
+          "cert": "comptia-security-plus",
+          "stage": "debutant",
+          "why": "Le socle des contrôles de sécurité."
+        },
+        {
+          "cert": "togaf-foundation",
+          "stage": "confirme",
+          "why": "Parler le langage des architectes d’entreprise."
+        },
+        {
+          "cert": "aws-security-specialty",
+          "stage": "confirme",
+          "why": "Concevoir la sécurité d’une architecture cloud."
+        },
+        {
+          "cert": "comptia-securityx",
+          "stage": "expert",
+          "why": "L’architecture de sécurité à l’échelle de l’entreprise."
+        },
+        {
+          "cert": "cissp",
+          "stage": "expert",
+          "why": "La référence des responsables et architectes sécurité."
+        }
+      ]
+    },
+    {
+      "id": "iam-engineer",
+      "name": "Ingénieur·e IAM (identités et accès)",
+      "of": "d’ingénieur·e IAM",
+      "family": "cyber",
+      "summary": "Tu gères les identités et les droits : annuaire, authentification unique, MFA, revues d’accès.",
+      "refs": [
+        "ANSSI : Spécialiste sécurité d’un domaine technique (identités)",
+        "ECSF : Cybersecurity Implementer"
+      ],
+      "track": [
+        {
+          "cert": "sc-900",
+          "stage": "debutant",
+          "why": "Les notions d’identité, d’accès et de conformité chez Microsoft."
+        },
+        {
+          "cert": "comptia-security-plus",
+          "stage": "debutant",
+          "why": "Le socle de la sécurité, authentification comprise."
+        },
+        {
+          "cert": "sc-300",
+          "stage": "confirme",
+          "why": "Administrer Microsoft Entra ID : SSO, MFA, accès conditionnel, gouvernance."
+        },
+        {
+          "cert": "cissp",
+          "stage": "expert",
+          "why": "La vision d’ensemble pour piloter l’IAM d’une grande organisation."
+        }
+      ]
+    },
+    {
+      "id": "ot-security",
+      "name": "Ingénieur·e cybersécurité industrielle (OT)",
+      "of": "d’ingénieur·e cybersécurité industrielle",
+      "family": "cyber",
+      "summary": "Tu protèges les automates, la supervision et les réseaux des usines et des infrastructures critiques.",
+      "refs": [
+        "ANSSI : Spécialiste sécurité d’un domaine technique (systèmes industriels)",
+        "ECSF : Cybersecurity Implementer"
+      ],
+      "track": [
+        {
+          "cert": "comptia-network-plus",
+          "stage": "debutant",
+          "why": "Les réseaux industriels restent des réseaux : il faut les comprendre."
+        },
+        {
+          "cert": "comptia-security-plus",
+          "stage": "debutant",
+          "why": "Le socle de la sécurité informatique."
+        },
+        {
+          "cert": "isa-62443-cfs",
+          "stage": "confirme",
+          "why": "La norme IEC 62443, la référence de la sécurité industrielle."
+        },
+        {
+          "cert": "gicsp",
+          "stage": "confirme",
+          "why": "Le pont entre informatique, ingénierie et sécurité industrielle."
+        },
+        {
+          "cert": "grid",
+          "stage": "expert",
+          "why": "Détecter et répondre aux attaques sur les systèmes industriels."
+        }
+      ]
+    },
+    {
+      "id": "ciso",
+      "name": "RSSI",
+      "of": "de RSSI",
+      "family": "cyber",
+      "summary": "Tu définis la stratégie de sécurité, tu pilotes les risques et le budget, et tu rends compte à la direction.",
+      "refs": [
+        "ECSF : Chief Information Security Officer",
+        "ANSSI : RSSI",
+        "Cigref : RSSI"
+      ],
+      "track": [
+        {
+          "cert": "isc2-cc",
+          "stage": "debutant",
+          "why": "Les domaines de la sécurité, vus de haut."
+        },
+        {
+          "cert": "comptia-security-plus",
+          "stage": "debutant",
+          "why": "Les bases techniques pour dialoguer avec tes équipes."
+        },
+        {
+          "cert": "iso27001-li",
+          "stage": "confirme",
+          "why": "Construire et faire vivre un système de management de la sécurité."
+        },
+        {
+          "cert": "cissp",
+          "stage": "expert",
+          "why": "La référence des responsables sécurité."
+        },
+        {
+          "cert": "cism",
+          "stage": "expert",
+          "why": "Le management de la sécurité : gouvernance, risques, programme."
+        }
+      ]
+    },
+    {
+      "id": "grc",
+      "name": "Consultant·e GRC (risques et conformité)",
+      "of": "de consultant·e GRC",
+      "family": "cyber",
+      "summary": "Tu analyses les risques, rédiges les politiques de sécurité et mets l’entreprise en conformité (ISO 27001, RGPD, NIS 2).",
+      "refs": [
+        "ECSF : Cybersecurity Risk Manager, Cyber Legal, Policy and Compliance Officer",
+        "ANSSI : Consultant en cybersécurité"
+      ],
+      "track": [
+        {
+          "cert": "isc2-cc",
+          "stage": "debutant",
+          "why": "Les principes de la sécurité et de la gestion des risques."
+        },
+        {
+          "cert": "sc-900",
+          "stage": "debutant",
+          "why": "Les outils de conformité de Microsoft 365, très répandus."
+        },
+        {
+          "cert": "iso27001-li",
+          "stage": "confirme",
+          "why": "Mettre en œuvre la norme ISO 27001, le cœur du métier."
+        },
+        {
+          "cert": "cism",
+          "stage": "expert",
+          "why": "Gouvernance et gestion des risques à haut niveau."
+        }
+      ]
+    },
+    {
+      "id": "auditor",
+      "name": "Auditeur·rice sécurité",
+      "of": "d’auditeur·rice sécurité",
+      "family": "cyber",
+      "summary": "Tu contrôles qu’une organisation applique ses règles et les normes, preuves à l’appui, et tu rédiges tes constats.",
+      "refs": [
+        "ECSF : Cybersecurity Auditor",
+        "ANSSI : Auditeur de sécurité organisationnelle",
+        "Cigref : Auditeur SSI"
+      ],
+      "track": [
+        {
+          "cert": "isc2-cc",
+          "stage": "debutant",
+          "why": "Les domaines de la sécurité que tu auras à contrôler."
+        },
+        {
+          "cert": "iso27001-la",
+          "stage": "confirme",
+          "why": "Mener un audit ISO 27001 de bout en bout."
+        },
+        {
+          "cert": "cisa",
+          "stage": "expert",
+          "why": "La référence mondiale de l’audit des systèmes d’information."
+        }
+      ]
+    }
+  ]
+}

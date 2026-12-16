@@ -1,8 +1,10 @@
 import { expect, test } from '@playwright/test';
 
 const shots = (testInfo, name) => ({ path: `test-results/screens/${testInfo.project.name}-${name}.png`, fullPage: true });
-// Lien d'un résultat cloud : construit à partir des réponses, rejoué tel quel
-const CLOUD_LINK = '/#r=004012022033042051063070';
+// Résultat d'un·e ingénieur·e cloud, Azure, 1 à 4 ans d'expérience : construit à partir des réponses, rejoué tel quel
+const CLOUD_LINK = '/#r=0v30310170d40q10260b30c20s00a60010g20x10z1';
+// Profil flou (réponses au hasard) : un 2e métier reste plausible
+const BLURRY_LINK = '/#r=0v50d00j30o60a80u10930n40520s60t20h20000g20b10p00330q00m20c40z0';
 
 async function answerUntilResult(page, pick = () => 0) {
   let count = 0;
@@ -10,7 +12,7 @@ async function answerUntilResult(page, pick = () => 0) {
     await page.locator('.answer').nth(pick(count)).click();
     count += 1;
     await page.waitForFunction(() => document.querySelector('.result, .question'));
-    if (count > 30) throw new Error('Le quiz ne s’arrête pas');
+    if (count > 25) throw new Error('Le quiz ne s’arrête pas');
   }
   return count;
 }
@@ -21,12 +23,13 @@ test('quiz adaptatif complet à la souris, résultat et partage', async ({ page 
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Certinder' })).toBeVisible();
+  await expect(page.getByText(/22 métiers/)).toBeVisible();
   await page.screenshot(shots(testInfo, '1-accueil'));
   await page.getByRole('button', { name: 'C’est parti' }).click();
 
   await expect(page.locator('.progress-text')).toHaveText('Question 1');
-  await expect(page.getByText(/Échauffement/)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Voir mon résultat maintenant' })).toHaveCount(0);
+  await expect(page.getByText(/Certitude sur ton métier/)).toBeVisible();
+  await expect(page.getByRole('button', { name: 'Passer aux dernières questions' })).toHaveCount(0);
   await page.screenshot(shots(testInfo, '2-question'));
 
   // Retour arrière
@@ -35,20 +38,20 @@ test('quiz adaptatif complet à la souris, résultat et partage', async ({ page 
   await page.getByRole('button', { name: 'Question précédente' }).click();
   await expect(page.locator('.progress-text')).toHaveText('Question 1');
 
-  // Phase générale (8 questions), puis questions adaptées
-  for (let i = 0; i < 8; i += 1) await page.locator('.answer').first().click();
-  await expect(page.locator('.progress-text')).toHaveText('Question 9');
-  await expect(page.getByText(/Netteté du match/)).toBeVisible();
-  await expect(page.getByRole('button', { name: 'Voir mon résultat maintenant' })).toBeVisible();
+  // Le bouton pour abréger apparaît après 6 questions métier
+  for (let i = 0; i < 6; i += 1) await page.locator('.answer').first().click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 7');
+  await expect(page.getByRole('button', { name: 'Passer aux dernières questions' })).toBeVisible();
   await page.screenshot(shots(testInfo, '3-question-adaptative'));
 
-  const total = 8 + (await answerUntilResult(page));
-  expect(total).toBeGreaterThanOrEqual(15);
-  expect(total).toBeLessThanOrEqual(30);
+  const total = 6 + (await answerUntilResult(page));
+  expect(total).toBeGreaterThanOrEqual(13);
+  expect(total).toBeLessThanOrEqual(22);
   await expect(page.getByText(`Après ${total} questions`)).toBeVisible();
-  await expect(page.getByRole('heading', { name: /Ton profil/ })).toBeVisible();
-  await expect(page.locator('.cert-card')).toHaveCount(3);
-  await expect(page.locator('svg.radar')).toBeVisible();
+  await expect(page.getByRole('heading', { name: /Ton métier/ })).toBeVisible();
+  await expect(page.getByRole('heading', { name: 'Ton parcours de certifications' })).toBeVisible();
+  await expect(page.locator('.stage')).toHaveCount(3);
+  await expect(page.locator('.stage-start')).toHaveCount(1);
   await expect(page).toHaveURL(new RegExp(`#r=[0-9a-z]{${total * 3}}$`));
   await page.screenshot(shots(testInfo, '4-resultat'));
 
@@ -62,18 +65,40 @@ test('quiz adaptatif complet à la souris, résultat et partage', async ({ page 
   });
   const [download] = await Promise.all([page.waitForEvent('download'), page.getByRole('button', { name: /Télécharger ma carte/ }).click()]);
   expect(download.suggestedFilename()).toBe('certinder-resultat.png');
-  expect(await page.evaluate(() => window.cardTexts)).toContain('Prix indicatifs, à vérifier sur les sites officiels');
+  const texts = await page.evaluate(() => window.cardTexts);
+  expect(texts).toContain('Mon futur métier');
+  expect(texts).toContain('Prix indicatifs, à vérifier sur les sites officiels');
   await download.saveAs(`test-results/screens/${testInfo.project.name}-5-carte.png`);
   expect(errors).toEqual([]);
 });
 
-test('le bouton « Voir mon résultat maintenant » arrête le quiz', async ({ page }) => {
+test('la question sur l’expérience nomme le métier trouvé, et « Passer aux dernières questions » y mène', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'C’est parti' }).click();
-  for (let i = 0; i < 9; i += 1) await page.locator('.answer').nth(1).click();
-  await page.getByRole('button', { name: 'Voir mon résultat maintenant' }).click();
-  await expect(page.getByText('Après 9 questions')).toBeVisible();
-  await expect(page.locator('.cert-card')).toHaveCount(3);
+  for (let i = 0; i < 6; i += 1) await page.locator('.answer').nth(1).click();
+  await page.getByRole('button', { name: 'Passer aux dernières questions' }).click();
+  await expect(page.getByText('Presque fini : dernières questions')).toBeVisible();
+  // Éventuelle question de spécialité, puis l'expérience
+  if (!(await page.getByRole('heading', { name: /Où en es-tu dans le métier/ }).isVisible())) await page.locator('.answer').first().click();
+  await expect(page.getByRole('heading', { name: /Où en es-tu dans le métier (de |d’)/ })).toBeVisible();
+  await page.locator('.answer').nth(2).click();
+  await expect(page.locator('.stage-start h3')).toContainText('Expert');
+});
+
+test('un profil cloud Azure reçoit le parcours Azure et commence à l’étape confirmée', async ({ page }, testInfo) => {
+  await page.goto(CLOUD_LINK);
+  await expect(page.getByRole('heading', { name: /Ton métier : Ingénieur·e cloud/ })).toBeVisible();
+  await expect(page.locator('.stage-start h3')).toContainText('Confirmé');
+  await expect(page.locator('.stage-start .cert-card h4').first()).toHaveText('Microsoft AZ-104 (Azure Administrator)');
+  await expect(page.getByText('AWS Solutions Architect – Associate')).toHaveCount(0);
+  await expect(page.locator('.badge-ok').first()).toBeVisible();
+  await page.screenshot(shots(testInfo, '6-resultat-cloud'));
+});
+
+test('un profil flou affiche une alternative proche', async ({ page }, testInfo) => {
+  await page.goto(BLURRY_LINK);
+  await expect(page.locator('.job-alternative')).toContainText('Proche aussi');
+  await page.screenshot(shots(testInfo, '7-resultat-alternative'));
 });
 
 test('quiz complet au clavier', async ({ page }) => {
@@ -84,8 +109,8 @@ test('quiz complet au clavier', async ({ page }) => {
   await expect(page.locator('.progress-text')).toHaveText('Question 2');
   await page.keyboard.press('Backspace');
   await expect(page.locator('.progress-text')).toHaveText('Question 1');
-  for (let i = 0; i < 30 && !(await page.locator('.result').isVisible()); i += 1) await page.keyboard.press('2');
-  await expect(page.locator('.cert-card')).toHaveCount(3);
+  for (let i = 0; i < 25 && !(await page.locator('.result').isVisible()); i += 1) await page.keyboard.press('2');
+  await expect(page.locator('.stage')).toHaveCount(3);
 
   // Le focus suit l'écran : Tab depuis la question atteint la première réponse, Entrée la choisit
   await page.getByRole('button', { name: /Recommencer/ }).click();
@@ -105,14 +130,13 @@ test('le bouton Copier le lien copie l’URL du résultat', async ({ page, conte
   expect(await page.evaluate(() => navigator.clipboard.readText())).toContain(CLOUD_LINK.slice(1));
 });
 
-test('un lien partagé rejoue le résultat, un lien invalide, fabriqué ou v0 renvoie à l’accueil', async ({ page }) => {
+test('un lien partagé rejoue le résultat, un lien invalide, incomplet ou ancien renvoie à l’accueil', async ({ page }) => {
   await page.goto(CLOUD_LINK);
-  await expect(page.locator('.cert-card')).toHaveCount(3);
-  const first = await page.locator('.cert-card h3').first().textContent();
+  await expect(page.locator('.stage')).toHaveCount(3);
   await page.reload();
-  await expect(page.locator('.cert-card h3').first()).toHaveText(first);
+  await expect(page.getByRole('heading', { name: /Ingénieur·e cloud/ })).toBeVisible();
 
-  for (const bad of ['/#r=999', '/#r=01020304010310', '/#r=012004022033042051063070']) {
+  for (const bad of ['/#r=999', '/#r=004012022033042051063070', `/${CLOUD_LINK.slice(1, -3)}`]) {
     await page.goto('/');
     await page.goto(bad);
     await expect(page.getByRole('heading', { name: 'Certinder' })).toBeVisible();
