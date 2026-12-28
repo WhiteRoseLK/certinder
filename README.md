@@ -30,4 +30,4 @@ Les captures des tests e2e sont écrites dans `test-results/screens/`.
 
 ## Déploiement
 
-Chaque push sur `main` publie le site sur GitHub Pages (`.github/workflows/pages.yml`) : seuls `index.html`, `styles.css`, `src/`, `data/` et `CNAME` sont mis en ligne. Le fichier `CNAME` indique le domaine personnalisé `certinder.whiterose.fr`.
+Chaque push sur `main` publie le site sur GitHub Pages (`.github/workflows/pages.yml`) : seuls `index.html`, `styles.css`, `src/` et `data/` sont mis en ligne. Le domaine personnalisé `certinder.whiterose.fr` se configure dans les réglages GitHub Pages du dépôt.
