@@ -26,7 +26,7 @@ Les captures des tests e2e sont écrites dans `test-results/screens/`.
 
 - [Données et recommandation](docs/data.md) : métiers et référentiels, schéma des métiers, des questions et des certifications, vérification des prix, quiz adaptatif et son calibrage.
 
-`node scripts/simulate.mjs` simule le quiz (métier retrouvé, longueur du quiz).
+`node scripts/simulate.mjs` simule le quiz (métier retrouvé, longueur du quiz, profils mixtes).
 
 ## Déploiement
 

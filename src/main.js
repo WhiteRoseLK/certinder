@@ -10,6 +10,8 @@ let data;
 let quiz;
 let answers = []; // [{ q: id de question, a: index de réponse }]
 let currentQuestion = null;
+let viewingAlternative = false;
+let altSpecialty = null;
 
 async function loadData() {
   const [certsData, questions, { jobs }] = await Promise.all(
@@ -52,6 +54,8 @@ function renderHome() {
 
 function startQuiz() {
   answers = [];
+  viewingAlternative = false;
+  altSpecialty = null;
   history.replaceState(null, '', location.pathname);
   advance();
 }
@@ -69,13 +73,53 @@ function finish() {
 }
 
 /**
- * Jauge : pendant la recherche du métier, la certitude sur le métier n°1 (100 % = le quiz peut passer
- * aux dernières questions) ; ensuite, les dernières questions.
+ * Jauge : pendant la recherche du métier, la probabilité réelle du métier n°1 ; ensuite, les
+ * dernières questions. On n'affiche plus un plafond artificiel à 95 %.
  */
 function gauge(q) {
   if (q.kind !== 'job') return { text: 'Presque fini : dernières questions', value: 100, title: 'Dernières questions' };
   const value = Math.round(quiz.clarity(answers) * 100);
-  return { text: `Certitude sur ton métier : ${value} %`, value, title: 'Certitude sur ton métier' };
+  return { text: `Certitude : ${value} %`, value, title: 'Certitude sur ton métier' };
+}
+
+function answerButtons(q) {
+  const buttons = q.answers.map((a, i) =>
+    el(
+      'button',
+      { class: 'answer', 'data-index': String(i), onclick: () => choose(i), 'aria-keyshortcuts': String(i + 1) },
+      el('span', { class: 'answer-key', 'aria-hidden': 'true' }, String(i + 1)),
+      el('span', { class: 'answer-emoji', 'aria-hidden': 'true' }, a.emoji),
+      el(
+        'span',
+        { class: 'answer-body' },
+        el('span', { class: 'answer-label' }, a.label),
+        a.hint ? el('span', { class: 'answer-hint' }, a.hint) : null,
+      ),
+    ),
+  );
+  if (q.kind !== 'job') return buttons;
+  const skip = q.answers.length;
+  const key = skip < 9 ? String(skip + 1) : '0';
+  buttons.push(
+    el(
+      'button',
+      {
+        class: 'answer answer-neutral',
+        'data-index': String(skip),
+        onclick: () => choose(skip),
+        'aria-keyshortcuts': key,
+      },
+      el('span', { class: 'answer-key', 'aria-hidden': 'true' }, key),
+      el('span', { class: 'answer-emoji', 'aria-hidden': 'true' }, '🤷'),
+      el(
+        'span',
+        { class: 'answer-body' },
+        el('span', { class: 'answer-label' }, 'Je ne sais pas'),
+        el('span', { class: 'answer-hint' }, 'Passe à la question suivante, sans changer le résultat.'),
+      ),
+    ),
+  );
+  return buttons;
 }
 
 /** Texte de la question ; celle sur l'expérience nomme le métier trouvé. */
@@ -105,24 +149,7 @@ function renderQuestion(q) {
       ),
       el('p', { class: 'progress-label' }, text),
       el('h2', { tabindex: '-1', 'data-autofocus': true }, questionText(q)),
-      el(
-        'div',
-        { class: 'answers' },
-        q.answers.map((a, i) =>
-          el(
-            'button',
-            { class: 'answer', 'data-index': String(i), onclick: () => choose(i), 'aria-keyshortcuts': String(i + 1) },
-            el('span', { class: 'answer-key', 'aria-hidden': 'true' }, String(i + 1)),
-            el('span', { class: 'answer-emoji', 'aria-hidden': 'true' }, a.emoji),
-            el(
-              'span',
-              { class: 'answer-body' },
-              el('span', { class: 'answer-label' }, a.label),
-              a.hint ? el('span', { class: 'answer-hint' }, a.hint) : null,
-            ),
-          ),
-        ),
-      ),
+      el('div', { class: 'answers' }, answerButtons(q)),
       canFinish ? el('button', { class: 'btn btn-secondary finish-now', onclick: finishEarly }, 'Passer aux dernières questions') : null,
     ),
   );
@@ -193,9 +220,20 @@ function stageSection(step, isStart) {
   );
 }
 
+function specialtyOf(job, givenAnswers) {
+  if (!job.specialty) return null;
+  const answered = givenAnswers.find((x) => x.q === job.specialty);
+  if (answered) return data.questions.find((q) => q.id === job.specialty).answers[answered.a].specialty;
+  return viewingAlternative ? altSpecialty : null;
+}
+
 function renderResult(givenAnswers) {
-  const { job, p, alternative, specialty, stage } = quiz.result(givenAnswers);
-  const path = pathFor(job, specialty, data.certsById);
+  const { job, p, alternative, stage } = quiz.result(givenAnswers);
+  const shown = viewingAlternative && alternative ? alternative.job : job;
+  const specialty = specialtyOf(shown, givenAnswers);
+  const needsSpecialty = Boolean(shown.specialty) && !specialty;
+  const path = needsSpecialty ? [] : pathFor(shown, specialty, data.certsById);
+  const specialtyQuestion = shown.specialty ? data.questions.find((q) => q.id === shown.specialty) : null;
 
   const copyBtn = el('button', { class: 'btn btn-secondary', onclick: () => copyLink(copyBtn) }, '🔗 Copier le lien');
   show(
@@ -205,25 +243,48 @@ function renderResult(givenAnswers) {
       el(
         'div',
         { class: 'result-profile' },
-        el('p', { class: 'match-title' }, '🔥 It’s a match !'),
+        el('p', { class: 'match-title' }, viewingAlternative ? 'Parcours alternatif' : '🔥 It’s a match !'),
         el('p', { class: 'answered' }, `Après ${givenAnswers.length} questions`),
-        el('h2', { tabindex: '-1', 'data-autofocus': true }, 'Ton métier : ', el('span', { class: 'accent' }, job.name)),
-        el('p', { class: 'job-summary' }, job.summary),
-        el('p', { class: 'job-certainty' }, `Certitude : ${percent(p)}`),
-        p < UNSURE ? el('p', { class: 'job-hint' }, 'Tes réponses partent dans plusieurs directions : refais le quiz en pensant à ton quotidien idéal pour affiner.') : null,
+        el(
+          'h2',
+          { tabindex: '-1', 'data-autofocus': true },
+          viewingAlternative ? 'Métier proche : ' : 'Ton métier : ',
+          el('span', { class: 'accent' }, shown.name),
+        ),
+        el('p', { class: 'job-summary' }, shown.summary),
+        el('p', { class: 'job-certainty' }, `Certitude : ${percent(viewingAlternative && alternative ? alternative.p : p)}`),
+        p < UNSURE && !alternative
+          ? el('p', { class: 'job-hint' }, 'Tes réponses partent dans plusieurs directions : refais le quiz en pensant à ton quotidien idéal pour affiner.')
+          : null,
         alternative
           ? el(
               'div',
               { class: 'job-alternative' },
-              el('p', {}, el('strong', {}, 'Proche aussi : '), `${alternative.job.name} (${percent(alternative.p)})`),
-              el('p', { class: 'job-summary' }, alternative.job.summary),
+              viewingAlternative
+                ? el('p', {}, el('strong', {}, 'Métier principal : '), `${job.name} (${percent(p)})`)
+                : el('p', {}, el('strong', {}, 'Proche aussi : '), `${alternative.job.name} (${percent(alternative.p)})`),
+              el('p', { class: 'job-summary' }, viewingAlternative ? job.summary : alternative.job.summary),
+              el(
+                'button',
+                {
+                  class: 'btn btn-secondary',
+                  onclick: () => {
+                    viewingAlternative = !viewingAlternative;
+                    altSpecialty = null;
+                    renderResult(givenAnswers);
+                  },
+                },
+                viewingAlternative ? `Revenir au parcours de ${job.name}` : `Voir le parcours de ${alternative.job.name}`,
+              ),
             )
           : null,
-        el('p', { class: 'job-refs' }, `Référentiels : ${job.refs.join(' · ')}`),
+        el('p', { class: 'job-refs' }, `Référentiels : ${shown.refs.join(' · ')}`),
         el(
           'div',
           { class: 'actions' },
-          el('button', { class: 'btn btn-primary', onclick: () => downloadCard(job, firstPicks(path, stage)) }, '📸 Télécharger ma carte'),
+          needsSpecialty
+            ? null
+            : el('button', { class: 'btn btn-primary', onclick: () => downloadCard(shown, firstPicks(path, stage)) }, '📸 Télécharger ma carte'),
           copyBtn,
           el('button', { class: 'btn btn-ghost', onclick: startQuiz }, '↺ Recommencer'),
         ),
@@ -231,8 +292,31 @@ function renderResult(givenAnswers) {
       el(
         'div',
         { class: 'result-picks' },
-        el('h2', {}, 'Ton parcours de certifications'),
-        path.filter((step) => step.picks.length).map((step) => stageSection(step, step.stage === startStage(stage))),
+        el('h2', {}, viewingAlternative ? `Parcours de ${shown.name}` : 'Ton parcours de certifications'),
+        needsSpecialty
+          ? [
+              el('p', { class: 'job-summary' }, specialtyQuestion.text),
+              el(
+                'div',
+                { class: 'answers' },
+                specialtyQuestion.answers.map((a, i) =>
+                  el(
+                    'button',
+                    {
+                      class: 'answer',
+                      onclick: () => {
+                        altSpecialty = a.specialty;
+                        renderResult(givenAnswers);
+                      },
+                    },
+                    el('span', { class: 'answer-key', 'aria-hidden': 'true' }, String(i + 1)),
+                    el('span', { class: 'answer-emoji', 'aria-hidden': 'true' }, a.emoji),
+                    el('span', { class: 'answer-body' }, el('span', { class: 'answer-label' }, a.label), a.hint ? el('span', { class: 'answer-hint' }, a.hint) : null),
+                  ),
+                ),
+              ),
+            ]
+          : path.filter((step) => step.picks.length).map((step) => stageSection(step, step.stage === startStage(stage))),
         el('p', { class: 'disclaimer' }, data.certsData.pricesDisclaimer),
       ),
     ),
@@ -258,16 +342,25 @@ function route() {
   const decoded = match && decodeAnswers(match[1], data.questions);
   if (decoded && quiz.isPlayable(decoded)) {
     answers = decoded;
+    viewingAlternative = false;
+    altSpecialty = null;
     renderResult(decoded);
   } else renderHome();
 }
 
 document.addEventListener('keydown', (event) => {
   if (!app.querySelector('.question') || event.ctrlKey || event.metaKey || event.altKey) return;
+  const skip = currentQuestion.kind === 'job' ? currentQuestion.answers.length : -1;
   const n = Number(event.key);
-  if (Number.isInteger(n) && n >= 1 && n <= currentQuestion.answers.length) {
+  if (event.key === '0' && skip === 9) {
+    event.preventDefault();
+    choose(skip);
+  } else if (Number.isInteger(n) && n >= 1 && n <= currentQuestion.answers.length) {
     event.preventDefault();
     choose(n - 1);
+  } else if (Number.isInteger(n) && currentQuestion.kind === 'job' && n === skip + 1 && skip < 9) {
+    event.preventDefault();
+    choose(skip);
   } else if (event.key === 'Backspace') {
     event.preventDefault();
     goBack();

@@ -54,7 +54,7 @@ Dans `track`, `stage` vaut `debutant`, `confirme` ou `expert`, et `why` justifie
 
 Il existe trois sortes de questions (`kind`) :
 
-- `job` : les questions métier. Elles portent sur des tâches, des livrables, des outils ou des situations concrètes. Chaque réponse a un `label`, un `emoji` et `jobs`, la liste des **1 à 3 métiers** pour lesquels cette réponse est typique. Un `hint` facultatif explique en une phrase le jargon (BloodHound, OSPF/BGP, Sigma/KQL, IEC 62443, PCI DSS, etc.). Aucune réponse fourre-tout (« peu importe », « un peu de tout »). Il y a de 4 à 9 réponses par question, et chaque métier est cité dans au moins 8 questions.
+- `job` : les questions métier. Elles portent sur des tâches, des livrables, des outils ou des situations concrètes. Chaque réponse a un `label`, un `emoji` et `jobs`, la liste des **1 à 3 métiers** pour lesquels cette réponse est typique. Un `hint` facultatif explique en une phrase le jargon (BloodHound, OSPF/BGP, Sigma/KQL, IEC 62443, PCI DSS, etc.). Aucune réponse fourre-tout (« peu importe », « un peu de tout ») dans la banque. Il y a de 4 à 9 réponses par question, et chaque métier est cité dans au moins 8 questions. L'interface ajoute une réponse neutre « Je ne sais pas » : elle n'altère aucune probabilité et passe à la question suivante.
 - `specialty` : choix qui change les certifications, posé seulement si le métier trouvé en a un : fournisseur cloud (AWS, Azure, Google Cloud) pour l'ingénieur·e cloud et l'ingénieur·e sécurité ; cloud ou variante sur site / généraliste pour l'architecte SI ; pentest web ou interne. Chaque réponse porte une `specialty`.
 - `level` : la question sur l'expérience. Son texte contient `{metier}`, remplacé par le métier trouvé (« Où en es-tu dans le métier de pentester ? »). Chaque réponse porte un `stage` : l'étape où commence le parcours.
 
@@ -64,8 +64,8 @@ Il existe trois sortes de questions (`kind`) :
 2. **Question suivante** : parmi les questions métier pas encore posées, celle qui apporte le plus d'information, c'est-à-dire qui fait le plus baisser, en moyenne, l'entropie de la distribution des métiers. Une égalité est départagée par l'ordre de la banque, donc le quiz est déterministe.
 3. **Arrêt de la recherche du métier.** Elle s'arrête après au moins 12 questions métier, dès que le métier n°1 atteint 90 % de probabilité. Elle s'arrête au plus tard à 20 questions métier, ou plus tôt s'il n'en reste plus. À partir de 6 questions métier, le bouton « Passer aux dernières questions » permet d'abréger.
 4. **Dernières questions** : la spécialité, si le métier trouvé en a une, puis l'expérience.
-5. **Résultat** : le métier n°1 et sa certitude. Un 2e métier au-dessus de 15 % est affiché comme alternative proche. Sous 50 % de certitude (`UNSURE`), le résultat invite à refaire le quiz. Vient ensuite le parcours en trois étapes, filtré par la spécialité ; l'étape qui correspond à l'expérience est marquée « Commence ici ». Le prix est affiché mais n'entre jamais dans le calcul, et il n'y a ni contrainte de temps, ni de format, ni de langue.
-6. La jauge affiche la certitude sur le métier n°1 rapportée à 90 %. Elle plafonne à 95 % tant que la recherche ne peut pas s'arrêter.
+5. **Résultat** : le métier n°1 et sa certitude. Un 2e métier au-dessus de 15 % est affiché comme alternative proche. Un profil mixte (réponses partagées entre deux métiers voisins) affiche aussi l'autre métier dès que son taux de réponses typiques reste élevé et proche de celui du n°1, même si le posterior bayésien est trop tranché. Dans ce cas, la certitude affichée suit ce partage des réponses, et le parcours du métier alternatif se consulte depuis l'écran résultat. Sous 50 % de certitude (`UNSURE`) sans alternative, le résultat invite à refaire le quiz. Vient ensuite le parcours en trois étapes, filtré par la spécialité ; l'étape qui correspond à l'expérience est marquée « Commence ici ». Le prix est affiché mais n'entre jamais dans le calcul, et il n'y a ni contrainte de temps, ni de format, ni de langue.
+6. La jauge affiche la probabilité réelle du métier n°1. Elle n'est plus divisée par 0,9 ni plafonnée à 95 % pendant la recherche.
 
 ### Calibrage (simulation)
 
@@ -76,6 +76,7 @@ Il existe trois sortes de questions (`kind`) :
 | 1 150 joueurs cohérents (50 par métier) | 100 % en n°1 | min 13, médiane 13, max 14 |
 | 1 150 joueurs bruités (20 % de hasard) | 99,3 % en n°1, 99,8 % dans le top 2 | min 13, médiane 13, p90 14, max 22 |
 | 200 joueurs au hasard (profils incohérents) | sans objet ; alternative affichée dans 35,5 % des cas | min 13, médiane 21, max 22 |
+| 150 profils mixtes (SOC / réponse à incident, Cloud / DevOps, GRC / auditeur) | paire n°1 + alternative dans 74,7 % des cas ; alternative affichée dans 78,0 % | min 13, médiane 13, p90 15, max 15 |
 
 Un minimum de 10 questions métier donnait une médiane de 11 questions pour les profils cohérents, sans meilleure précision. Le minimum de 12 évite un quiz trop court, avec le même taux de réussite. Les profils flous continuent jusqu'au maximum : c'est voulu, leurs réponses ne désignent aucun métier.
 
@@ -136,4 +137,4 @@ Certifications ajoutées pour affiner les parcours (le 28/12/2026) :
 
 ## Lien de partage
 
-Le lien est `#r=` suivi, pour chaque réponse, de deux éléments : la position de la question dans la banque, en base 36 sur 2 caractères, puis l'index de la réponse (1 chiffre). Le résultat est recalculé dans le navigateur. Le lien n'est accepté que pour une partie complète que le quiz a pu produire : chaque question doit être celle qu'il aurait posée, avec ou sans le bouton « Passer aux dernières questions ». Sinon, retour à l'accueil. C'est le cas d'un lien invalide, fabriqué ou incomplet, comme d'un lien d'une version précédente. Conséquence : modifier la banque de questions, les métiers ou les seuils du quiz invalide les liens déjà partagés.
+Le lien est `#r=` suivi, pour chaque réponse, de deux éléments : la position de la question dans la banque, en base 36 sur 2 caractères, puis l'index de la réponse (1 chiffre). Sur une question métier, l'index égal au nombre de réponses encode « Je ne sais pas ». Le résultat est recalculé dans le navigateur. Le lien n'est accepté que pour une partie complète que le quiz a pu produire : chaque question doit être celle qu'il aurait posée, avec ou sans le bouton « Passer aux dernières questions ». Sinon, retour à l'accueil. C'est le cas d'un lien invalide, fabriqué ou incomplet, comme d'un lien d'une version précédente. Conséquence : modifier la banque de questions, les métiers ou les seuils du quiz invalide les liens déjà partagés.

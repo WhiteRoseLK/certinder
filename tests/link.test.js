@@ -22,4 +22,16 @@ describe('lien de partage', () => {
     expect(decodeAnswers('000000', questions)).toBeNull(); // question en double
     expect(decodeAnswers(undefined, questions)).toBeNull();
   });
+
+  it('accepte « Je ne sais pas » sur une question métier, pas au-delà', () => {
+    const jobIndex = questions.findIndex((q) => q.kind === 'job');
+    const job = questions[jobIndex];
+    const skip = job.answers.length;
+    const code = jobIndex.toString(36).padStart(2, '0') + skip;
+    expect(decodeAnswers(code, questions)).toEqual([{ q: job.id, a: skip }]);
+    expect(decodeAnswers(jobIndex.toString(36).padStart(2, '0') + (skip + 1), questions)).toBeNull();
+    const levelIndex = questions.findIndex((q) => q.kind === 'level');
+    const level = questions[levelIndex];
+    expect(decodeAnswers(levelIndex.toString(36).padStart(2, '0') + level.answers.length, questions)).toBeNull();
+  });
 });

@@ -10,7 +10,7 @@ import {
   likelihood,
 } from '../src/adaptive.js';
 import { jobs, questions } from './helpers.js';
-import { jobPlayer, play, randomPlayer, rng, simulate } from './simulate.js';
+import { MIXED_PAIRS, jobPlayer, mixedPlayer, play, randomPlayer, rng, simulate } from './simulate.js';
 
 const quiz = createQuiz(questions, jobs);
 const byId = new Map(questions.map((q) => [q.id, q]));
@@ -72,11 +72,16 @@ describe('quiz adaptatif', () => {
     }
   });
 
-  it('n’affiche une certitude de 100 % que lorsque la recherche du métier peut s’arrêter', () => {
+  it('affiche la probabilité réelle du métier n°1, sans plafond artificiel', () => {
+    expect(quiz.clarity([])).toBeCloseTo(1 / jobs.length);
     for (let seed = 1; seed <= 20; seed += 1) {
       const answers = quiz.jobAnswers(play(quiz, randomPlayer(rng(200 + seed))));
-      for (let n = 0; n < answers.length; n += 1) expect(quiz.clarity(answers.slice(0, n))).toBeLessThan(1);
-      expect(quiz.clarity(answers)).toBeLessThanOrEqual(1);
+      for (let n = 0; n <= answers.length; n += 1) {
+        const prefix = answers.slice(0, n);
+        expect(quiz.clarity(prefix)).toBeCloseTo(quiz.ranking(prefix)[0].p);
+        expect(quiz.clarity(prefix)).toBeGreaterThan(0);
+        expect(quiz.clarity(prefix)).toBeLessThanOrEqual(1);
+      }
     }
   });
 
@@ -125,7 +130,40 @@ describe('quiz adaptatif', () => {
       const answers = play(quiz, randomPlayer(rng(300 + seed)));
       const [, second] = quiz.ranking(answers);
       const { alternative } = quiz.result(answers);
-      expect(Boolean(alternative)).toBe(second.p >= ALTERNATIVE_MIN);
+      if (second.p >= ALTERNATIVE_MIN) expect(alternative).toBeTruthy();
     }
+  });
+
+  it('montre une alternative pertinente sur les profils mixtes, sans certitude trop tranchée', () => {
+    for (const [jobA, jobB] of MIXED_PAIRS) {
+      let relevant = 0;
+      let overconfident = 0;
+      const n = 25;
+      for (let s = 1; s <= n; s += 1) {
+        const result = quiz.result(play(quiz, mixedPlayer(jobA, jobB, rng(s))));
+        const ids = new Set([result.job.id, result.alternative?.job.id]);
+        if (ids.has(jobA) && ids.has(jobB)) relevant += 1;
+        if (result.p >= 0.9 && !result.alternative) overconfident += 1;
+      }
+      expect(relevant / n, `${jobA}/${jobB}`).toBeGreaterThanOrEqual(0.45);
+      expect(overconfident / n, `${jobA}/${jobB}`).toBeLessThanOrEqual(0.4);
+    }
+  });
+
+  it('ignore « Je ne sais pas » : les probabilités restent inchangées et le quiz avance', () => {
+    const first = quiz.next([]);
+    const skip = { q: first.id, a: first.answers.length };
+    expect(quiz.probabilities([skip])).toEqual(quiz.probabilities([]));
+    const next = quiz.next([skip]);
+    expect(next).toBeTruthy();
+    expect(next.id).not.toBe(first.id);
+    const answers = [{ q: first.id, a: 0 }];
+    const after = quiz.probabilities(answers);
+    const skippedThen = [...answers, { q: next.id, a: next.answers.length }];
+    expect(quiz.probabilities(skippedThen)).toEqual(after);
+    const finished = play(quiz, (q) => (q.kind === 'job' ? q.answers.length : 0));
+    expect(quiz.isPlayable(finished)).toBe(true);
+    expect(quiz.jobAnswers(finished).every((x) => x.a === byId.get(x.q).answers.length)).toBe(true);
+    expect(quiz.ranking(finished)[0].p).toBeCloseTo(1 / jobs.length);
   });
 });

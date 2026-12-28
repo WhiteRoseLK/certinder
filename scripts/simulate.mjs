@@ -8,7 +8,7 @@ const fmt = ({ min, median, p90, max }) => `min ${min}, médiane ${median}, p90 
 
 const quiz = createQuiz(questions, jobs);
 const noise = 0.2;
-const { coherent, noisy, random } = simulate(quiz, { noise });
+const { coherent, noisy, random, mixed } = simulate(quiz, { noise });
 const pct = (x, n) => `${((100 * x) / n).toFixed(1)} %`;
 console.log(`${jobs.length} métiers, ${quiz.jobQuestions.length} questions métier`);
 console.log(`Joueurs cohérents (${coherent.total}) : métier retrouvé ${pct(coherent.found, coherent.total)} ; longueur ${fmt(quantiles(coherent.lengths))}`);
@@ -17,3 +17,9 @@ console.log(
 );
 if (Object.keys(noisy.missedBy).length) console.log('  ratés par métier :', JSON.stringify(noisy.missedBy));
 console.log(`Joueurs aléatoires (${random.lengths.length}) : longueur ${fmt(quantiles(random.lengths))} ; alternative affichée ${pct(random.alternatives, random.lengths.length)}`);
+console.log(
+  `Profils mixtes (${mixed.total}) : alternative ${pct(mixed.alternatives, mixed.total)}, paire retrouvée ${pct(mixed.relevant, mixed.total)}, trop tranché ${pct(mixed.overconfident, mixed.total)} ; longueur ${fmt(quantiles(mixed.lengths))}`,
+);
+for (const [pair, stats] of Object.entries(mixed.pairs)) {
+  console.log(`  ${pair} : alternative ${pct(stats.alternatives, stats.total)}, paire ${pct(stats.relevant, stats.total)}, trop tranché ${pct(stats.overconfident, stats.total)}`);
+}

@@ -2,7 +2,8 @@
 
 /**
  * Encode les réponses : pour chaque réponse, la position de la question dans la banque en base 36
- * sur 2 caractères, puis l'index de la réponse (1 chiffre).
+ * sur 2 caractères, puis l'index de la réponse (1 chiffre). Sur une question métier, l'index égal
+ * au nombre de réponses désigne « Je ne sais pas ».
  */
 export function encodeAnswers(answers, questions) {
   const position = new Map(questions.map((q, i) => [q.id, i]));
@@ -17,7 +18,8 @@ export function decodeAnswers(code, questions) {
   for (let i = 0; i < code.length; i += 3) {
     const question = questions[parseInt(code.slice(i, i + 2), 36)];
     const a = Number(code[i + 2]);
-    if (!question || seen.has(question.id) || !Number.isInteger(a) || a >= question.answers.length) return null;
+    const max = question?.kind === 'job' ? question.answers.length : (question?.answers.length ?? 0) - 1;
+    if (!question || seen.has(question.id) || !Number.isInteger(a) || a < 0 || a > max) return null;
     seen.add(question.id);
     answers.push({ q: question.id, a });
   }
