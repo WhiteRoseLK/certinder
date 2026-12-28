@@ -44,6 +44,7 @@ Chaque métier cite ses fiches de référence (champ `refs`). Un métier n'est r
 |---|---|
 | `id` | identifiant unique et stable |
 | `name`, `of` | nom affiché, et forme « de … » utilisée dans la question sur l'expérience (« d'analyste SOC ») |
+| `family` | `it` ou `cyber`. Champ **réservé** : il classe le métier, mais le quiz et l'interface ne l'affichent pas et ne s'en servent pas. |
 | `summary` | une phrase sur le quotidien du métier |
 | `refs` | fiches des référentiels (`ANSSI : …`, `ECSF : …`, `Cigref : …`) |
 | `specialty` | facultatif : id de la question de spécialité à poser pour ce métier (ex. `spe-cloud`) |
@@ -90,7 +91,7 @@ Un minimum de 10 questions métier donnait une médiane de 11 questions pour les
 | `priceCheck` | `{ verified, checkedAt, source, official }` (voir plus bas) |
 | `level` | difficulté de 1 (débutant) à 4 (expert), affichée en piments |
 | `prepWeeks` | durée de préparation estimée, en semaines |
-| `exam` | `{ format: "qcm" \| "pratique" \| "mixte", hours }` |
+| `exam` | `{ format: "qcm" \| "pratique" \| "mixte", hours }`. `format` est affiché sur la fiche. `hours` est la durée de l'examen en heures (`0` s'il n'y a pas d'épreuve chronométrée, par exemple un badge ou un certificat Coursera). Champ **réservé** : il n'est ni affiché ni utilisé par le quiz. |
 | `languages` | langues de l'examen (`en`, `fr`) |
 | `note` | précision facultative (prérequis, pack formation…) |
 
