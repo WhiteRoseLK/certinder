@@ -31,14 +31,14 @@
           "why": "Tu es en première ligne face au phishing et aux comptes compromis."
         },
         {
-          "cert": "comptia-linux-plus",
+          "cert": "md-102",
           "stage": "expert",
-          "why": "La passerelle vers l’administration des serveurs Linux."
+          "why": "Gérer tout le parc de postes : déploiement, mises à jour, applications, conformité."
         },
         {
-          "cert": "az-104",
+          "cert": "itil4-cds",
           "stage": "expert",
-          "why": "La passerelle vers l’administration de Microsoft 365 et Azure."
+          "why": "Piloter le support au quotidien : conception du service, incidents majeurs, amélioration continue."
         }
       ]
     },
@@ -237,11 +237,11 @@
     },
     {
       "id": "architect",
-      "name": "Architecte SI et cloud",
-      "of": "d’architecte SI et cloud",
+      "name": "Architecte SI",
+      "of": "d’architecte SI",
       "family": "it",
-      "specialty": "spe-cloud",
-      "summary": "Tu conçois l’architecture des systèmes : composants, flux, choix techniques, coûts, trajectoire.",
+      "specialty": "spe-archi",
+      "summary": "Tu conçois l’architecture des systèmes : composants, flux, choix techniques, coûts, trajectoire, sur site ou dans le cloud.",
       "refs": [
         "Cigref : Architecte d’entreprise, Architecte technique"
       ],
@@ -266,8 +266,33 @@
         },
         {
           "cert": "togaf-foundation",
+          "stage": "debutant",
+          "why": "Le vocabulaire et la méthode de l’architecture d’entreprise, sans dépendre d’un cloud.",
+          "specialty": "onprem"
+        },
+        {
+          "cert": "togaf-foundation",
           "stage": "confirme",
-          "why": "Le cadre de référence de l’architecture d’entreprise."
+          "why": "Le cadre de référence de l’architecture d’entreprise.",
+          "specialty": "aws"
+        },
+        {
+          "cert": "togaf-foundation",
+          "stage": "confirme",
+          "why": "Le cadre de référence de l’architecture d’entreprise.",
+          "specialty": "azure"
+        },
+        {
+          "cert": "togaf-foundation",
+          "stage": "confirme",
+          "why": "Le cadre de référence de l’architecture d’entreprise.",
+          "specialty": "gcp"
+        },
+        {
+          "cert": "archimate-foundation",
+          "stage": "confirme",
+          "why": "Modéliser processus, applications et infrastructure dans un langage commun.",
+          "specialty": "onprem"
         },
         {
           "cert": "aws-sap",
@@ -286,6 +311,12 @@
           "stage": "expert",
           "why": "La référence des architectes Google Cloud.",
           "specialty": "gcp"
+        },
+        {
+          "cert": "togaf-practitioner",
+          "stage": "expert",
+          "why": "Appliquer TOGAF pour concevoir et faire évoluer l’architecture du SI, sur site comme en hybride.",
+          "specialty": "onprem"
         }
       ]
     },
@@ -431,9 +462,9 @@
           "why": "Power BI, l’outil d’analyse le plus répandu en entreprise."
         },
         {
-          "cert": "dp-700",
+          "cert": "dp-600",
           "stage": "expert",
-          "why": "Construire toute la chaîne analytique dans Microsoft Fabric."
+          "why": "Concevoir les modèles sémantiques et les entrepôts analytiques dans Microsoft Fabric."
         }
       ]
     },
@@ -475,6 +506,43 @@
       ]
     },
     {
+      "id": "data-scientist",
+      "name": "Data scientist",
+      "of": "de data scientist",
+      "family": "it",
+      "summary": "Tu construis des modèles statistiques et de machine learning pour prédire, expliquer et aider les métiers à décider.",
+      "refs": [
+        "Cigref : Data scientiste"
+      ],
+      "track": [
+        {
+          "cert": "pcep",
+          "stage": "debutant",
+          "why": "Python, le langage des notebooks, des stats et des premiers modèles."
+        },
+        {
+          "cert": "google-advanced-data-analytics",
+          "stage": "debutant",
+          "why": "Statistiques, régression et premiers modèles de machine learning, avec un projet."
+        },
+        {
+          "cert": "databricks-ml-associate",
+          "stage": "confirme",
+          "why": "Entraîner, évaluer et déployer des modèles sur une plateforme data."
+        },
+        {
+          "cert": "ai-300",
+          "stage": "confirme",
+          "why": "Mettre les modèles en production sur Azure : suivi, déploiement, surveillance."
+        },
+        {
+          "cert": "gcp-pmle",
+          "stage": "expert",
+          "why": "Concevoir et industrialiser des solutions de machine learning à grande échelle."
+        }
+      ]
+    },
+    {
       "id": "project-manager",
       "name": "Chef·fe de projet IT",
       "of": "de chef·fe de projet IT",
@@ -495,9 +563,14 @@
           "why": "Une méthode de gestion de projet structurée, courante en Europe."
         },
         {
-          "cert": "itil4-foundation",
+          "cert": "prince2-practitioner",
           "stage": "confirme",
-          "why": "Faire le lien entre le projet et l’exploitation qui le reprendra."
+          "why": "Appliquer et adapter PRINCE2 à un vrai projet, du lancement à la clôture."
+        },
+        {
+          "cert": "psm-2",
+          "stage": "confirme",
+          "why": "Animer des équipes Scrum dans des situations réelles, au-delà du cadre de base."
         },
         {
           "cert": "pmp",
@@ -666,6 +739,7 @@
       "name": "Ingénieur·e sécurité",
       "of": "d’ingénieur·e sécurité",
       "family": "cyber",
+      "specialty": "spe-cloud",
       "summary": "Tu déploies et configures les protections : pare-feu, EDR, durcissement, sécurité du cloud.",
       "refs": [
         "ECSF : Cybersecurity Implementer",
@@ -683,14 +757,22 @@
           "why": "Les briques de sécurité de Microsoft 365 et Azure."
         },
         {
-          "cert": "az-500",
-          "stage": "confirme",
-          "why": "Sécuriser Azure : identités, réseau, données, supervision."
-        },
-        {
           "cert": "aws-security-specialty",
           "stage": "confirme",
-          "why": "Sécuriser AWS : IAM, chiffrement, détection."
+          "why": "Sécuriser AWS : IAM, chiffrement, détection.",
+          "specialty": "aws"
+        },
+        {
+          "cert": "az-500",
+          "stage": "confirme",
+          "why": "Sécuriser Azure : identités, réseau, données, supervision.",
+          "specialty": "azure"
+        },
+        {
+          "cert": "gcp-pcse",
+          "stage": "confirme",
+          "why": "Sécuriser Google Cloud : accès, réseau, données, détection.",
+          "specialty": "gcp"
         },
         {
           "cert": "cks",
