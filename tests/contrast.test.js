@@ -55,4 +55,9 @@ describe('contrastes WCAG AA des badges', () => {
     expect(contrast('#ffffff', '#ff4f81')).toBeCloseTo(3.14, 2);
     expect(contrast('#157f4f', '#e3f6ec')).toBeCloseTo(4.46, 2);
   });
+
+  it('l’état sélectionné d’un multi-choix atteint au moins 4,5:1', () => {
+    expect(contrast('#1d1530', '#efe8ff')).toBeGreaterThanOrEqual(4.5);
+    expect(contrast('#ffffff', '#3b1d8f')).toBeGreaterThanOrEqual(4.5);
+  });
 });

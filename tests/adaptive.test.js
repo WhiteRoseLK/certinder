@@ -150,6 +150,34 @@ describe('quiz adaptatif', () => {
     }
   });
 
+  it('partage le poids d’un multi-choix : 1 réponse garde le poids plein, 2 réponses restent une seule question', () => {
+    const q = quiz.jobQuestions.find((x) => x.maxChoices === 2);
+    const one = [{ q: q.id, a: [0] }];
+    const asSingle = [{ q: q.id, a: 0 }];
+    expect(quiz.probabilities(one)).toEqual(quiz.probabilities(asSingle));
+    const two = [{ q: q.id, a: [0, 1] }];
+    const twice = [
+      { q: q.id, a: 0 },
+      { q: q.id, a: 1 },
+    ];
+    expect(quiz.probabilities(two)).not.toEqual(quiz.probabilities(twice));
+    const mixedQ = byId.get('equipe-secu');
+    const soc = mixedQ.answers.findIndex((a) => a.jobs.includes('soc-analyst') && !a.jobs.includes('incident-responder'));
+    const ir = mixedQ.answers.findIndex((a) => a.jobs.includes('incident-responder') && !a.jobs.includes('soc-analyst'));
+    const both = quiz.affinity([{ q: mixedQ.id, a: [soc, ir] }]);
+    expect(both.find((x) => x.job.id === 'soc-analyst').hits).toBe(1);
+    expect(both.find((x) => x.job.id === 'incident-responder').hits).toBe(1);
+  });
+
+  it('accepte une partie jouable avec 1 ou 2 choix, et refuse 3 choix', () => {
+    const answers = play(quiz, jobPlayer('soc-analyst', rng(4)));
+    expect(quiz.isPlayable(answers)).toBe(true);
+    const multi = answers.find((x) => byId.get(x.q).maxChoices === 2 && Array.isArray(x.a));
+    expect(multi).toBeTruthy();
+    const forged = answers.map((x) => (x === multi ? { q: x.q, a: [0, 1, 2] } : x));
+    expect(quiz.isPlayable(forged)).toBe(false);
+  });
+
   it('ignore « Je ne sais pas » : les probabilités restent inchangées et le quiz avance', () => {
     const first = quiz.next([]);
     const skip = { q: first.id, a: first.answers.length };
