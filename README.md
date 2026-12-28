@@ -18,9 +18,12 @@ npm run lint
 npm test           # quiz adaptatif, parcours + validité des données (Vitest)
 npx playwright install chromium
 npm run test:e2e   # quiz de bout en bout, ordinateur et mobile (Playwright)
+npm run check:links  # URLs de data/certs.json (réseau ; hors CI)
 ```
 
 Les captures des tests e2e sont écrites dans `test-results/screens/`.
+
+`npm run check:links` interroge les pages officielles du catalogue. Les 403/429 anti-bot et les timeouts sont des avertissements ; un 404, 410 ou 5xx fait échouer le script. Ce contrôle n’est pas lancé en CI, pour éviter des échecs réseau instables.
 
 ## Documentation
 
