@@ -9,8 +9,8 @@ import {
   createQuiz,
   likelihood,
 } from '../src/adaptive.js';
-import { jobPlayer, play, randomPlayer, rng, simulate } from '../scripts/simulate.mjs';
 import { jobs, questions } from './helpers.js';
+import { jobPlayer, play, randomPlayer, rng, simulate } from './simulate.js';
 
 const quiz = createQuiz(questions, jobs);
 const byId = new Map(questions.map((q) => [q.id, q]));

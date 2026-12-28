@@ -11,6 +11,8 @@ Le quiz commence par chercher le **métier** visé. Il recommande ensuite le **p
 - `src/paths.js` : le parcours d'un métier selon la spécialité choisie (`tests/paths.test.js`).
 - `src/link.js` : le lien de partage (`tests/link.test.js`).
 - `scripts/simulate.mjs` : la simulation du quiz (`node scripts/simulate.mjs`).
+- `tests/simulate.js` : fonctions de simulation partagées par le script et les tests.
+- `tests/helpers.js` : chargement des données JSON pour Node (script et tests).
 
 ## Métiers et référentiels
 
