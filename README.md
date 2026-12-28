@@ -2,7 +2,7 @@
 
 Quiz pour trouver ton futur métier dans l'informatique ou la cyber, puis les certifications qui comptent pour ce métier. Les questions sont concrètes (tâches, livrables, outils) et s'adaptent à tes réponses : 13 à 22 questions, plus si ton profil est flou. Le résultat donne ton métier, une alternative proche en cas de doute, et un parcours de certifications débutant → confirmé → expert (prix, difficulté, justification). 22 métiers, d'après les référentiels de l'ANSSI, de l'ENISA (ECSF) et du Cigref. Site statique, sans compte ni backend.
 
-**En ligne : https://whiterose.fr/certinder/** (https://whiteroselk.github.io/certinder/ y redirige)
+**En ligne : https://certinder.whiterose.fr/**
 
 ## Lancer en local
 
@@ -30,4 +30,4 @@ Les captures des tests e2e sont écrites dans `test-results/screens/`.
 
 ## Déploiement
 
-Chaque push sur `main` publie le site sur GitHub Pages (`.github/workflows/pages.yml`) : seuls `index.html`, `styles.css`, `src/` et `data/` sont mis en ligne.
+Chaque push sur `main` publie le site sur GitHub Pages (`.github/workflows/pages.yml`) : seuls `index.html`, `styles.css`, `src/`, `data/` et `CNAME` sont mis en ligne. Le fichier `CNAME` indique le domaine personnalisé `certinder.whiterose.fr`.
