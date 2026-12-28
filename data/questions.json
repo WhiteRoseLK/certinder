@@ -2,14 +2,15 @@
   {
     "id": "livrable",
     "kind": "job",
-    "text": "Quel livrable aimerais-tu rendre à la fin d’une semaine de travail ?",
+    "text": "Quel résultat aimerais-tu produire à la fin d’une semaine de travail ?",
     "answers": [
       {
         "emoji": "🕵️",
         "label": "Un rapport de pentest : les failles trouvées et comment les exploiter",
         "jobs": [
           "pentester"
-        ]
+        ],
+        "hint": "Un pentest est un test d’intrusion autorisé, pour trouver les failles avant un attaquant."
       },
       {
         "emoji": "🚨",
@@ -206,7 +207,7 @@
     "answers": [
       {
         "emoji": "🗺️",
-        "label": "Concevoir l’architecture cible et la chiffrer",
+        "label": "Concevoir l’architecture cible et en estimer le coût",
         "jobs": [
           "architect"
         ]
@@ -269,7 +270,8 @@
         "label": "Le pipeline qui les charge chaque nuit dans l’entrepôt de données",
         "jobs": [
           "data-engineer"
-        ]
+        ],
+        "hint": "Un pipeline enchaîne collecte, nettoyage et chargement ; l’entrepôt stocke les données prêtes à analyser."
       },
       {
         "emoji": "📊",
@@ -283,7 +285,8 @@
         "label": "L’API qui les expose à l’application",
         "jobs": [
           "developer"
-        ]
+        ],
+        "hint": "Une API permet à deux logiciels de s’échanger des données."
       },
       {
         "emoji": "🗄️",
@@ -311,7 +314,7 @@
   {
     "id": "rancongiciel",
     "kind": "job",
-    "text": "Un poste est infecté par un rançongiciel. Que fais-tu ?",
+    "text": "Un poste est infecté par un rançongiciel, un virus qui bloque les fichiers contre une rançon. Que fais-tu ?",
     "answers": [
       {
         "emoji": "🚨",
@@ -448,7 +451,8 @@
         "label": "Coordonner l’équipe, les dates et la recette avec le client",
         "jobs": [
           "project-manager"
-        ]
+        ],
+        "hint": "La recette est la phase où l’on teste la version avant de la livrer."
       },
       {
         "emoji": "🗄️",
@@ -506,7 +510,7 @@
   {
     "id": "iso27001",
     "kind": "job",
-    "text": "L’entreprise prépare la certification ISO 27001. Ton rôle ?",
+    "text": "L’entreprise prépare la certification ISO 27001, la norme de management de la sécurité. Ton rôle ?",
     "answers": [
       {
         "emoji": "📑",
@@ -704,7 +708,8 @@
         "label": "Vérifier leur durcissement et corriger leurs vulnérabilités",
         "jobs": [
           "security-engineer"
-        ]
+        ],
+        "hint": "Le durcissement consiste à fermer les réglages inutiles pour réduire les failles d’un serveur."
       },
       {
         "emoji": "🗄️",
@@ -771,7 +776,8 @@
         "label": "Des exploits et des outils d’attaque",
         "jobs": [
           "pentester"
-        ]
+        ],
+        "hint": "Un exploit est un programme qui utilise une faille pour prendre le contrôle d’un système."
       },
       {
         "emoji": "🚨",
@@ -809,7 +815,8 @@
         "label": "Construire des pipelines fiables qui tournent toutes les nuits",
         "jobs": [
           "data-engineer"
-        ]
+        ],
+        "hint": "Un pipeline de données enchaîne automatiquement collecte, transformation et chargement."
       },
       {
         "emoji": "📊",
@@ -1233,7 +1240,7 @@
   {
     "id": "faille",
     "kind": "job",
-    "text": "Une faille critique est publiée dans un composant très utilisé (comme Log4Shell). Que fais-tu ?",
+    "text": "Une faille critique très répandue vient d’être publiée, comme Log4Shell. Que fais-tu ?",
     "answers": [
       {
         "emoji": "🔬",
@@ -1256,7 +1263,8 @@
         "label": "J’écris un exploit pour prouver que nos systèmes sont vulnérables",
         "jobs": [
           "pentester"
-        ]
+        ],
+        "hint": "Un exploit est un programme qui utilise une faille pour prendre le contrôle d’un système."
       },
       {
         "emoji": "👩‍💻",
@@ -1425,7 +1433,8 @@
         "label": "Tout décrire en Terraform et le déployer via un pipeline",
         "jobs": [
           "devops"
-        ]
+        ],
+        "hint": "Terraform décrit l’infrastructure dans des fichiers ; un pipeline la déploie automatiquement."
       },
       {
         "emoji": "🛡️",
@@ -1609,7 +1618,8 @@
         "jobs": [
           "qa",
           "developer"
-        ]
+        ],
+        "hint": "La recette est l’environnement où l’on valide la version avant la production."
       },
       {
         "emoji": "📉",
@@ -1663,7 +1673,7 @@
       },
       {
         "emoji": "🔁",
-        "label": "Du modèle et de la qualité des données",
+        "label": "De la structure et de la qualité des données",
         "jobs": [
           "data-engineer",
           "dba"
@@ -1831,24 +1841,26 @@
   {
     "id": "spe-pentest",
     "kind": "specialty",
-    "text": "Quel type de pentest veux-tu faire ?",
+    "text": "Quel type de test d’intrusion (pentest) veux-tu faire ?",
     "answers": [
       {
         "emoji": "🌐",
         "label": "Applications web et API",
-        "specialty": "web"
+        "specialty": "web",
+        "hint": "Une API permet à deux logiciels de s’échanger des données."
       },
       {
         "emoji": "🏢",
         "label": "Réseau interne et Active Directory",
-        "specialty": "infra"
+        "specialty": "infra",
+        "hint": "Active Directory est l’annuaire Microsoft qui gère les comptes et les droits."
       }
     ]
   },
   {
     "id": "spe-archi",
     "kind": "specialty",
-    "text": "Tu conçois surtout des architectures…",
+    "text": "Quel type d’architecture conçois-tu surtout ?",
     "answers": [
       {
         "emoji": "🟧",
@@ -1880,7 +1892,7 @@
     "answers": [
       {
         "emoji": "🌱",
-        "label": "Je découvre : études, reconversion ou autre métier",
+        "label": "Je découvre ou je débute : moins d’un an, études, reconversion ou autre métier",
         "stage": "debutant"
       },
       {
