@@ -4,13 +4,18 @@ import { drawCard } from '../src/share.js';
 import { certs } from './helpers.js';
 
 const W = 1080;
+const H = 1080;
 const ROW_LEFT = 105;
 const ROW_RIGHT = W - 105;
 const MIN_GAP = 32;
+const MIN_VERTICAL_GAP = 32;
+const SITE_URL = 'certinder.whiterose.fr';
+const DISCLAIMER = 'Prix indicatifs, à vérifier sur les sites officiels';
 const job = { name: 'Ingénieur·e cloud', summary: 'Tu conçois et opères l’infrastructure cloud.' };
 
 function installCanvas() {
   const draws = [];
+  const rects = [];
   const ctx = {
     font: '16px sans-serif',
     textAlign: 'left',
@@ -18,7 +23,9 @@ function installCanvas() {
     createLinearGradient() {
       return { addColorStop() {} };
     },
-    fillRect() {},
+    fillRect(x, y, w, h) {
+      rects.push({ x, y, w, h });
+    },
     fillText(text, x, y) {
       draws.push({ text, x, y, font: this.font, align: this.textAlign, width: this.measureText(text).width });
     },
@@ -37,7 +44,7 @@ function installCanvas() {
       };
     },
   };
-  return { draws, ctx };
+  return { draws, ctx, rects };
 }
 
 function certRows(draws) {
@@ -99,5 +106,29 @@ describe('carte PNG partageable', () => {
     const cert = certs.find((c) => c.id === 'cissp');
     drawCard(job, [{ cert }]);
     expect(certRows(draws)[0].text).toBe('CISSP');
+  });
+
+  it('affiche l’URL du site en pied de carte, sans chevaucher les certifs ni le footer', () => {
+    const { draws, rects } = installCanvas();
+    for (const cert of certs) {
+      draws.length = 0;
+      rects.length = 0;
+      drawCard(job, [{ cert }, { cert }, { cert }]);
+      const url = draws.find((d) => d.text === SITE_URL);
+      const disclaimer = draws.find((d) => d.text === DISCLAIMER);
+      expect(url, cert.id).toBeTruthy();
+      expect(disclaimer, cert.id).toBeTruthy();
+      expect(url.align, cert.id).toBe('center');
+      expect(url.x, cert.id).toBe(W / 2);
+      expect(url.x - url.width / 2, cert.id).toBeGreaterThan(40);
+      expect(url.x + url.width / 2, cert.id).toBeLessThan(W - 40);
+
+      const lastRow = rects.filter((r) => r.h === 66).at(-1);
+      expect(lastRow, cert.id).toBeTruthy();
+      expect(url.y - (lastRow.y + lastRow.h), `${cert.id} : URL trop proche des certifs`).toBeGreaterThanOrEqual(MIN_VERTICAL_GAP);
+      expect(disclaimer.y - url.y, `${cert.id} : URL trop proche du footer`).toBeGreaterThanOrEqual(MIN_VERTICAL_GAP);
+      expect(disclaimer.y, cert.id).toBeLessThan(H);
+      expect(url.y, cert.id).toBeLessThan(disclaimer.y);
+    }
   });
 });
