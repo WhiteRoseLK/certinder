@@ -6,7 +6,7 @@
       "name": "CompTIA A+",
       "vendor": "CompTIA",
       "url": "https://www.comptia.org/certifications/a",
-      "priceEur": 490,
+      "priceEur": 495,
       "level": 1,
       "prepWeeks": 12,
       "exam": {
@@ -18,10 +18,10 @@
       ],
       "note": "Deux examens (Core 1 et Core 2).",
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.comptia.org/en-us/certifications/exam-vouchers/",
+        "official": "548 USD (2 × 274 USD, tarif US)"
       }
     },
     {
@@ -40,10 +40,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.comptia.org/en-us/certifications/exam-vouchers/",
+        "official": "399 USD (tarif US)"
       }
     },
     {
@@ -62,10 +62,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.comptia.org/en-us/certifications/exam-vouchers/",
+        "official": "439 USD (tarif US)"
       }
     },
     {
@@ -73,7 +73,7 @@
       "name": "CompTIA CySA+",
       "vendor": "CompTIA",
       "url": "https://www.comptia.org/certifications/cybersecurity-analyst",
-      "priceEur": 400,
+      "priceEur": 395,
       "level": 3,
       "prepWeeks": 10,
       "exam": {
@@ -84,10 +84,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.comptia.org/en-us/certifications/exam-vouchers/",
+        "official": "439 USD (tarif US)"
       }
     },
     {
@@ -95,7 +95,7 @@
       "name": "CompTIA PenTest+",
       "vendor": "CompTIA",
       "url": "https://www.comptia.org/certifications/pentest",
-      "priceEur": 400,
+      "priceEur": 395,
       "level": 3,
       "prepWeeks": 10,
       "exam": {
@@ -106,10 +106,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.comptia.org/en-us/certifications/exam-vouchers/",
+        "official": "439 USD (tarif US)"
       }
     },
     {
@@ -128,10 +128,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.comptia.org/en-us/certifications/exam-vouchers/",
+        "official": "399 USD (tarif US)"
       }
     },
     {
@@ -150,10 +150,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.comptia.org/en-us/certifications/exam-vouchers/",
+        "official": "399 USD (tarif US)"
       }
     },
     {
@@ -172,10 +172,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.comptia.org/en-us/certifications/exam-vouchers/",
+        "official": "544 USD (tarif US)"
       }
     },
     {
@@ -183,7 +183,7 @@
       "name": "eJPT (Junior Penetration Tester)",
       "vendor": "INE Security",
       "url": "https://security.ine.com/certifications/ejpt-certification/",
-      "priceEur": 230,
+      "priceEur": 225,
       "level": 1,
       "prepWeeks": 6,
       "exam": {
@@ -194,10 +194,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://checkout.ine.com/",
+        "official": "250 USD"
       }
     },
     {
@@ -205,7 +205,7 @@
       "name": "eCPPT (Certified Professional Penetration Tester)",
       "vendor": "INE Security",
       "url": "https://security.ine.com/certifications/ecppt-certification/",
-      "priceEur": 370,
+      "priceEur": 405,
       "level": 3,
       "prepWeeks": 12,
       "exam": {
@@ -216,10 +216,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://checkout.ine.com/",
+        "official": "450 USD"
       }
     },
     {
@@ -250,7 +250,7 @@
       "name": "HTB CPTS (Certified Penetration Testing Specialist)",
       "vendor": "Hack The Box",
       "url": "https://academy.hackthebox.com/preview/certifications/htb-certified-penetration-testing-specialist",
-      "priceEur": 200,
+      "priceEur": 190,
       "level": 3,
       "prepWeeks": 20,
       "exam": {
@@ -260,12 +260,12 @@
       "languages": [
         "en"
       ],
-      "note": "Prix du voucher ; les modules Academy demandent un abonnement.",
+      "note": "Prix du voucher ; les modules Academy se paient à part.",
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://help.hackthebox.com/en/articles/13677074-academy-subscriptions",
+        "official": "210 USD (voucher, 2 tentatives)"
       }
     },
     {
@@ -340,7 +340,7 @@
       "name": "CRTO (Certified Red Team Operator)",
       "vendor": "Zero-Point Security",
       "url": "https://www.zeropointsecurity.co.uk/course/red-team-ops",
-      "priceEur": 450,
+      "priceEur": 460,
       "level": 3,
       "prepWeeks": 12,
       "exam": {
@@ -351,18 +351,19 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
-      }
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.zeropointsecurity.co.uk/course/red-team-ops",
+        "official": "399 GBP (cours + examen)"
+      },
+      "note": "Prix du cours Red Team Ops, examen inclus."
     },
     {
       "id": "ceh",
       "name": "CEH (Certified Ethical Hacker)",
       "vendor": "EC-Council",
       "url": "https://www.eccouncil.org/train-certify/certified-ethical-hacker-ceh/",
-      "priceEur": 1100,
+      "priceEur": 1080,
       "level": 3,
       "prepWeeks": 10,
       "exam": {
@@ -374,10 +375,10 @@
       ],
       "note": "Très demandé dans les appels d'offres, moins prisé des techs.",
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://store.eccouncil.org/product/ceh-vue-exam-voucher",
+        "official": "1 199 USD (Pearson VUE ; 950 USD en ligne RPS)"
       }
     },
     {
@@ -498,7 +499,7 @@
       "name": "ISC2 CC (Certified in Cybersecurity)",
       "vendor": "ISC2",
       "url": "https://www.isc2.org/certifications/cc",
-      "priceEur": 180,
+      "priceEur": 190,
       "level": 1,
       "prepWeeks": 4,
       "exam": {
@@ -510,10 +511,10 @@
       ],
       "note": "Le programme d'examen gratuit « One Million Certified » a fermé aux nouvelles inscriptions en 2026 (à confirmer sur le site d'ISC2).",
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
+        "official": "191,04 EUR (EMEA)"
       }
     },
     {
@@ -557,10 +558,10 @@
       ],
       "note": "Exige 5 ans d'expérience (sinon statut « Associate »).",
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.isc2.org/register-for-exam/isc2-exam-pricing",
+        "official": "719,04 EUR (EMEA)"
       }
     },
     {
@@ -614,7 +615,7 @@
       "name": "ISO/IEC 27001 Lead Implementer",
       "vendor": "PECB",
       "url": "https://pecb.com/fr/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-implementer",
-      "priceEur": 1500,
+      "priceEur": 1350,
       "level": 3,
       "prepWeeks": 2,
       "exam": {
@@ -625,12 +626,12 @@
         "en",
         "fr"
       ],
-      "note": "Souvent vendu avec 5 jours de formation (prix du pack).",
+      "note": "Examen Lead à 1 000 USD + dossier de certification à 500 USD ; une formation partenaire inclut souvent ces frais.",
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://pecb.com/pdf/candidate-handbooks/pecb-candidate-handbook-iso-27001-lead-implementer-mc.pdf",
+        "official": "1 000 USD (examen Lead) + 500 USD (dossier de certification)"
       }
     },
     {
@@ -638,7 +639,7 @@
       "name": "ISO/IEC 27001 Lead Auditor",
       "vendor": "PECB",
       "url": "https://pecb.com/fr/education-and-certification-for-individuals/iso-iec-27001/iso-iec-27001-lead-auditor",
-      "priceEur": 1500,
+      "priceEur": 1350,
       "level": 3,
       "prepWeeks": 2,
       "exam": {
@@ -649,12 +650,12 @@
         "en",
         "fr"
       ],
-      "note": "Souvent vendu avec 5 jours de formation (prix du pack).",
+      "note": "Examen Lead à 1 000 USD + dossier de certification à 500 USD ; une formation partenaire inclut souvent ces frais.",
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://pecb.com/pdf/candidate-handbooks/pecb-candidate-handbook-iso-27001-lead-auditor-mc.pdf",
+        "official": "1 000 USD (examen Lead) + 500 USD (dossier de certification)"
       }
     },
     {
@@ -662,7 +663,7 @@
       "name": "ITIL 4 Foundation",
       "vendor": "PeopleCert / Axelos",
       "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1",
-      "priceEur": 400,
+      "priceEur": 620,
       "level": 1,
       "prepWeeks": 3,
       "exam": {
@@ -674,11 +675,12 @@
         "fr"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
-      }
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/ITIL-4-Foundation-2565",
+        "official": "à partir de 690 USD (pack eLearning + examen, TTC US)"
+      },
+      "note": "Prix PeopleCert du pack eLearning officiel + voucher d'examen."
     },
     {
       "id": "psm-1",
@@ -731,7 +733,7 @@
       "name": "PRINCE2 Foundation",
       "vendor": "PeopleCert / Axelos",
       "url": "https://www.peoplecert.org/browse-certifications/project-programme-and-portfolio-management/PRINCE2-Project-Management-2",
-      "priceEur": 400,
+      "priceEur": 630,
       "level": 1,
       "prepWeeks": 3,
       "exam": {
@@ -743,11 +745,12 @@
         "fr"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
-      }
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.peoplecert.org/browse-certifications/project-programme-and-portfolio-management/PRINCE2-2/PRINCE2-7-foundation-3579",
+        "official": "à partir de 701 USD (pack eLearning + examen, TTC US)"
+      },
+      "note": "Prix PeopleCert du pack eLearning officiel + voucher d'examen (PRINCE2 7 Foundation)."
     },
     {
       "id": "aws-ccp",
@@ -1131,10 +1134,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://developer.hashicorp.com/certifications/terraform-associate",
+        "official": "70,50 USD hors taxes"
       }
     },
     {
@@ -1164,7 +1167,7 @@
       "name": "Cisco CCNP Enterprise",
       "vendor": "Cisco",
       "url": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/enterprise/ccnp-enterprise/index.html",
-      "priceEur": 650,
+      "priceEur": 630,
       "level": 4,
       "prepWeeks": 24,
       "exam": {
@@ -1176,10 +1179,10 @@
       ],
       "note": "Deux examens (tronc commun + spécialité).",
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.cisco.com/site/us/en/learn/training-certifications/certifications/faq.html",
+        "official": "700 USD (400 USD ENCOR + 300 USD concentration)"
       }
     },
     {
@@ -1234,7 +1237,7 @@
       "name": "LPIC-1",
       "vendor": "Linux Professional Institute",
       "url": "https://www.lpi.org/our-certifications/lpic-1-overview/",
-      "priceEur": 400,
+      "priceEur": 350,
       "level": 2,
       "prepWeeks": 10,
       "exam": {
@@ -1246,10 +1249,10 @@
       ],
       "note": "Deux examens (101 et 102).",
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.lpi.org/exam-pricing/",
+        "official": "352 EUR (2 × 176 EUR)"
       }
     },
     {
@@ -1257,7 +1260,7 @@
       "name": "PCEP (Certified Entry-Level Python Programmer)",
       "vendor": "Python Institute",
       "url": "https://pythoninstitute.org/pcep",
-      "priceEur": 55,
+      "priceEur": 60,
       "level": 1,
       "prepWeeks": 4,
       "exam": {
@@ -1268,10 +1271,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://ums.edube.org/products/0-pi-pcep-e",
+        "official": "69 USD (PCEP-30-03)"
       }
     },
     {
@@ -1279,7 +1282,7 @@
       "name": "PCAP (Certified Associate Python Programmer)",
       "vendor": "Python Institute",
       "url": "https://pythoninstitute.org/pcap",
-      "priceEur": 275,
+      "priceEur": 265,
       "level": 2,
       "prepWeeks": 8,
       "exam": {
@@ -1290,10 +1293,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://ums.edube.org/products/1-pi-pcap-e",
+        "official": "295 USD (PCAP-31-04)"
       }
     },
     {
@@ -1301,7 +1304,7 @@
       "name": "Oracle Certified Professional Java SE",
       "vendor": "Oracle",
       "url": "https://education.oracle.com/java-se-21-developer-professional/pexam_1Z0-830",
-      "priceEur": 230,
+      "priceEur": 220,
       "level": 3,
       "prepWeeks": 12,
       "exam": {
@@ -1312,10 +1315,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://shop.oracle.com/apex/f?p=DSTORE:2:::NO:RIR,RP,2:PROD_HIER_ID:39203894219260110107508913",
+        "official": "245 USD"
       }
     },
     {
@@ -1334,10 +1337,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://learn.github.com/certifications",
+        "official": "99 USD"
       }
     },
     {
@@ -1437,7 +1440,7 @@
       "name": "Tableau Desktop Specialist",
       "vendor": "Salesforce / Tableau",
       "url": "https://www.salesforce.com/fr/learning/certification/tableau/",
-      "priceEur": 95,
+      "priceEur": 70,
       "level": 1,
       "prepWeeks": 3,
       "exam": {
@@ -1448,11 +1451,12 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
-      }
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://trailheadacademy.salesforce.com/certificate/exam-tableau-desktop-found---Analytics-101",
+        "official": "75 USD"
+      },
+      "note": "Examen désormais nommé Salesforce Certified Tableau Desktop Foundations."
     },
     {
       "id": "databricks-de-associate",
@@ -1678,10 +1682,10 @@
         "en"
       ],
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://shop.oracle.com/apex/f?p=DSTORE:2:::NO:RIR,RP,2:PROD_HIER_ID:39203894219260110107508913",
+        "official": "245 USD"
       }
     },
     {
@@ -1701,10 +1705,10 @@
       ],
       "note": "Deux examens (1Z0-082 puis 1Z0-083).",
       "priceCheck": {
-        "verified": false,
-        "checkedAt": null,
-        "source": null,
-        "official": null
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://shop.oracle.com/apex/f?p=DSTORE:2:::NO:RIR,RP,2:PROD_HIER_ID:39203894219260110107508913",
+        "official": "490 USD (2 × 245 USD)"
       }
     },
     {
