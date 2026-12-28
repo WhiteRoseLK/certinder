@@ -117,7 +117,7 @@ describe('data/questions.json', () => {
   });
 
   it('explique le jargon des réponses trop techniques', () => {
-    const jargon = /BloodHound|OSPF|BGP|Sigma|KQL|IEC 62443|PCI DSS/;
+    const jargon = /BloodHound|OSPF|BGP|Sigma|KQL|IEC 62443|PCI DSS|\bexploits?\b|Terraform|Active Directory|durcissement|recette/;
     const tagged = jobQuestions.flatMap((q) => q.answers).filter((a) => jargon.test(a.label));
     expect(tagged.length).toBeGreaterThanOrEqual(5);
     for (const a of tagged) expect(a.hint, a.label).toBeTruthy();
