@@ -2,6 +2,11 @@ import { price } from './format.js';
 
 const W = 1080;
 const H = 1080;
+const ROW_LEFT = 105;
+const ROW_RIGHT = W - 105;
+const NAME_GAP = 40;
+const NAME_FONT = 'bold 32px system-ui, sans-serif';
+const META_FONT = '30px system-ui, sans-serif';
 
 /** Dessine la carte de résultat partageable (métier et premières certifs du parcours) et renvoie le canvas. */
 export function drawCard(job, picks) {
@@ -35,14 +40,14 @@ export function drawCard(job, picks) {
     ctx.fillRect(80, top, W - 160, 66);
     ctx.fillStyle = '#fff';
     ctx.textAlign = 'right';
-    ctx.font = '30px system-ui, sans-serif';
+    ctx.font = META_FONT;
     const cost = price(pick.cert);
-    ctx.fillText(cost, W - 105, top + 44);
-    // Le nom s'arrête avant le prix, avec une marge
-    const room = W - 105 - ctx.measureText(cost).width - 40 - 105;
+    ctx.fillText(cost, ROW_RIGHT, top + 44);
+    // Le nom s'arrête avant le texte de droite, mesuré, avec une marge visible
+    const room = ROW_RIGHT - ctx.measureText(cost).width - NAME_GAP - ROW_LEFT;
     ctx.textAlign = 'left';
-    ctx.font = 'bold 32px system-ui, sans-serif';
-    ctx.fillText(truncate(ctx, pick.cert.name, room), 105, top + 44);
+    ctx.font = NAME_FONT;
+    ctx.fillText(truncate(ctx, pick.cert.name, room), ROW_LEFT, top + 44);
   });
   ctx.textAlign = 'center';
   ctx.font = '24px system-ui, sans-serif';
@@ -52,9 +57,12 @@ export function drawCard(job, picks) {
 }
 
 function truncate(ctx, text, maxWidth) {
-  let t = text;
-  while (ctx.measureText(t).width > maxWidth && t.length > 3) t = t.slice(0, -1);
-  return t === text ? t : `${t.trimEnd()}…`;
+  if (ctx.measureText(text).width <= maxWidth) return text;
+  const ellipsis = '…';
+  if (ctx.measureText(ellipsis).width > maxWidth) return '';
+  const chars = Array.from(text);
+  while (chars.length && ctx.measureText(`${chars.join('').trimEnd()}${ellipsis}`).width > maxWidth) chars.pop();
+  return chars.length ? `${chars.join('').trimEnd()}${ellipsis}` : ellipsis;
 }
 
 /** Écrit le texte sur plusieurs lignes ; renvoie l'ordonnée de la dernière ligne. */

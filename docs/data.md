@@ -11,6 +11,8 @@ Le quiz commence par chercher le **métier** visé. Il recommande ensuite le **p
 - `src/paths.js` : le parcours d'un métier selon la spécialité choisie (`tests/paths.test.js`).
 - `src/link.js` : le lien de partage (`tests/link.test.js`).
 - `scripts/simulate.mjs` : la simulation du quiz (`node scripts/simulate.mjs`).
+- `tests/simulate.js` : fonctions de simulation partagées par le script et les tests.
+- `tests/helpers.js` : chargement des données JSON pour Node (script et tests).
 
 ## Métiers et référentiels
 
@@ -96,7 +98,7 @@ Un minimum de 10 questions métier donnait une médiane de 11 questions pour les
 - `priceCheck.verified: true` : le prix `official` (devise d'origine) a été lu sur la page `source` de l'organisme à la date `checkedAt`. `priceEur` est alors une conversion approximative (1 USD ≈ 0,90 €, 1 GBP ≈ 1,15 €, hors taxes), arrondie à 5 €.
 - `priceCheck.verified: false` : ordre de grandeur non vérifié (page officielle sans prix lisible, prix dépendant du pays, total d'abonnement calculé sur une durée supposée…). `checkedAt`, `source` et `official` valent `null`, et le site affiche « indicatif, non vérifié ». Un test empêche qu'un prix non vérifié porte une date ou une source.
 
-Pour vérifier un prix : ouvre la page officielle, renseigne `official`, `source`, `checkedAt` (AAAA-MM-JJ), passe `verified` à `true` et recalcule `priceEur`.
+Pour vérifier un prix : ouvre la page officielle, renseigne `official`, `source`, `checkedAt` (AAAA-MM-JJ), passe `verified` à `true` et recalcule `priceEur`. Si le tarif officiel est déjà en euros, `priceEur` est ce montant arrondi à 5 €.
 
 Certifications ajoutées avec les métiers (le 15/12/2026) :
 
@@ -108,6 +110,17 @@ Certifications ajoutées avec les métiers (le 15/12/2026) :
   - SC-300 et DP-300 : prix Microsoft selon le pays.
   - Oracle 1Z0-071 et OCP : page officielle inaccessible sans compte.
   - ISTQB CTFL, CTAL-TA, CTAL-TAE : prix fixé par chaque centre d'examen.
+
+Vérification du 28/12/2026 (issue #1) :
+
+- **Prix vérifiés** : CompTIA (tarif US du store officiel), INE eJPT/eCPPT, HTB CPTS, CRTO, CEH, ISC2 CC et CISSP (tarif EMEA), PECB ISO 27001 Lead Implementer et Lead Auditor, ITIL 4 Foundation et PRINCE2 Foundation (packs PeopleCert), Terraform Associate, CCNP Enterprise, LPIC-1 (tarif EUR), PCEP, PCAP, Oracle Java SE / SQL / DBA OCP, GitHub Foundations, Tableau Desktop Specialist.
+- **Prix encore indicatifs** :
+  - Microsoft SC-900, SC-200, SC-300, AZ-900, AZ-104, AZ-305, AZ-500, AZ-400, DP-900, DP-300, DP-600, DP-700, PL-300, MD-102, AI-300 : la page d'examen indique un prix selon le pays, sans montant lisible.
+  - Red Hat RHCSA et RHCE : le guide officiel donne 500 USD comme tarif liste, mais précise que le prix dépend de la région ; la page d'examen n'affiche pas de montant.
+  - PMP : le handbook PMI indique que les frais varient selon l'adhésion et la région ; la page publique n'affiche pas de tarif.
+  - ISTQB CTFL, CTAL-TA, CTAL-TAE : l'ISTQB ne publie pas de prix mondial ; en France le tarif se demande au centre d'examen.
+  - Google Data Analytics, Google Cybersecurity et Google Advanced Data Analytics : total d'abonnement Coursera estimé sur une durée supposée.
+  - ITIL 4 CDS et PRINCE2 Practitioner : PeopleCert vend des packs dont le prix dépend du pays.
 
 Certifications ajoutées pour affiner les parcours (le 28/12/2026) :
 
