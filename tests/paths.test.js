@@ -26,6 +26,29 @@ describe('parcours d’un métier', () => {
     expect(ids(infra)).not.toContain('oswe');
   });
 
+  it('filtre l’ingénieur·e sécurité par fournisseur cloud', () => {
+    const azure = pathFor(job('security-engineer'), 'azure', certsById)[1];
+    const aws = pathFor(job('security-engineer'), 'aws', certsById)[1];
+    const gcp = pathFor(job('security-engineer'), 'gcp', certsById)[1];
+    expect(ids(azure)).toEqual(['az-500']);
+    expect(ids(aws)).toEqual(['aws-security-specialty']);
+    expect(ids(gcp)).toEqual(['gcp-pcse']);
+  });
+
+  it('propose une variante sur site à l’architecte SI', () => {
+    const onprem = pathFor(job('architect'), 'onprem', certsById);
+    expect(ids(onprem[0])).toEqual(['togaf-foundation']);
+    expect(ids(onprem[1])).toEqual(['archimate-foundation']);
+    expect(ids(onprem[2])).toEqual(['togaf-practitioner']);
+    expect(onprem.flatMap(ids)).not.toContain('aws-sap');
+  });
+
+  it('oriente le data analyst expert vers DP-600, pas DP-700', () => {
+    const expert = pathFor(job('data-analyst'), null, certsById).at(-1);
+    expect(ids(expert)).toContain('dp-600');
+    expect(ids(expert)).not.toContain('dp-700');
+  });
+
   it('garde tout le parcours sans spécialité choisie', () => {
     const all = pathFor(job('cloud'), null, certsById).flatMap(ids);
     expect(all).toEqual(expect.arrayContaining(['aws-saa', 'az-104', 'gcp-ace']));

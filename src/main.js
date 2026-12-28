@@ -114,7 +114,12 @@ function renderQuestion(q) {
             { class: 'answer', 'data-index': String(i), onclick: () => choose(i), 'aria-keyshortcuts': String(i + 1) },
             el('span', { class: 'answer-key', 'aria-hidden': 'true' }, String(i + 1)),
             el('span', { class: 'answer-emoji', 'aria-hidden': 'true' }, a.emoji),
-            el('span', { class: 'answer-label' }, a.label),
+            el(
+              'span',
+              { class: 'answer-body' },
+              el('span', { class: 'answer-label' }, a.label),
+              a.hint ? el('span', { class: 'answer-hint' }, a.hint) : null,
+            ),
           ),
         ),
       ),

@@ -1777,6 +1777,284 @@
         "source": null,
         "official": null
       }
+    },
+    {
+      "id": "dp-600",
+      "name": "Microsoft DP-600 (Fabric Analytics Engineer)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/fabric-analytics-engineer-associate/",
+      "priceEur": 126,
+      "level": 3,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "note": "Examen de 100 minutes. Modèles sémantiques, entrepôts et lakehouses dans Microsoft Fabric : le pendant analytique de DP-700.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "gcp-pcse",
+      "name": "Google Professional Cloud Security Engineer",
+      "vendor": "Google Cloud",
+      "url": "https://cloud.google.com/learn/certification/cloud-security-engineer",
+      "priceEur": 180,
+      "level": 4,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://cloud.google.com/learn/certification/cloud-security-engineer",
+        "official": "200 USD hors taxes"
+      }
+    },
+    {
+      "id": "togaf-practitioner",
+      "name": "TOGAF Enterprise Architecture Practitioner",
+      "vendor": "The Open Group",
+      "url": "https://www.opengroup.org/certifications/togaf",
+      "priceEur": 365,
+      "level": 3,
+      "prepWeeks": 6,
+      "exam": {
+        "format": "qcm",
+        "hours": 1.5
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "note": "Examen Part 2 (OGEA-102) ; nécessite le niveau Foundation, ou l’examen combiné OGEA-103.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://certification.opengroup.org/docs/exam-fee-schedule-retail.pdf",
+        "official": "405 USD (OGEA-102, réservation directe)"
+      }
+    },
+    {
+      "id": "archimate-foundation",
+      "name": "ArchiMate 3 Foundation",
+      "vendor": "The Open Group",
+      "url": "https://www.opengroup.org/certifications/archimate",
+      "priceEur": 340,
+      "level": 2,
+      "prepWeeks": 4,
+      "exam": {
+        "format": "qcm",
+        "hours": 1
+      },
+      "languages": [
+        "en"
+      ],
+      "note": "Examen Part 1 (OGA-031) : le langage de modélisation de l’architecture d’entreprise.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://certification.opengroup.org/docs/exam-fee-schedule-retail.pdf",
+        "official": "375 USD (OGA-031, réservation directe)"
+      }
+    },
+    {
+      "id": "md-102",
+      "name": "Microsoft MD-102 (Endpoint Administrator)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/fr-fr/credentials/certifications/modern-desktop/",
+      "priceEur": 126,
+      "level": 2,
+      "prepWeeks": 8,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "note": "Examen de 100 minutes. Gérer le parc de postes Windows et mobiles avec Intune, Autopilot et Microsoft 365.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "itil4-cds",
+      "name": "ITIL 4 Specialist: Create, Deliver and Support",
+      "vendor": "PeopleCert / Axelos",
+      "url": "https://www.peoplecert.org/browse-certifications/it-governance-and-service-management/ITIL-1/itil-4-specialist-create-deliver-and-support-2693",
+      "priceEur": 550,
+      "level": 2,
+      "prepWeeks": 4,
+      "exam": {
+        "format": "qcm",
+        "hours": 1.5
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "note": "Nécessite ITIL 4 Foundation. PeopleCert vend surtout des packs (eBook, kit, parfois eLearning) ; le prix dépend du pays.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "prince2-practitioner",
+      "name": "PRINCE2 Practitioner",
+      "vendor": "PeopleCert / Axelos",
+      "url": "https://www.peoplecert.org/browse-certifications/project-programme-and-portfolio-management/PRINCE2-2/PRINCE2-7-practitioner-3581",
+      "priceEur": 550,
+      "level": 2,
+      "prepWeeks": 4,
+      "exam": {
+        "format": "qcm",
+        "hours": 2.5
+      },
+      "languages": [
+        "en",
+        "fr"
+      ],
+      "note": "Nécessite PRINCE2 Foundation. PeopleCert vend surtout des packs ; le prix dépend du pays.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "psm-2",
+      "name": "Professional Scrum Master II",
+      "vendor": "Scrum.org",
+      "url": "https://www.scrum.org/assessments/professional-scrum-master-ii-certification",
+      "priceEur": 225,
+      "level": 2,
+      "prepWeeks": 4,
+      "exam": {
+        "format": "qcm",
+        "hours": 1.5
+      },
+      "languages": [
+        "en"
+      ],
+      "note": "Niveau avancé après PSM I : appliquer Scrum dans des situations réelles et complexes.",
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.scrum.org/assessments/professional-scrum-master-ii-certification",
+        "official": "250 USD par tentative"
+      }
+    },
+    {
+      "id": "google-advanced-data-analytics",
+      "name": "Google Advanced Data Analytics (certificat Coursera)",
+      "vendor": "Google / Coursera",
+      "url": "https://www.coursera.org/professional-certificates/google-advanced-data-analytics",
+      "priceEur": 220,
+      "level": 2,
+      "prepWeeks": 20,
+      "exam": {
+        "format": "qcm",
+        "hours": 0
+      },
+      "languages": [
+        "en"
+      ],
+      "note": "Abonnement Coursera : 49 USD par mois aux États-Unis et au Canada selon le site officiel (consulté le 28/12/2026). Le total affiché suppose environ 5 mois : il dépend de ta vitesse.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "databricks-ml-associate",
+      "name": "Databricks Machine Learning Associate",
+      "vendor": "Databricks",
+      "url": "https://www.databricks.com/learn/certification/machine-learning-associate",
+      "priceEur": 180,
+      "level": 2,
+      "prepWeeks": 6,
+      "exam": {
+        "format": "qcm",
+        "hours": 1.5
+      },
+      "languages": [
+        "en"
+      ],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://www.databricks.com/learn/certification/machine-learning-associate",
+        "official": "200 USD"
+      }
+    },
+    {
+      "id": "ai-300",
+      "name": "Microsoft AI-300 (Machine Learning Operations Engineer)",
+      "vendor": "Microsoft",
+      "url": "https://learn.microsoft.com/en-us/credentials/certifications/operationalizing-machine-learning-and-generative-ai-solutions/",
+      "priceEur": 126,
+      "level": 3,
+      "prepWeeks": 10,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "note": "Remplace DP-100 (Azure Data Scientist), retiré en juin 2026. Met l’accent sur la mise en production des modèles.",
+      "priceCheck": {
+        "verified": false,
+        "checkedAt": null,
+        "source": null,
+        "official": null
+      }
+    },
+    {
+      "id": "gcp-pmle",
+      "name": "Google Professional Machine Learning Engineer",
+      "vendor": "Google Cloud",
+      "url": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+      "priceEur": 180,
+      "level": 4,
+      "prepWeeks": 12,
+      "exam": {
+        "format": "qcm",
+        "hours": 2
+      },
+      "languages": [
+        "en"
+      ],
+      "priceCheck": {
+        "verified": true,
+        "checkedAt": "2026-12-28",
+        "source": "https://cloud.google.com/learn/certification/machine-learning-engineer",
+        "official": "200 USD hors taxes"
+      }
     }
   ]
 }

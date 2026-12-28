@@ -105,11 +105,19 @@ describe('data/questions.json', () => {
         expect(a.jobs.length, `${q.id} : ${a.label}`).toBeLessThanOrEqual(3);
         for (const j of a.jobs) expect(jobIds.has(j), `${q.id} → ${j}`).toBe(true);
         expect(a.label).not.toMatch(/peu importe|un peu de tout|je ne sais pas|aucune idée/i);
+        if (a.hint !== undefined) expect(a.hint.length, `${q.id} : ${a.label}`).toBeGreaterThan(20);
       }
   });
 
   it('cite chaque métier dans au moins 8 questions', () => {
     for (const j of jobIds) expect(jobQuestions.filter((q) => q.answers.some((a) => a.jobs.includes(j))).length, j).toBeGreaterThanOrEqual(8);
+  });
+
+  it('explique le jargon des réponses trop techniques', () => {
+    const jargon = /BloodHound|OSPF|BGP|Sigma|KQL|IEC 62443|PCI DSS/;
+    const tagged = jobQuestions.flatMap((q) => q.answers).filter((a) => jargon.test(a.label));
+    expect(tagged.length).toBeGreaterThanOrEqual(5);
+    for (const a of tagged) expect(a.hint, a.label).toBeTruthy();
   });
 
   it('pose une question de spécialité qui existe pour chaque métier qui en a une', () => {

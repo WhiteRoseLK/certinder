@@ -33,9 +33,7 @@ Chaque métier cite ses fiches de référence (champ `refs`). Un métier n'est r
 | ECSF | Cybersecurity Auditor | Auditeur·rice sécurité |
 | ECSF | Cyber Threat Intelligence Specialist | Non retenu à part : trop proche du SOC et de la réponse à incident pour être distingué de façon fiable, et sans parcours de certifications en trois étapes |
 | ECSF | Cybersecurity Educator, Cybersecurity Researcher | Non retenus : métiers sans parcours de certifications propre |
-| Cigref | Technicien support, Administrateur systèmes, Administrateur réseaux, Administrateur de bases de données, Expert cloud, Architecte, Ingénieur de production (DevOps), Développeur, Ingénieur tests et validation, Data analyst, Data engineer, Chef de projet SI | Un métier chacun |
-
-Data scientist (Cigref) n'est pas encore au catalogue : il faudrait d'abord ajouter des certifications et vérifier leurs prix.
+| Cigref | Technicien support, Administrateur systèmes, Administrateur réseaux, Administrateur de bases de données, Expert cloud, Architecte, Ingénieur de production (DevOps), Développeur, Ingénieur tests et validation, Data analyst, Data engineer, Data scientist, Chef de projet SI | Un métier chacun |
 
 ## Schéma d'un métier (`data/jobs.json`)
 
@@ -54,8 +52,8 @@ Dans `track`, `stage` vaut `debutant`, `confirme` ou `expert`, et `why` justifie
 
 Il existe trois sortes de questions (`kind`) :
 
-- `job` : les questions métier. Elles portent sur des tâches, des livrables, des outils ou des situations concrètes. Chaque réponse a un `label`, un `emoji` et `jobs`, la liste des **1 à 3 métiers** pour lesquels cette réponse est typique. Aucune réponse fourre-tout (« peu importe », « un peu de tout »). Il y a de 4 à 9 réponses par question, et chaque métier est cité dans au moins 8 questions.
-- `specialty` : choix qui change les certifications, posé seulement si le métier trouvé en a un : fournisseur cloud (AWS, Azure, Google Cloud), ou pentest web ou interne. Chaque réponse porte une `specialty`.
+- `job` : les questions métier. Elles portent sur des tâches, des livrables, des outils ou des situations concrètes. Chaque réponse a un `label`, un `emoji` et `jobs`, la liste des **1 à 3 métiers** pour lesquels cette réponse est typique. Un `hint` facultatif explique en une phrase le jargon (BloodHound, OSPF/BGP, Sigma/KQL, IEC 62443, PCI DSS, etc.). Aucune réponse fourre-tout (« peu importe », « un peu de tout »). Il y a de 4 à 9 réponses par question, et chaque métier est cité dans au moins 8 questions.
+- `specialty` : choix qui change les certifications, posé seulement si le métier trouvé en a un : fournisseur cloud (AWS, Azure, Google Cloud) pour l'ingénieur·e cloud et l'ingénieur·e sécurité ; cloud ou variante sur site / généraliste pour l'architecte SI ; pentest web ou interne. Chaque réponse porte une `specialty`.
 - `level` : la question sur l'expérience. Son texte contient `{metier}`, remplacé par le métier trouvé (« Où en es-tu dans le métier de pentester ? »). Chaque réponse porte un `stage` : l'étape où commence le parcours.
 
 ## Quiz adaptatif
@@ -69,13 +67,13 @@ Il existe trois sortes de questions (`kind`) :
 
 ### Calibrage (simulation)
 
-`node scripts/simulate.mjs`, graines fixes, 22 métiers, 33 questions métier. Un joueur « cohérent » vise un métier : il choisit une réponse qui le cite quand il y en a une, sinon une réponse au hasard. Un joueur « bruité » fait de même, mais répond au hasard une fois sur cinq.
+`node scripts/simulate.mjs`, graines fixes, 23 métiers, 33 questions métier. Un joueur « cohérent » vise un métier : il choisit une réponse qui le cite quand il y en a une, sinon une réponse au hasard. Un joueur « bruité » fait de même, mais répond au hasard une fois sur cinq.
 
 | Population | Métier retrouvé | Longueur totale du quiz |
 |---|---|---|
-| 1 100 joueurs cohérents (50 par métier) | 100 % en n°1 | min 13, médiane 13, max 14 |
-| 1 100 joueurs bruités (20 % de hasard) | 99,2 % en n°1, 99,4 % dans le top 2 | min 13, médiane 13, p90 14, max 22 |
-| 200 joueurs au hasard (profils incohérents) | sans objet ; alternative affichée dans 38,5 % des cas | min 13, médiane 21, max 22 |
+| 1 150 joueurs cohérents (50 par métier) | 100 % en n°1 | min 13, médiane 13, max 14 |
+| 1 150 joueurs bruités (20 % de hasard) | 99,3 % en n°1, 99,8 % dans le top 2 | min 13, médiane 13, p90 14, max 22 |
+| 200 joueurs au hasard (profils incohérents) | sans objet ; alternative affichée dans 35,5 % des cas | min 13, médiane 21, max 22 |
 
 Un minimum de 10 questions métier donnait une médiane de 11 questions pour les profils cohérents, sans meilleure précision. Le minimum de 12 évite un quiz trop court, avec le même taux de réussite. Les profils flous continuent jusqu'au maximum : c'est voulu, leurs réponses ne désignent aucun métier.
 
@@ -110,6 +108,18 @@ Certifications ajoutées avec les métiers (le 15/12/2026) :
   - SC-300 et DP-300 : prix Microsoft selon le pays.
   - Oracle 1Z0-071 et OCP : page officielle inaccessible sans compte.
   - ISTQB CTFL, CTAL-TA, CTAL-TAE : prix fixé par chaque centre d'examen.
+
+Certifications ajoutées pour affiner les parcours (le 28/12/2026) :
+
+- **Prix vérifiés** :
+  - Google Professional Cloud Security Engineer et Professional Machine Learning Engineer : 200 USD hors taxes, d'après les pages Google Cloud.
+  - TOGAF EA Practitioner (OGEA-102) : 405 USD, même grille que Foundation. ArchiMate 3 Foundation (OGA-031) : 375 USD.
+  - PSM II : 250 USD la tentative, d'après Scrum.org.
+  - Databricks Machine Learning Associate : 200 USD.
+- **Prix indicatifs** :
+  - DP-600, MD-102 et AI-300 : prix Microsoft selon le pays. AI-300 remplace DP-100 (Azure Data Scientist), retiré en juin 2026.
+  - ITIL 4 CDS et PRINCE2 Practitioner : PeopleCert vend des packs dont le prix dépend du pays.
+  - Google Advanced Data Analytics : abonnement Coursera, total estimé sur environ 5 mois.
 
 ## Lien de partage
 

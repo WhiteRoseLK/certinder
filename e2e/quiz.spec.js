@@ -2,9 +2,9 @@ import { expect, test } from '@playwright/test';
 
 const shots = (testInfo, name) => ({ path: `test-results/screens/${testInfo.project.name}-${name}.png`, fullPage: true });
 // Résultat d'un·e ingénieur·e cloud, Azure, 1 à 4 ans d'expérience : construit à partir des réponses, rejoué tel quel
-const CLOUD_LINK = '/#r=0v30310170d40q10260b30c20s00a60010g20x10z1';
+const CLOUD_LINK = '/#r=0v30310170d40q10260b30c20s60o50030g40x1101';
 // Profil flou (réponses au hasard) : un 2e métier reste plausible
-const BLURRY_LINK = '/#r=0v50d00j30o60a80u10930n40520s60t20h20000g20b10p00330q00m20c40z0';
+const BLURRY_LINK = '/#r=0v00o40f40a10700d50020j00340130620t60p30250s70h20g50u00e30m2101';
 
 async function answerUntilResult(page, pick = () => 0) {
   let count = 0;
@@ -23,7 +23,7 @@ test('quiz adaptatif complet à la souris, résultat et partage', async ({ page 
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
   await page.goto('/');
   await expect(page.getByRole('heading', { name: 'Certinder' })).toBeVisible();
-  await expect(page.getByText(/22 métiers/)).toBeVisible();
+  await expect(page.getByText(/23 métiers/)).toBeVisible();
   await page.screenshot(shots(testInfo, '1-accueil'));
   await page.getByRole('button', { name: 'C’est parti' }).click();
 
@@ -93,6 +93,18 @@ test('un profil cloud Azure reçoit le parcours Azure et commence à l’étape 
   await expect(page.getByText('AWS Solutions Architect – Associate')).toHaveCount(0);
   await expect(page.locator('.badge-ok').first()).toBeVisible();
   await page.screenshot(shots(testInfo, '6-resultat-cloud'));
+});
+
+test('une réponse trop technique affiche une courte explication', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'C’est parti' }).click();
+  for (let i = 0; i < 20 && (await page.locator('.answer-hint').count()) === 0; i += 1) {
+    if (await page.locator('.result').isVisible()) break;
+    await page.locator('.answer').first().click();
+    await page.waitForFunction(() => document.querySelector('.result, .question'));
+  }
+  await expect(page.locator('.answer-hint').first()).toBeVisible();
+  await expect(page.locator('.answer-hint').first()).not.toHaveText('');
 });
 
 test('un profil flou affiche une alternative proche', async ({ page }, testInfo) => {
