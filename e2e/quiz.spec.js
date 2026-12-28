@@ -95,6 +95,32 @@ test('un profil cloud Azure reçoit le parcours Azure et commence à l’étape 
   await page.screenshot(shots(testInfo, '6-resultat-cloud'));
 });
 
+test('la difficulté de chaque certif est annoncée aux lecteurs d’écran', async ({ page }) => {
+  await page.goto(CLOUD_LINK);
+  const cards = page.locator('.cert-card');
+  await expect(cards.first()).toBeVisible();
+  const count = await cards.count();
+  expect(count).toBeGreaterThan(0);
+
+  for (let i = 0; i < count; i += 1) {
+    const card = cards.nth(i);
+    const difficulty = card.locator('.cert-difficulty');
+    await expect(difficulty).toHaveAttribute('role', 'img');
+    await expect(difficulty).toHaveAttribute('aria-label', /^Difficulté : niveau [1-4] sur 4$/);
+    await expect(card.locator('dd[title]')).toHaveAttribute('title', /^Niveau [1-4] sur 4$/);
+    const peppers = difficulty.locator('[aria-hidden="true"]');
+    await expect(peppers).toHaveText(/^(?:🌶️){1,4}$/);
+    const label = await difficulty.getAttribute('aria-label');
+    const title = await card.locator('dd[title]').getAttribute('title');
+    expect(label).toBe(`Difficulté : ${title.charAt(0).toLowerCase()}${title.slice(1)}`);
+    expect(await peppers.textContent()).toBe('🌶️'.repeat(Number(title.match(/\d/)[0])));
+    await expect(card.getByRole('img', { name: label })).toBeVisible();
+    await expect(card.getByText(label, { exact: true })).toHaveCount(0);
+  }
+
+  await expect(page.getByLabel(/Difficulté : niveau [1-4] sur 4/).first()).toBeVisible();
+});
+
 test('une réponse trop technique affiche une courte explication', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'C’est parti' }).click();

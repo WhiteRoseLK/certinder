@@ -1,6 +1,6 @@
 import { el } from './dom.js';
 import { drawCard } from './share.js';
-import { FORMAT_LABELS, difficulty, languages, price } from './format.js';
+import { FORMAT_LABELS, difficulty, difficultyLabel, languages, price } from './format.js';
 import { UNSURE, createQuiz } from './adaptive.js';
 import { decodeAnswers, encodeAnswers } from './link.js';
 import { firstPicks, pathFor, startStage } from './paths.js';
@@ -157,7 +157,20 @@ function certCard({ cert, why }) {
       'dl',
       { class: 'cert-facts' },
       el('div', {}, el('dt', {}, 'Prix'), el('dd', {}, price(cert), cert.priceCheck.official ? ` (${cert.priceCheck.official})` : '', ' ', priceBadge(cert))),
-      el('div', {}, el('dt', {}, 'Difficulté'), el('dd', { title: `Niveau ${cert.level} sur 4` }, difficulty(cert))),
+      el(
+        'div',
+        {},
+        el('dt', {}, 'Difficulté'),
+        el(
+          'dd',
+          { title: `Niveau ${cert.level} sur 4` },
+          el(
+            'span',
+            { class: 'cert-difficulty', role: 'img', 'aria-label': difficultyLabel(cert) },
+            el('span', { 'aria-hidden': 'true' }, difficulty(cert)),
+          ),
+        ),
+      ),
       el('div', {}, el('dt', {}, 'Examen'), el('dd', {}, FORMAT_LABELS[cert.exam.format])),
       el('div', {}, el('dt', {}, 'Langues'), el('dd', {}, languages(cert))),
       el('div', {}, el('dt', {}, 'Prépa'), el('dd', {}, `≈ ${cert.prepWeeks} sem.`)),
