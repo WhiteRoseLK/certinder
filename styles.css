@@ -198,7 +198,7 @@ h2:focus {
 
 .question h2 {
   font-size: clamp(1.5rem, 4.5vw, 2.3rem);
-  margin: 0 0 24px;
+  margin: 0 0 16px;
 }
 
 .answers {
@@ -261,6 +261,16 @@ h2:focus {
   font-weight: 400;
   color: var(--muted);
   line-height: 1.35;
+}
+
+.answer-neutral {
+  grid-column: 1 / -1;
+  min-height: 0;
+  padding: 12px 18px;
+  border-style: dashed;
+  border-color: var(--line);
+  box-shadow: none;
+  background: #f7f3ff;
 }
 
 /* Résultat */
@@ -331,6 +341,10 @@ h2:focus {
 
 .job-alternative p {
   margin: 4px 0;
+}
+
+.job-alternative .btn {
+  margin-top: 10px;
 }
 
 .job-refs {
@@ -471,7 +485,8 @@ h2:focus {
   .answer {
     grid-template-columns: auto 1fr;
     grid-template-rows: auto auto;
-    min-height: 120px;
+    min-height: 104px;
+    padding: 12px 16px;
   }
 
   .answer-key {
@@ -486,6 +501,22 @@ h2:focus {
 
   .answer-body {
     grid-column: 1 / -1;
+  }
+
+  .answer-neutral {
+    grid-template-columns: auto auto 1fr;
+    grid-template-rows: auto;
+    min-height: 0;
+  }
+
+  .answer-neutral .answer-emoji {
+    grid-row: auto;
+    justify-self: start;
+    font-size: 1.6rem;
+  }
+
+  .answer-neutral .answer-body {
+    grid-column: auto;
   }
 
   .result {

@@ -5,6 +5,12 @@ const shots = (testInfo, name) => ({ path: `test-results/screens/${testInfo.proj
 const CLOUD_LINK = '/#r=0v30310170d40q10260b30c20s60o50030g40x1101';
 // Profil flou (réponses au hasard) : un 2e métier reste plausible
 const BLURRY_LINK = '/#r=0v00o40f40a10700d50020j00340130620t60p30250s70h20g50u00e30m2101';
+// Profil mixte SOC / réponse à incident
+const MIXED_SOC_LINK = '/#r=0v10a20o30w10p10500l20d60110240s5001101';
+// Profil mixte DevOps / cloud : l’alternative cloud demande encore la spécialité
+const MIXED_DEVOPS_LINK = '/#r=0v30320s40250d40170q10c20o10u40t20n3101';
+// Première question répondue par « Je ne sais pas »
+const SKIP_LINK = '/#r=0v90o00s00a00100000d00700g00n00r00t00500j00300u00b00f00600w00z0100';
 
 async function answerUntilResult(page, pick = () => 0) {
   let count = 0;
@@ -28,7 +34,8 @@ test('quiz adaptatif complet à la souris, résultat et partage', async ({ page 
   await page.getByRole('button', { name: 'C’est parti' }).click();
 
   await expect(page.locator('.progress-text')).toHaveText('Question 1');
-  await expect(page.getByText(/Certitude sur ton métier/)).toBeVisible();
+  await expect(page.getByText(/Certitude : \d+ %/)).toBeVisible();
+  await expect(page.getByRole('button', { name: /Je ne sais pas/ })).toBeVisible();
   await expect(page.getByRole('button', { name: 'Passer aux dernières questions' })).toHaveCount(0);
   await page.screenshot(shots(testInfo, '2-question'));
 
@@ -130,14 +137,58 @@ test('une réponse trop technique affiche une courte explication', async ({ page
     await page.locator('.answer').first().click();
     await page.waitForFunction(() => document.querySelector('.result, .question'));
   }
-  await expect(page.locator('.answer-hint').first()).toBeVisible();
-  await expect(page.locator('.answer-hint').first()).not.toHaveText('');
+  await expect(page.locator('.answer:not(.answer-neutral) .answer-hint').first()).toBeVisible();
+  await expect(page.locator('.answer:not(.answer-neutral) .answer-hint').first()).not.toHaveText('');
 });
 
 test('un profil flou affiche une alternative proche', async ({ page }, testInfo) => {
   await page.goto(BLURRY_LINK);
   await expect(page.locator('.job-alternative')).toContainText('Proche aussi');
   await page.screenshot(shots(testInfo, '7-resultat-alternative'));
+});
+
+test('un profil mixte affiche l’alternative et permet d’ouvrir son parcours', async ({ page }, testInfo) => {
+  await page.goto(MIXED_SOC_LINK);
+  await expect(page.getByRole('heading', { name: /Ton métier : Analyste SOC/ })).toBeVisible();
+  await expect(page.locator('.job-alternative')).toContainText('Analyste réponse à incident');
+  await expect(page.locator('.job-certainty')).not.toHaveText('Certitude : 100 %');
+  await page.getByRole('button', { name: /Voir le parcours de Analyste réponse à incident/ }).click();
+  await expect(page.getByRole('heading', { name: /Métier proche : Analyste réponse à incident/ })).toBeVisible();
+  await expect(page.locator('.job-alternative')).toContainText('Métier principal');
+  await expect(page.locator('.job-alternative')).toContainText('Analyste SOC');
+  await expect(page.getByRole('heading', { name: /Parcours de Analyste réponse à incident/ })).toBeVisible();
+  await expect(page.locator('.stage')).toHaveCount(3);
+  await page.screenshot(shots(testInfo, '8-parcours-alternatif'));
+  await page.getByRole('button', { name: /Revenir au parcours de Analyste SOC/ }).click();
+  await expect(page.getByRole('heading', { name: /Ton métier : Analyste SOC/ })).toBeVisible();
+});
+
+test('le parcours cloud alternatif demande la spécialité avant les certifs', async ({ page }) => {
+  await page.goto(MIXED_DEVOPS_LINK);
+  await expect(page.locator('.job-alternative')).toContainText('Ingénieur·e cloud');
+  await page.getByRole('button', { name: /Voir le parcours de Ingénieur·e cloud/ }).click();
+  await expect(page.getByText('Sur quel cloud veux-tu travailler ?')).toBeVisible();
+  await page.getByRole('button', { name: /Microsoft Azure/ }).click();
+  await expect(page.locator('.stage')).toHaveCount(3);
+  await expect(page.getByText('Microsoft AZ-104 (Azure Administrator)')).toBeVisible();
+});
+
+test('un lien avec « Je ne sais pas » rejoue le résultat', async ({ page }) => {
+  await page.goto(SKIP_LINK);
+  await expect(page.getByRole('heading', { name: /Ton métier/ })).toBeVisible();
+  await expect(page.locator('.stage')).toHaveCount(3);
+});
+
+test('« Je ne sais pas » n’empêche ni le retour arrière ni la suite du quiz', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'C’est parti' }).click();
+  await page.getByRole('button', { name: /Je ne sais pas/ }).click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 2');
+  await page.getByRole('button', { name: 'Question précédente' }).click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 1');
+  await page.getByRole('button', { name: /Je ne sais pas/ }).click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 2');
+  await expect(page.getByText(/Certitude : \d+ %/)).toBeVisible();
 });
 
 test('quiz complet au clavier', async ({ page }) => {
@@ -205,6 +256,19 @@ test('un rechargement en cours de quiz restaure la question en cours', async ({ 
   await expect(page.locator('.progress-text')).toHaveText('Question 3');
   await expect(page.getByRole('heading', { level: 2 })).toHaveText(heading);
   expect(errors).toEqual([]);
+});
+
+test('un rechargement après « Je ne sais pas » restaure la question suivante', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'C’est parti' }).click();
+  await page.getByRole('button', { name: /Je ne sais pas/ }).click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 2');
+  const heading = await page.getByRole('heading', { level: 2 }).textContent();
+  await page.reload();
+  await expect(page.locator('.question')).toBeVisible();
+  await expect(page.locator('.progress-text')).toHaveText('Question 2');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(heading);
+  await expect(page.getByText(/Certitude : \d+ %/)).toBeVisible();
 });
 
 test('un sessionStorage corrompu renvoie à l’accueil sans planter', async ({ page }) => {
