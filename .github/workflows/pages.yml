@@ -1,6 +1,6 @@
 name: Pages
 
-# Publie le site statique sur GitHub Pages, uniquement depuis main.
+# Publie le site statique sur GitHub Pages, uniquement depuis main, après lint et tests.
 on:
   push:
     branches: [main]
@@ -12,7 +12,24 @@ concurrency:
   cancel-in-progress: false
 
 jobs:
+  verify:
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+    steps:
+      - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
+        with:
+          persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
   deploy:
+    needs: verify
     runs-on: ubuntu-latest
     permissions:
       contents: read
@@ -25,10 +42,36 @@ jobs:
       - uses: actions/checkout@11d5960a326750d5838078e36cf38b85af677262 # v4
         with:
           persist-credentials: false
+      - uses: actions/setup-node@49933ea5288caeca8642d1e84afbd3f7d6820020 # v4
+        with:
+          node-version: 22
       - name: Assembler les fichiers du site
         run: |
           mkdir _site
           cp -r index.html styles.css src data _site/
+          node --input-type=module <<'EOF'
+          import { readdirSync, readFileSync, writeFileSync } from 'node:fs';
+
+          // Empreinte courte du commit : URLs distinctes à chaque déploiement (cache GitHub Pages : max-age=600).
+          const version = process.env.GITHUB_SHA.slice(0, 8);
+          if (!/^[0-9a-f]{8}$/.test(version)) throw new Error(`empreinte invalide: ${version}`);
+
+          const htmlPath = '_site/index.html';
+          let html = readFileSync(htmlPath, 'utf8');
+          html = html.replace('href="styles.css"', `href="styles.css?v=${version}"`);
+          html = html.replace('src="src/main.js"', `src="src/main.js?v=${version}"`);
+          if (!html.includes(`styles.css?v=${version}`) || !html.includes(`src/main.js?v=${version}`)) {
+            throw new Error('cache-busting HTML incomplet');
+          }
+          writeFileSync(htmlPath, html);
+
+          for (const name of readdirSync('_site/src')) {
+            if (!name.endsWith('.js')) continue;
+            const path = `_site/src/${name}`;
+            const source = readFileSync(path, 'utf8');
+            writeFileSync(path, source.replaceAll(/from '\.\/([^']+)'/g, `from './$1?v=${version}'`));
+          }
+          EOF
       - uses: actions/configure-pages@45bfe0192ca1faeb007ade9deae92b16b8254a0d # v6.0.0
       - uses: actions/upload-pages-artifact@fc324d3547104276b827a68afc52ff2a11cc49c9 # v5.0.0
         with:

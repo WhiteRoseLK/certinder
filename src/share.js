@@ -7,6 +7,11 @@ const ROW_RIGHT = W - 105;
 const NAME_GAP = 40;
 const NAME_FONT = 'bold 32px system-ui, sans-serif';
 const META_FONT = '30px system-ui, sans-serif';
+const SITE_URL = 'certinder.whiterose.fr';
+const URL_FONT = 'bold 28px system-ui, sans-serif';
+const DISCLAIMER_FONT = '24px system-ui, sans-serif';
+const URL_Y = H - 72;
+const DISCLAIMER_Y = H - 30;
 
 /** Dessine la carte de résultat partageable (métier et premières certifs du parcours) et renvoie le canvas. */
 export function drawCard(job, picks) {
@@ -50,9 +55,12 @@ export function drawCard(job, picks) {
     ctx.fillText(truncate(ctx, pick.cert.name, room), ROW_LEFT, top + 44);
   });
   ctx.textAlign = 'center';
-  ctx.font = '24px system-ui, sans-serif';
+  ctx.font = URL_FONT;
+  ctx.fillStyle = '#fff';
+  ctx.fillText(SITE_URL, W / 2, URL_Y);
+  ctx.font = DISCLAIMER_FONT;
   ctx.fillStyle = 'rgba(255,255,255,0.85)';
-  ctx.fillText('Prix indicatifs, à vérifier sur les sites officiels', W / 2, H - 30);
+  ctx.fillText('Prix indicatifs, à vérifier sur les sites officiels', W / 2, DISCLAIMER_Y);
   return canvas;
 }
 
