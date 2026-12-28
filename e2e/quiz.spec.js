@@ -74,6 +74,7 @@ test('quiz adaptatif complet à la souris, résultat et partage', async ({ page 
   expect(download.suggestedFilename()).toBe('certinder-resultat.png');
   const texts = await page.evaluate(() => window.cardTexts);
   expect(texts).toContain('Mon futur métier');
+  expect(texts).toContain('certinder.whiterose.fr');
   expect(texts).toContain('Prix indicatifs, à vérifier sur les sites officiels');
   await download.saveAs(`test-results/screens/${testInfo.project.name}-5-carte.png`);
   expect(errors).toEqual([]);
@@ -100,6 +101,32 @@ test('un profil cloud Azure reçoit le parcours Azure et commence à l’étape 
   await expect(page.getByText('AWS Solutions Architect – Associate')).toHaveCount(0);
   await expect(page.locator('.badge-ok').first()).toBeVisible();
   await page.screenshot(shots(testInfo, '6-resultat-cloud'));
+});
+
+test('la difficulté de chaque certif est annoncée aux lecteurs d’écran', async ({ page }) => {
+  await page.goto(CLOUD_LINK);
+  const cards = page.locator('.cert-card');
+  await expect(cards.first()).toBeVisible();
+  const count = await cards.count();
+  expect(count).toBeGreaterThan(0);
+
+  for (let i = 0; i < count; i += 1) {
+    const card = cards.nth(i);
+    const difficulty = card.locator('.cert-difficulty');
+    await expect(difficulty).toHaveAttribute('role', 'img');
+    await expect(difficulty).toHaveAttribute('aria-label', /^Difficulté : niveau [1-4] sur 4$/);
+    await expect(card.locator('dd[title]')).toHaveAttribute('title', /^Niveau [1-4] sur 4$/);
+    const peppers = difficulty.locator('[aria-hidden="true"]');
+    await expect(peppers).toHaveText(/^(?:🌶️){1,4}$/);
+    const label = await difficulty.getAttribute('aria-label');
+    const title = await card.locator('dd[title]').getAttribute('title');
+    expect(label).toBe(`Difficulté : ${title.charAt(0).toLowerCase()}${title.slice(1)}`);
+    expect(await peppers.textContent()).toBe('🌶️'.repeat(Number(title.match(/\d/)[0])));
+    await expect(card.getByRole('img', { name: label })).toBeVisible();
+    await expect(card.getByText(label, { exact: true })).toHaveCount(0);
+  }
+
+  await expect(page.getByLabel(/Difficulté : niveau [1-4] sur 4/).first()).toBeVisible();
 });
 
 test('une réponse trop technique affiche une courte explication', async ({ page }) => {
@@ -213,4 +240,105 @@ test('sur ordinateur, le résultat est sur deux colonnes', async ({ page }, test
   const picks = await page.locator('.result-picks').boundingBox();
   expect(picks.x).toBeGreaterThan(profile.x + profile.width - 1);
   expect(picks.width).toBeGreaterThan(500);
+});
+
+test('un rechargement en cours de quiz restaure la question en cours', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  await page.getByRole('button', { name: 'C’est parti' }).click();
+  await page.locator('.answer').first().click();
+  await page.locator('.answer').nth(1).click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 3');
+  const heading = await page.getByRole('heading', { level: 2 }).textContent();
+  await page.reload();
+  await expect(page.locator('.question')).toBeVisible();
+  await expect(page.locator('.progress-text')).toHaveText('Question 3');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(heading);
+  expect(errors).toEqual([]);
+});
+
+test('un rechargement après « Je ne sais pas » restaure la question suivante', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'C’est parti' }).click();
+  await page.getByRole('button', { name: /Je ne sais pas/ }).click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 2');
+  const heading = await page.getByRole('heading', { level: 2 }).textContent();
+  await page.reload();
+  await expect(page.locator('.question')).toBeVisible();
+  await expect(page.locator('.progress-text')).toHaveText('Question 2');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(heading);
+  await expect(page.getByText(/Certitude : \d+ %/)).toBeVisible();
+});
+
+test('un sessionStorage corrompu renvoie à l’accueil sans planter', async ({ page }) => {
+  const errors = [];
+  page.on('pageerror', (e) => errors.push(e.message));
+  await page.goto('/');
+  await page.evaluate(() => sessionStorage.setItem('certinder-quiz', '{pas du json'));
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Certinder' })).toBeVisible();
+  await page.getByRole('button', { name: 'C’est parti' }).click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 1');
+  expect(errors).toEqual([]);
+});
+
+test('le bouton Précédent du navigateur recule d’une question pendant le quiz', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'C’est parti' }).click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 1');
+  const first = await page.getByRole('heading', { level: 2 }).textContent();
+  await page.locator('.answer').first().click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 2');
+  const second = await page.getByRole('heading', { level: 2 }).textContent();
+  await page.locator('.answer').nth(1).click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 3');
+
+  await page.goBack();
+  await expect(page.locator('.progress-text')).toHaveText('Question 2');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(second);
+  await page.goBack();
+  await expect(page.locator('.progress-text')).toHaveText('Question 1');
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(first);
+});
+
+test('depuis le résultat, Précédent revient à la dernière question', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'C’est parti' }).click();
+  let lastHeading = '';
+  let lastProgress = '';
+  while (!(await page.locator('.result').isVisible())) {
+    lastHeading = await page.getByRole('heading', { level: 2 }).textContent();
+    lastProgress = await page.locator('.progress-text').textContent();
+    await page.locator('.answer').first().click();
+    await page.waitForFunction(() => document.querySelector('.result, .question'));
+  }
+  await expect(page.locator('.result')).toBeVisible();
+  await page.goBack();
+  await expect(page.locator('.question')).toBeVisible();
+  await expect(page.locator('.progress-text')).toHaveText(lastProgress);
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(lastHeading);
+  await page.locator('.answer').first().click();
+  await expect(page.locator('.result')).toBeVisible();
+  await expect(page).toHaveURL(/#r=[0-9a-z]+$/);
+});
+
+test('revenir à l’accueil ou recommencer efface la progression sauvegardée', async ({ page }) => {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'C’est parti' }).click();
+  await page.locator('.answer').first().click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 2');
+  await page.getByRole('button', { name: 'Question précédente' }).click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 1');
+  await page.getByRole('button', { name: 'Question précédente' }).click();
+  await expect(page.getByRole('heading', { name: 'Certinder' })).toBeVisible();
+  await page.reload();
+  await expect(page.getByRole('heading', { name: 'Certinder' })).toBeVisible();
+
+  await page.getByRole('button', { name: 'C’est parti' }).click();
+  await answerUntilResult(page);
+  await page.getByRole('button', { name: /Recommencer/ }).click();
+  await expect(page.locator('.progress-text')).toHaveText('Question 1');
+  await page.reload();
+  await expect(page.locator('.progress-text')).toHaveText('Question 1');
 });

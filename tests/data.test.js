@@ -19,6 +19,8 @@ describe('data/certs.json', () => {
     expect([1, 2, 3, 4]).toContain(c.level);
     expect(c.prepWeeks).toBeGreaterThan(0);
     expect(['qcm', 'pratique', 'mixte']).toContain(c.exam.format);
+    expect(typeof c.exam.hours).toBe('number');
+    expect(c.exam.hours).toBeGreaterThanOrEqual(0);
     expect(c.languages.length).toBeGreaterThan(0);
     expect(c).not.toHaveProperty('axes');
     if (c.priceCheck.verified) {
@@ -45,6 +47,7 @@ describe('data/jobs.json', () => {
     expect(new Set(jobs.map((j) => j.id)).size).toBe(jobs.length);
     for (const j of jobs) {
       expect(j.name && j.of && j.summary, j.id).toBeTruthy();
+      expect(['it', 'cyber'], j.id).toContain(j.family);
       expect(j.refs.length, j.id).toBeGreaterThan(0);
       for (const ref of j.refs) expect(ref, j.id).toMatch(/^(ANSSI|ECSF|Cigref) : /);
     }

@@ -16,6 +16,9 @@ describe('serveur de dev', () => {
   it('sert les fichiers du site', async () => {
     expect(await status('/')).toBe(200);
     expect(await status('/data/certs.json')).toBe(200);
+    expect(await status('/og-image.png')).toBe(200);
+    expect(await status('/robots.txt')).toBe(200);
+    expect(await status('/sitemap.xml')).toBe(200);
   });
 
   it('refuse ce qui n’est pas le site', async () => {
