@@ -63,7 +63,8 @@
           "data-scientist"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "outil",
@@ -141,7 +142,8 @@
         ],
         "hint": "Jupyter Notebook : un carnet où l’on mélange code Python, graphiques et commentaires."
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "lenteur",
@@ -309,7 +311,8 @@
           "data-scientist"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "rancongiciel",
@@ -620,7 +623,8 @@
           "ciso"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "reseau",
@@ -674,7 +678,8 @@
         ],
         "hint": "Le quotidien du support de proximité, au plus près des utilisateurs."
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "serveurs",
@@ -803,7 +808,8 @@
         ],
         "hint": "Le machine learning : le programme apprend des motifs dans les données pour faire des prédictions."
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "donnees",
@@ -854,7 +860,8 @@
           "data-scientist"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "reunion",
@@ -908,7 +915,8 @@
           "sysadmin"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "lieu",
@@ -964,7 +972,8 @@
           "data-scientist"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "arrivee",
@@ -1148,7 +1157,8 @@
           "support"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "automate",
@@ -1235,7 +1245,8 @@
           "security-architect"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "faille",
@@ -1355,7 +1366,8 @@
           "data-scientist"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "apres-attaque",
@@ -1458,7 +1470,8 @@
         ],
         "hint": "Serverless : le cloud exécute le code sans que tu gères de serveur."
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "oracle",
@@ -1569,7 +1582,8 @@
           "data-scientist"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "probleme",
@@ -1628,7 +1642,8 @@
           "data-scientist"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "responsable",
@@ -1686,7 +1701,8 @@
           "data-scientist"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "veille",
@@ -1763,7 +1779,8 @@
           "ot-security"
         ]
       }
-    ]
+    ],
+    "maxChoices": 2
   },
   {
     "id": "pression",
@@ -1812,6 +1829,469 @@
         "label": "Une mise en production prévue demain avec des tests encore rouges",
         "jobs": [
           "qa"
+        ]
+      }
+    ],
+    "maxChoices": 2
+  },
+  {
+    "id": "cadrage",
+    "kind": "job",
+    "maxChoices": 2,
+    "text": "Un nouveau projet démarre, rien n’est encore construit. Par quoi aimes-tu commencer ?",
+    "answers": [
+      {
+        "emoji": "🗺️",
+        "label": "Clarifier les besoins et proposer comment les briques du système s’assemblent",
+        "jobs": [
+          "architect"
+        ]
+      },
+      {
+        "emoji": "☁️",
+        "label": "Choisir les services cloud et estimer le coût mensuel",
+        "jobs": [
+          "cloud",
+          "architect"
+        ],
+        "hint": "Le cloud loue des serveurs, du stockage et des services à la demande, chez un fournisseur."
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Lister ce qui pourrait mal tourner et les protections à prévoir dès le départ",
+        "jobs": [
+          "security-architect"
+        ]
+      },
+      {
+        "emoji": "📅",
+        "label": "Découper le travail en étapes et poser les dates clés",
+        "jobs": [
+          "project-manager"
+        ]
+      },
+      {
+        "emoji": "👩‍💻",
+        "label": "Montrer un premier prototype pour rendre l’idée concrète",
+        "jobs": [
+          "developer"
+        ]
+      },
+      {
+        "emoji": "🔑",
+        "label": "Prévoir qui pourra se connecter et avec quels droits",
+        "jobs": [
+          "iam-engineer"
+        ],
+        "hint": "Les droits d’accès disent quelles applications et quelles données chaque personne peut ouvrir."
+      }
+    ]
+  },
+  {
+    "id": "prestataire",
+    "kind": "job",
+    "text": "Un prestataire a besoin d’accéder à une application pendant deux semaines. Que prépares-tu ?",
+    "answers": [
+      {
+        "emoji": "🔑",
+        "label": "Un compte temporaire, limité au nécessaire, que tu retires à la fin",
+        "jobs": [
+          "iam-engineer"
+        ]
+      },
+      {
+        "emoji": "🎧",
+        "label": "Son poste, sa messagerie et une aide pour sa première connexion",
+        "jobs": [
+          "support"
+        ]
+      },
+      {
+        "emoji": "🔍",
+        "label": "La vérification que cet accès respecte les règles de l’entreprise",
+        "jobs": [
+          "auditor",
+          "grc"
+        ]
+      },
+      {
+        "emoji": "🚨",
+        "label": "Une surveillance pour repérer un usage inhabituel de ce compte",
+        "jobs": [
+          "soc-analyst"
+        ],
+        "hint": "Le SOC est l’équipe qui surveille les alertes de sécurité au quotidien."
+      },
+      {
+        "emoji": "📑",
+        "label": "La trace écrite de la demande, de la validation et de la date de fin",
+        "jobs": [
+          "grc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "atelier",
+    "kind": "job",
+    "maxChoices": 2,
+    "text": "Sur un site industriel, quelle tâche du quotidien te parle le plus ?",
+    "answers": [
+      {
+        "emoji": "🏭",
+        "label": "Vérifier que les automates restent séparés du réseau des bureaux",
+        "jobs": [
+          "ot-security"
+        ],
+        "hint": "Un automate pilote une machine de production. On parle aussi de systèmes OT, pour operational technology, c’est-à-dire l’informatique industrielle."
+      },
+      {
+        "emoji": "🖥️",
+        "label": "Contrôler les sauvegardes des serveurs qui supervisent l’atelier",
+        "jobs": [
+          "sysadmin"
+        ]
+      },
+      {
+        "emoji": "🚨",
+        "label": "Relire les alertes de la nuit et écarter celles qui ne sont pas graves",
+        "jobs": [
+          "soc-analyst"
+        ]
+      },
+      {
+        "emoji": "🔌",
+        "label": "Vérifier les switchs et le câblage entre les ateliers",
+        "jobs": [
+          "network"
+        ],
+        "hint": "Un switch relie les machines d’un même réseau local."
+      },
+      {
+        "emoji": "📅",
+        "label": "Caler la maintenance avec la production pour ne pas arrêter la chaîne",
+        "jobs": [
+          "project-manager"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "semaine-data",
+    "kind": "job",
+    "maxChoices": 2,
+    "text": "Cette semaine, quel travail sur les données te motive le plus ?",
+    "answers": [
+      {
+        "emoji": "🔁",
+        "label": "Préparer un jeu de données propre, prêt à être analysé",
+        "jobs": [
+          "data-engineer"
+        ]
+      },
+      {
+        "emoji": "📊",
+        "label": "Construire un tableau de bord pour suivre un indicateur",
+        "jobs": [
+          "data-analyst"
+        ]
+      },
+      {
+        "emoji": "🤖",
+        "label": "Entraîner plusieurs modèles et comparer leurs prédictions",
+        "jobs": [
+          "data-scientist"
+        ],
+        "hint": "Un modèle de prédiction apprend des exemples passés pour estimer un résultat encore inconnu."
+      },
+      {
+        "emoji": "🗄️",
+        "label": "Rendre plus rapide une lecture trop lente dans la base",
+        "jobs": [
+          "dba"
+        ]
+      },
+      {
+        "emoji": "⚖️",
+        "label": "Vérifier que les données personnelles restent protégées",
+        "jobs": [
+          "grc"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "connexion-suspecte",
+    "kind": "job",
+    "text": "Une alerte signale une connexion suspecte sur un compte. Quelle suite te correspond le mieux ?",
+    "answers": [
+      {
+        "emoji": "🚨",
+        "label": "Je trie l’alerte : vraie attaque ou faux positif, puis je préviens si besoin",
+        "jobs": [
+          "soc-analyst"
+        ],
+        "hint": "Un faux positif est une alerte qui ressemble à une attaque sans en être une."
+      },
+      {
+        "emoji": "🔬",
+        "label": "Je prends le relais pour contenir l’attaque et rassembler les preuves",
+        "jobs": [
+          "incident-responder"
+        ]
+      },
+      {
+        "emoji": "🔑",
+        "label": "Je bloque le compte et je réinitialise ses accès",
+        "jobs": [
+          "iam-engineer"
+        ]
+      },
+      {
+        "emoji": "🧱",
+        "label": "J’isole la machine du reste du réseau",
+        "jobs": [
+          "security-engineer",
+          "network"
+        ]
+      },
+      {
+        "emoji": "🎧",
+        "label": "J’appelle la personne pour vérifier si c’était bien elle",
+        "jobs": [
+          "support"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "point-direction",
+    "kind": "job",
+    "maxChoices": 2,
+    "text": "La direction demande où en est la sécurité de l’entreprise. Que prépares-tu ?",
+    "answers": [
+      {
+        "emoji": "📣",
+        "label": "Une synthèse des risques, du budget et des décisions à prendre",
+        "jobs": [
+          "ciso"
+        ]
+      },
+      {
+        "emoji": "📑",
+        "label": "Le suivi des plans d’action et des écarts par rapport aux règles",
+        "jobs": [
+          "grc"
+        ]
+      },
+      {
+        "emoji": "🔍",
+        "label": "Les preuves collectées lors du dernier contrôle",
+        "jobs": [
+          "auditor"
+        ]
+      },
+      {
+        "emoji": "🛠️",
+        "label": "L’état des outils de protection et des correctifs encore ouverts",
+        "jobs": [
+          "security-engineer"
+        ]
+      },
+      {
+        "emoji": "🗺️",
+        "label": "Les choix d’architecture qui restent à sécuriser",
+        "jobs": [
+          "security-architect"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "regle-appliquee",
+    "kind": "job",
+    "text": "On te demande si une équipe applique bien une règle de sécurité. Quel rôle prends-tu ?",
+    "answers": [
+      {
+        "emoji": "📑",
+        "label": "J’aide l’équipe à comprendre la règle et à la mettre en place",
+        "jobs": [
+          "grc"
+        ]
+      },
+      {
+        "emoji": "🔍",
+        "label": "Je vérifie sur pièces si la règle est vraiment suivie, sans l’avoir écrite",
+        "jobs": [
+          "auditor"
+        ]
+      },
+      {
+        "emoji": "🔑",
+        "label": "Je contrôle les droits d’accès de chaque personne de l’équipe",
+        "jobs": [
+          "iam-engineer",
+          "auditor"
+        ]
+      },
+      {
+        "emoji": "🕵️",
+        "label": "Je teste si quelqu’un pourrait contourner la règle",
+        "jobs": [
+          "pentester"
+        ]
+      },
+      {
+        "emoji": "📣",
+        "label": "Je décide si l’écart est acceptable au regard du risque",
+        "jobs": [
+          "ciso"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "panne-serveur",
+    "kind": "job",
+    "text": "Une application doit rester disponible même si un serveur tombe. Que fais-tu en premier ?",
+    "answers": [
+      {
+        "emoji": "🗺️",
+        "label": "Je dessine comment répartir le service pour qu’une panne n’arrête pas tout",
+        "jobs": [
+          "architect"
+        ]
+      },
+      {
+        "emoji": "☁️",
+        "label": "Je configure le cloud pour relancer tout seul une machine en panne",
+        "jobs": [
+          "cloud"
+        ],
+        "hint": "Dans le cloud, une machine peut être recréée automatiquement à partir d’un modèle."
+      },
+      {
+        "emoji": "⚙️",
+        "label": "J’écris la chaîne qui redéploie l’application toute seule après un échec",
+        "jobs": [
+          "devops"
+        ],
+        "hint": "Un déploiement remet en ligne une version de l’application."
+      },
+      {
+        "emoji": "🖥️",
+        "label": "Je surveille les serveurs et je relance le service à la main si besoin",
+        "jobs": [
+          "sysadmin"
+        ]
+      },
+      {
+        "emoji": "📟",
+        "label": "J’ajoute des alertes pour être prévenu dès que le service ralentit",
+        "jobs": [
+          "devops",
+          "sysadmin"
+        ]
+      }
+    ]
+  },
+  {
+    "id": "revue-archi",
+    "kind": "job",
+    "maxChoices": 2,
+    "text": "En revue technique, quel sujet aimes-tu porter ?",
+    "answers": [
+      {
+        "emoji": "🗺️",
+        "label": "Les choix d’architecture : composants, flux, évolutions possibles",
+        "jobs": [
+          "architect"
+        ]
+      },
+      {
+        "emoji": "🛡️",
+        "label": "Le cloisonnement et les mesures de sécurité dès la conception",
+        "jobs": [
+          "security-architect"
+        ],
+        "hint": "Le cloisonnement sépare les parties du système pour limiter la propagation d’une attaque."
+      },
+      {
+        "emoji": "☁️",
+        "label": "Le dimensionnement des ressources cloud et la maîtrise des coûts",
+        "jobs": [
+          "cloud"
+        ],
+        "hint": "Le dimensionnement consiste à choisir la taille des machines et des services, pour tenir la charge sans trop payer."
+      },
+      {
+        "emoji": "⚙️",
+        "label": "La façon de livrer souvent, sans casser la production",
+        "jobs": [
+          "devops"
+        ]
+      },
+      {
+        "emoji": "🤖",
+        "label": "La place d’un modèle de prédiction dans le produit",
+        "jobs": [
+          "data-scientist"
+        ],
+        "hint": "Un modèle de prédiction estime un résultat à partir de données, par exemple un risque de panne."
+      },
+      {
+        "emoji": "🏭",
+        "label": "La séparation entre le réseau des bureaux et celui des automates",
+        "jobs": [
+          "ot-security"
+        ],
+        "hint": "Un automate pilote une machine de production, sur le réseau de l’usine."
+      }
+    ]
+  },
+  {
+    "id": "reseau-jour",
+    "kind": "job",
+    "maxChoices": 2,
+    "text": "Un matin ordinaire, quelle tâche réseau aimerais-tu prendre en charge ?",
+    "answers": [
+      {
+        "emoji": "🔌",
+        "label": "Vérifier que les sites de l’entreprise communiquent bien entre eux",
+        "jobs": [
+          "network"
+        ]
+      },
+      {
+        "emoji": "📶",
+        "label": "Aider un collègue dont le Wi-Fi ne fonctionne plus",
+        "jobs": [
+          "support"
+        ],
+        "hint": "Le Wi-Fi est le réseau sans fil du bureau ou de la maison."
+      },
+      {
+        "emoji": "☁️",
+        "label": "Relier un nouveau service cloud au réseau de l’entreprise",
+        "jobs": [
+          "cloud",
+          "network"
+        ],
+        "hint": "Le cloud loue des serveurs et des services à la demande, hors des murs de l’entreprise."
+      },
+      {
+        "emoji": "🏭",
+        "label": "Contrôler que le réseau de l’atelier reste isolé",
+        "jobs": [
+          "ot-security"
+        ]
+      },
+      {
+        "emoji": "🧱",
+        "label": "Relire les règles qui autorisent ou bloquent certains échanges entre machines",
+        "jobs": [
+          "network",
+          "security-engineer"
         ]
       }
     ]

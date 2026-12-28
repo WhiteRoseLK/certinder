@@ -2,28 +2,49 @@ import { expect, test } from '@playwright/test';
 
 const shots = (testInfo, name) => ({ path: `test-results/screens/${testInfo.project.name}-${name}.png`, fullPage: true });
 // Résultat d'un·e ingénieur·e cloud, Azure, 1 à 4 ans d'expérience : construit à partir des réponses, rejoué tel quel
-const CLOUD_LINK = '/#r=0v30310170d40q10260b30c20s60o50030g40x1101';
+const CLOUD_LINK = '/#r=0v3z031017z0d4z0261410c2152z0b3z0x1z0q1z0s3z162z1711a1';
 // Profil flou (réponses au hasard) : un 2e métier reste plausible
-const BLURRY_LINK = '/#r=0v00o40f40a10700d50020j00340130620t60p30250s70h20g50u00e30m2101';
+const BLURRY_LINK = '/#r=0v050d280t250u230s3z0310a4z0j0154z001z0g2z0q14015z0r20640m4z0e4z0f140b1z0p21701a0';
 // Profil mixte SOC / réponse à incident
-const MIXED_SOC_LINK = '/#r=0v10a20o30w10p10500l20d60110240s5001101';
+const MIXED_SOC_LINK = '/#r=0v1z0a120510w010p11100l20d6z024001z011z0630y31a0';
 // Profil mixte DevOps / cloud : l’alternative cloud demande encore la spécialité
-const MIXED_DEVOPS_LINK = '/#r=0v30320s40250d40170q10c20o10u40t20n3101';
+const MIXED_DEVOPS_LINK = '/#r=0v3z03101270260d4z15230c10q121420s4z0720n30o1z1a0';
 // Première question répondue par « Je ne sais pas »
-const SKIP_LINK = '/#r=0v90o00s00a00100000d00700g00n00r00t00500j00300u00b00f00600w00z0100';
+const SKIP_LINK = '/#r=0v9z0o0z0s0z0a0z010z000z0r00c00700g0z0500j00300u0z150z1901a0';
+
+async function answerCurrent(page, index = 0) {
+  if (await page.locator('.continue-multi').count()) {
+    const choice = page.locator('.answer:not(.answer-neutral)').nth(index);
+    if ((await choice.getAttribute('aria-pressed')) !== 'true') await choice.click();
+    await page.getByRole('button', { name: 'Continuer' }).click();
+  } else {
+    await page.locator('.answer').nth(index).click();
+  }
+  await page.waitForFunction(() => document.querySelector('.result, .question'));
+}
 
 async function answerUntilResult(page, pick = () => 0) {
   let count = 0;
   while (!(await page.locator('.result').isVisible())) {
-    await page.locator('.answer').nth(pick(count)).click();
+    await answerCurrent(page, pick(count));
     count += 1;
-    await page.waitForFunction(() => document.querySelector('.result, .question'));
     if (count > 25) throw new Error('Le quiz ne s’arrête pas');
   }
   return count;
 }
 
+async function reachMultiQuestion(page) {
+  await page.goto('/');
+  await page.getByRole('button', { name: 'C’est parti' }).click();
+  for (let i = 0; i < 20; i += 1) {
+    if (await page.getByText('Jusqu’à 2 choix possibles').isVisible()) return;
+    await answerCurrent(page);
+  }
+  throw new Error('Aucune question multi-choix rencontrée');
+}
+
 test('quiz adaptatif complet à la souris, résultat et partage', async ({ page }, testInfo) => {
+  test.setTimeout(60000);
   const errors = [];
   page.on('pageerror', (e) => errors.push(e.message));
   page.on('console', (m) => m.type() === 'error' && errors.push(m.text()));
@@ -40,26 +61,26 @@ test('quiz adaptatif complet à la souris, résultat et partage', async ({ page 
   await page.screenshot(shots(testInfo, '2-question'));
 
   // Retour arrière
-  await page.locator('.answer').first().click();
+  await answerCurrent(page);
   await expect(page.locator('.progress-text')).toHaveText('Question 2');
-  await page.getByRole('button', { name: 'Question précédente' }).click();
+  await page.getByRole('button', { name: 'Retour à la question précédente' }).click();
   await expect(page.locator('.progress-text')).toHaveText('Question 1');
 
   // Le bouton pour abréger apparaît après 6 questions métier
-  for (let i = 0; i < 6; i += 1) await page.locator('.answer').first().click();
+  for (let i = 0; i < 6; i += 1) await answerCurrent(page);
   await expect(page.locator('.progress-text')).toHaveText('Question 7');
   await expect(page.getByRole('button', { name: 'Passer aux dernières questions' })).toBeVisible();
   await page.screenshot(shots(testInfo, '3-question-adaptative'));
 
   const total = 6 + (await answerUntilResult(page));
-  expect(total).toBeGreaterThanOrEqual(13);
+  expect(total).toBeGreaterThanOrEqual(14);
   expect(total).toBeLessThanOrEqual(22);
   await expect(page.getByText(`Après ${total} questions`)).toBeVisible();
   await expect(page.getByRole('heading', { name: /Ton métier/ })).toBeVisible();
   await expect(page.getByRole('heading', { name: 'Ton parcours de certifications' })).toBeVisible();
   await expect(page.locator('.stage')).toHaveCount(3);
   await expect(page.locator('.stage-start')).toHaveCount(1);
-  await expect(page).toHaveURL(new RegExp(`#r=[0-9a-z]{${total * 3}}$`));
+  await expect(page).toHaveURL(/#r=[0-9a-z]+$/);
   await page.screenshot(shots(testInfo, '4-resultat'));
 
   await page.evaluate(() => {
@@ -83,7 +104,7 @@ test('quiz adaptatif complet à la souris, résultat et partage', async ({ page 
 test('la question sur l’expérience nomme le métier trouvé, et « Passer aux dernières questions » y mène', async ({ page }) => {
   await page.goto('/');
   await page.getByRole('button', { name: 'C’est parti' }).click();
-  for (let i = 0; i < 6; i += 1) await page.locator('.answer').nth(1).click();
+  for (let i = 0; i < 6; i += 1) await answerCurrent(page, 1);
   await page.getByRole('button', { name: 'Passer aux dernières questions' }).click();
   await expect(page.getByText('Presque fini : dernières questions')).toBeVisible();
   // Éventuelle question de spécialité, puis l'expérience
@@ -134,8 +155,7 @@ test('une réponse trop technique affiche une courte explication', async ({ page
   await page.getByRole('button', { name: 'C’est parti' }).click();
   for (let i = 0; i < 20 && (await page.locator('.answer-hint').count()) === 0; i += 1) {
     if (await page.locator('.result').isVisible()) break;
-    await page.locator('.answer').first().click();
-    await page.waitForFunction(() => document.querySelector('.result, .question'));
+    await answerCurrent(page);
   }
   await expect(page.locator('.answer:not(.answer-neutral) .answer-hint').first()).toBeVisible();
   await expect(page.locator('.answer:not(.answer-neutral) .answer-hint').first()).not.toHaveText('');
@@ -184,7 +204,7 @@ test('« Je ne sais pas » n’empêche ni le retour arrière ni la suite du qui
   await page.getByRole('button', { name: 'C’est parti' }).click();
   await page.getByRole('button', { name: /Je ne sais pas/ }).click();
   await expect(page.locator('.progress-text')).toHaveText('Question 2');
-  await page.getByRole('button', { name: 'Question précédente' }).click();
+  await page.getByRole('button', { name: 'Retour à la question précédente' }).click();
   await expect(page.locator('.progress-text')).toHaveText('Question 1');
   await page.getByRole('button', { name: /Je ne sais pas/ }).click();
   await expect(page.locator('.progress-text')).toHaveText('Question 2');
@@ -196,10 +216,19 @@ test('quiz complet au clavier', async ({ page }) => {
   await page.getByRole('button', { name: 'C’est parti' }).focus();
   await page.keyboard.press('Enter');
   await page.keyboard.press('2');
+  if (await page.locator('.continue-multi').count()) await page.keyboard.press('Enter');
   await expect(page.locator('.progress-text')).toHaveText('Question 2');
   await page.keyboard.press('Backspace');
   await expect(page.locator('.progress-text')).toHaveText('Question 1');
-  for (let i = 0; i < 25 && !(await page.locator('.result').isVisible()); i += 1) await page.keyboard.press('2');
+  for (let i = 0; i < 30 && !(await page.locator('.result').isVisible()); i += 1) {
+    if (await page.locator('.continue-multi').count()) {
+      const second = page.locator('.answer:not(.answer-neutral)').nth(1);
+      if ((await second.getAttribute('aria-pressed')) !== 'true') await page.keyboard.press('2');
+      await page.keyboard.press('Enter');
+    } else {
+      await page.keyboard.press('2');
+    }
+  }
   await expect(page.locator('.stage')).toHaveCount(3);
 
   // Le focus suit l'écran : Tab depuis la question atteint la première réponse, Entrée la choisit
@@ -208,6 +237,7 @@ test('quiz complet au clavier', async ({ page }) => {
   await page.keyboard.press('Tab');
   await expect(page.locator('.answer').first()).toBeFocused();
   await page.keyboard.press('Enter');
+  if (await page.locator('.continue-multi').count()) await page.getByRole('button', { name: 'Continuer' }).click();
   await expect(page.locator('.progress-text')).toHaveText('Question 2');
 });
 
@@ -247,8 +277,8 @@ test('un rechargement en cours de quiz restaure la question en cours', async ({ 
   page.on('pageerror', (e) => errors.push(e.message));
   await page.goto('/');
   await page.getByRole('button', { name: 'C’est parti' }).click();
-  await page.locator('.answer').first().click();
-  await page.locator('.answer').nth(1).click();
+  await answerCurrent(page);
+  await answerCurrent(page, 1);
   await expect(page.locator('.progress-text')).toHaveText('Question 3');
   const heading = await page.getByRole('heading', { level: 2 }).textContent();
   await page.reload();
@@ -288,10 +318,10 @@ test('le bouton Précédent du navigateur recule d’une question pendant le qui
   await page.getByRole('button', { name: 'C’est parti' }).click();
   await expect(page.locator('.progress-text')).toHaveText('Question 1');
   const first = await page.getByRole('heading', { level: 2 }).textContent();
-  await page.locator('.answer').first().click();
+  await answerCurrent(page);
   await expect(page.locator('.progress-text')).toHaveText('Question 2');
   const second = await page.getByRole('heading', { level: 2 }).textContent();
-  await page.locator('.answer').nth(1).click();
+  await answerCurrent(page, 1);
   await expect(page.locator('.progress-text')).toHaveText('Question 3');
 
   await page.goBack();
@@ -303,6 +333,7 @@ test('le bouton Précédent du navigateur recule d’une question pendant le qui
 });
 
 test('depuis le résultat, Précédent revient à la dernière question', async ({ page }) => {
+  test.setTimeout(60000);
   await page.goto('/');
   await page.getByRole('button', { name: 'C’est parti' }).click();
   let lastHeading = '';
@@ -310,27 +341,27 @@ test('depuis le résultat, Précédent revient à la dernière question', async 
   while (!(await page.locator('.result').isVisible())) {
     lastHeading = await page.getByRole('heading', { level: 2 }).textContent();
     lastProgress = await page.locator('.progress-text').textContent();
-    await page.locator('.answer').first().click();
-    await page.waitForFunction(() => document.querySelector('.result, .question'));
+    await answerCurrent(page);
   }
   await expect(page.locator('.result')).toBeVisible();
   await page.goBack();
   await expect(page.locator('.question')).toBeVisible();
   await expect(page.locator('.progress-text')).toHaveText(lastProgress);
   await expect(page.getByRole('heading', { level: 2 })).toHaveText(lastHeading);
-  await page.locator('.answer').first().click();
+  await answerCurrent(page);
   await expect(page.locator('.result')).toBeVisible();
   await expect(page).toHaveURL(/#r=[0-9a-z]+$/);
 });
 
 test('revenir à l’accueil ou recommencer efface la progression sauvegardée', async ({ page }) => {
+  test.setTimeout(60000);
   await page.goto('/');
   await page.getByRole('button', { name: 'C’est parti' }).click();
-  await page.locator('.answer').first().click();
+  await answerCurrent(page);
   await expect(page.locator('.progress-text')).toHaveText('Question 2');
-  await page.getByRole('button', { name: 'Question précédente' }).click();
+  await page.getByRole('button', { name: 'Retour à la question précédente' }).click();
   await expect(page.locator('.progress-text')).toHaveText('Question 1');
-  await page.getByRole('button', { name: 'Question précédente' }).click();
+  await page.getByRole('button', { name: 'Retour à la question précédente' }).click();
   await expect(page.getByRole('heading', { name: 'Certinder' })).toBeVisible();
   await page.reload();
   await expect(page.getByRole('heading', { name: 'Certinder' })).toBeVisible();
@@ -341,4 +372,56 @@ test('revenir à l’accueil ou recommencer efface la progression sauvegardée',
   await expect(page.locator('.progress-text')).toHaveText('Question 1');
   await page.reload();
   await expect(page.locator('.progress-text')).toHaveText('Question 1');
+});
+
+test('le multi-choix permet 1 ou 2 réponses, bloque la 3e, se désélectionne et continue', async ({ page }, testInfo) => {
+  await reachMultiQuestion(page);
+  await expect(page.getByText('Jusqu’à 2 choix possibles')).toBeVisible();
+  const continuer = page.getByRole('button', { name: 'Continuer' });
+  await expect(continuer).toBeDisabled();
+  const answers = page.locator('.answer:not(.answer-neutral)');
+  await answers.nth(0).click();
+  await expect(answers.nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await expect(continuer).toBeEnabled();
+  await answers.nth(1).click();
+  await expect(answers.nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByText(/2 choix maximum/)).toBeVisible();
+  await answers.nth(2).click({ force: true });
+  await expect(answers.nth(2)).toHaveAttribute('aria-pressed', 'false');
+  await answers.nth(1).click();
+  await expect(answers.nth(1)).toHaveAttribute('aria-pressed', 'false');
+  await expect(answers.nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await page.screenshot(shots(testInfo, '9-multi-choix'));
+  const progress = await page.locator('.progress-text').textContent();
+  await continuer.click();
+  await expect(page.locator('.progress-text')).not.toHaveText(progress);
+});
+
+test('le multi-choix à 2 réponses se restaure au Retour, et le neutre passe sans Continuer', async ({ page }) => {
+  await reachMultiQuestion(page);
+  const heading = await page.getByRole('heading', { level: 2 }).textContent();
+  const answers = page.locator('.answer:not(.answer-neutral)');
+  await answers.nth(0).click();
+  await answers.nth(2).click();
+  await page.getByRole('button', { name: 'Continuer' }).click();
+  await expect(page.locator('.question')).toBeVisible();
+  await page.getByRole('button', { name: 'Retour à la question précédente' }).click();
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(heading);
+  await expect(page.locator('.answer:not(.answer-neutral)').nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.answer:not(.answer-neutral)').nth(2)).toHaveAttribute('aria-pressed', 'true');
+  await page.getByRole('button', { name: /Je ne sais pas/ }).click();
+  await expect(page.locator('.progress-text')).not.toHaveText('Question 1');
+  await expect(page.locator('.question')).toBeVisible();
+});
+
+test('un rechargement conserve les choix multi en cours', async ({ page }) => {
+  await reachMultiQuestion(page);
+  await page.locator('.answer:not(.answer-neutral)').nth(0).click();
+  await page.locator('.answer:not(.answer-neutral)').nth(1).click();
+  const heading = await page.getByRole('heading', { level: 2 }).textContent();
+  await page.reload();
+  await expect(page.getByRole('heading', { level: 2 })).toHaveText(heading);
+  await expect(page.locator('.answer:not(.answer-neutral)').nth(0)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.locator('.answer:not(.answer-neutral)').nth(1)).toHaveAttribute('aria-pressed', 'true');
+  await expect(page.getByRole('button', { name: 'Continuer' })).toBeEnabled();
 });

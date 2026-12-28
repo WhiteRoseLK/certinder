@@ -273,6 +273,45 @@ h2:focus {
   background: #f7f3ff;
 }
 
+.multi-hint,
+.multi-limit {
+  color: var(--ink);
+  margin: 0 0 12px;
+}
+
+.multi-limit {
+  margin: 0 0 12px;
+  font-weight: 600;
+}
+
+.answer-selected {
+  border-color: #3b1d8f;
+  background: #efe8ff;
+  box-shadow: 0 0 0 2px #3b1d8f;
+}
+
+.answer-selected .answer-key {
+  background: #3b1d8f;
+  color: #fff;
+}
+
+.answer-locked {
+  opacity: 0.72;
+  cursor: not-allowed;
+}
+
+.continue-multi {
+  display: block;
+  margin: 20px auto 0;
+}
+
+.continue-multi:disabled {
+  opacity: 0.55;
+  cursor: not-allowed;
+  transform: none;
+  box-shadow: none;
+}
+
 /* Résultat */
 .result {
   display: grid;

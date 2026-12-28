@@ -1,4 +1,5 @@
 // Fonctions de simulation du quiz, partagées par le script CLI et les tests.
+import { isMulti } from '../src/adaptive.js';
 import { jobs } from './helpers.js';
 
 /** Générateur pseudo-aléatoire déterministe (mulberry32). */
@@ -19,18 +20,38 @@ export function play(quiz, choose) {
   return answers;
 }
 
-/** Joueur au hasard : profil incohérent. */
-export const randomPlayer = (random) => (q) => Math.floor(random() * q.answers.length);
+const pickIndex = (random, n) => Math.floor(random() * n);
+
+const pickOneOrTwo = (indexes, random) => {
+  if (!indexes.length) return null;
+  if (indexes.length === 1 || random() < 0.45) return [indexes[Math.floor(random() * indexes.length)]];
+  const first = indexes[Math.floor(random() * indexes.length)];
+  const rest = indexes.filter((i) => i !== first);
+  return [first, rest[Math.floor(random() * rest.length)]].sort((a, b) => a - b);
+};
+
+/** Joueur au hasard : profil incohérent. Sur un multi-choix, il coche parfois 2 réponses. */
+export const randomPlayer = (random) => (q) => {
+  const n = q.answers.length;
+  if (!isMulti(q)) return pickIndex(random, n);
+  if (random() < 0.5) return [pickIndex(random, n)];
+  const a = pickIndex(random, n);
+  let b = pickIndex(random, n - 1);
+  if (b >= a) b += 1;
+  return [a, b].sort((x, y) => x - y);
+};
 
 /**
  * Joueur qui vise un métier : il choisit une réponse qui cite ce métier quand il y en a une (au hasard
  * parmi elles), sinon une réponse au hasard. Avec `noise`, une part de ses réponses est tirée au hasard.
+ * Sur un multi-choix, il peut cocher 2 réponses de son métier.
  */
 export const jobPlayer = (job, random, noise = 0) => (q) => {
   const n = q.answers.length;
-  if (q.kind !== 'job' || random() < noise) return Math.floor(random() * n);
+  if (q.kind !== 'job' || random() < noise) return isMulti(q) && random() < 0.5 ? randomPlayer(random)(q) : pickIndex(random, n);
   const mine = q.answers.map((x, i) => (x.jobs.includes(job) ? i : -1)).filter((i) => i >= 0);
-  return mine.length ? mine[Math.floor(random() * mine.length)] : Math.floor(random() * n);
+  if (isMulti(q) && mine.length) return pickOneOrTwo(mine, random);
+  return mine.length ? mine[Math.floor(random() * mine.length)] : pickIndex(random, n);
 };
 
 /** Paires de métiers proches utilisées pour mesurer les profils mixtes. */
@@ -50,7 +71,19 @@ export const mixedPlayer = (jobA, jobB, random) => (q) => {
   const of = (job) => q.answers.map((x, i) => (x.jobs.includes(job) ? i : -1)).filter((i) => i >= 0);
   const a = of(jobA);
   const b = of(jobB);
+  if (isMulti(q) && a.length && b.length) {
+    const ia = a[Math.floor(random() * a.length)];
+    const ib = b[Math.floor(random() * b.length)];
+    return ia === ib ? [ia] : [ia, ib].sort((x, y) => x - y);
+  }
   const pickA = random() < 0.5;
+  if (isMulti(q)) {
+    if (pickA && a.length) return pickOneOrTwo(a, random);
+    if (!pickA && b.length) return pickOneOrTwo(b, random);
+    if (a.length) return pickOneOrTwo(a, random);
+    if (b.length) return pickOneOrTwo(b, random);
+    return randomPlayer(random)(q);
+  }
   if (pickA && a.length) return a[Math.floor(random() * a.length)];
   if (!pickA && b.length) return b[Math.floor(random() * b.length)];
   if (a.length) return a[Math.floor(random() * a.length)];

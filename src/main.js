@@ -1,7 +1,7 @@
 import { el } from './dom.js';
 import { drawCard } from './share.js';
 import { FORMAT_LABELS, difficulty, difficultyLabel, languages, price } from './format.js';
-import { UNSURE, createQuiz } from './adaptive.js';
+import { UNSURE, createQuiz, isMulti, isNeutral, isValidAnswer, normalizeSelection, sameAnswer } from './adaptive.js';
 import { decodeAnswers, encodeAnswers } from './link.js';
 import { firstPicks, pathFor, startStage } from './paths.js';
 
@@ -12,11 +12,16 @@ const assetVersion = new URL(import.meta.url).searchParams.get('v');
 let data;
 let quiz;
 let questionsById;
-let answers = []; // [{ q: id de question, a: index de réponse }]
+let answers = []; // [{ q: id de question, a: index, ou tableau de 1 à 2 index }]
 let currentQuestion = null;
+let draft = []; // index cochés sur la question multi-choix en cours, pas encore validés
+let drafts = {}; // sélections déjà vues, pour restaurer Retour et le rechargement
 let earlyFinish = false; // true après « Passer aux dernières questions », tant que la phase métier n'est pas finie
 let viewingAlternative = false;
 let altSpecialty = null;
+
+const cloneAnswer = (a) => (Array.isArray(a) ? [...a] : a);
+const cloneAnswers = (list) => list.map(({ q, a }) => ({ q, a: cloneAnswer(a) }));
 
 function assetUrl(path) {
   return assetVersion ? `${path}?v=${assetVersion}` : path;
@@ -32,8 +37,9 @@ async function loadData() {
 function show(...nodes) {
   app.replaceChildren(...nodes);
   const focusTarget = app.querySelector('[data-autofocus]');
-  focusTarget?.focus();
+  focusTarget?.focus({ preventScroll: true });
   window.scrollTo({ top: 0 });
+  requestAnimationFrame(() => window.scrollTo({ top: 0 }));
 }
 
 function renderHome() {
@@ -56,7 +62,7 @@ function renderHome() {
         el('li', {}, '🙈 Pas de compte, rien ne quitte ton navigateur'),
       ),
       el('button', { class: 'btn btn-primary', onclick: startQuiz }, 'C’est parti'),
-      el('p', { class: 'hint' }, 'Au clavier : chiffres pour répondre, Retour arrière pour revenir.'),
+      el('p', { class: 'hint' }, 'Au clavier : chiffres pour répondre, Entrée pour continuer un choix multiple, Retour arrière pour revenir.'),
     ),
   );
 }
@@ -70,7 +76,7 @@ function homeState() {
 }
 
 function quizState() {
-  return { view: 'quiz', answers: answers.map(({ q, a }) => ({ q, a })), finishEarly: earlyFinish };
+  return { view: 'quiz', answers: cloneAnswers(answers), finishEarly: earlyFinish, drafts: { ...drafts } };
 }
 
 function resultState() {
@@ -89,7 +95,7 @@ function saveProgress() {
   const store = sessionStore();
   if (!store) return;
   try {
-    store.setItem(STORAGE_KEY, JSON.stringify({ answers, finishEarly: earlyFinish }));
+    store.setItem(STORAGE_KEY, JSON.stringify({ answers, finishEarly: earlyFinish, drafts, draft, current: currentQuestion?.id ?? null }));
   } catch {
     // sessionStorage saturé ou bloqué : le quiz continue en mémoire
   }
@@ -135,10 +141,9 @@ function isValidProgress(parsed) {
   const seen = new Set();
   for (let i = 0; i < list.length; i += 1) {
     const step = list[i];
-    if (!step || typeof step.q !== 'string' || !Number.isInteger(step.a) || step.a < 0) return false;
+    if (!step || typeof step.q !== 'string') return false;
     const question = questionsById.get(step.q);
-    const max = question?.kind === 'job' ? question.answers.length : (question?.answers.length ?? 0) - 1;
-    if (!question || step.a > max || seen.has(step.q)) return false;
+    if (!question || !isValidAnswer(question, step.a) || seen.has(step.q)) return false;
     seen.add(step.q);
     const prefix = list.slice(0, i);
     const expected = quiz.next(prefix)?.id;
@@ -162,14 +167,27 @@ function showCurrentStep() {
 }
 
 function applyProgress(progress) {
-  answers = progress.answers.map(({ q, a }) => ({ q, a }));
+  answers = cloneAnswers(progress.answers);
   earlyFinish = wantsEarlyFinish(answers, progress.finishEarly);
+  drafts = progress.drafts && typeof progress.drafts === 'object' ? { ...progress.drafts } : {};
+}
+
+function persistCurrentState() {
+  saveProgress();
+  if (history.state?.view === 'quiz') history.replaceState(quizState(), '', quizUrl());
+}
+
+function restoreDraft(question) {
+  const saved = drafts[question.id];
+  if (isMulti(question) && Array.isArray(saved)) draft = normalizeSelection(saved.filter((i) => Number.isInteger(i) && i >= 0 && i < question.answers.length)).slice(0, 2);
+  else draft = [];
 }
 
 /** Rejoue l'historique du quiz quand l'entrée courante n'a pas d'état (nouvel onglet, URL retapée). */
 function rebuildQuizHistory() {
   const savedAnswers = answers;
   const savedEarly = earlyFinish;
+  const savedDrafts = drafts;
   history.replaceState(homeState(), '', quizUrl());
   answers = [];
   earlyFinish = false;
@@ -180,6 +198,7 @@ function rebuildQuizHistory() {
   }
   answers = savedAnswers;
   earlyFinish = savedEarly;
+  drafts = savedDrafts;
   if (savedEarly) history.pushState(quizState(), '', quizUrl());
 }
 
@@ -189,7 +208,7 @@ function sameProgress(a, b) {
     Array.isArray(a?.answers) &&
     Array.isArray(b?.answers) &&
     a.answers.length === b.answers.length &&
-    a.answers.every((step, i) => step.q === b.answers[i].q && step.a === b.answers[i].a)
+    a.answers.every((step, i) => step.q === b.answers[i].q && sameAnswer(step.a, b.answers[i].a))
   );
 }
 
@@ -204,6 +223,8 @@ function restoreQuiz(progress) {
 
 function leaveToHome() {
   answers = [];
+  draft = [];
+  drafts = {};
   earlyFinish = false;
   viewingAlternative = false;
   altSpecialty = null;
@@ -215,6 +236,8 @@ function leaveToHome() {
 
 function startQuiz() {
   answers = [];
+  draft = [];
+  drafts = {};
   earlyFinish = false;
   viewingAlternative = false;
   altSpecialty = null;
@@ -230,6 +253,8 @@ function startQuiz() {
 function finish() {
   earlyFinish = false;
   currentQuestion = null;
+  draft = [];
+  drafts = {};
   clearProgress();
   history.pushState(resultState(), '', `#r=${encodeAnswers(answers, data.questions)}`);
   renderResult(answers);
@@ -246,10 +271,20 @@ function gauge(q) {
 }
 
 function answerButtons(q) {
-  const buttons = q.answers.map((a, i) =>
-    el(
+  const multi = isMulti(q);
+  const locked = multi && draft.length >= 2;
+  const buttons = q.answers.map((a, i) => {
+    const selected = multi && draft.includes(i);
+    return el(
       'button',
-      { class: 'answer', 'data-index': String(i), onclick: () => choose(i), 'aria-keyshortcuts': String(i + 1) },
+      {
+        class: `answer${selected ? ' answer-selected' : ''}${locked && !selected ? ' answer-locked' : ''}`,
+        'data-index': String(i),
+        onclick: () => (multi ? toggleChoice(i) : choose(i)),
+        'aria-keyshortcuts': String(i + 1),
+        'aria-pressed': multi ? String(selected) : undefined,
+        'aria-disabled': locked && !selected ? 'true' : undefined,
+      },
       el('span', { class: 'answer-key', 'aria-hidden': 'true' }, String(i + 1)),
       el('span', { class: 'answer-emoji', 'aria-hidden': 'true' }, a.emoji),
       el(
@@ -258,8 +293,8 @@ function answerButtons(q) {
         el('span', { class: 'answer-label' }, a.label),
         a.hint ? el('span', { class: 'answer-hint' }, a.hint) : null,
       ),
-    ),
-  );
+    );
+  });
   if (q.kind !== 'job') return buttons;
   const skip = q.answers.length;
   const key = skip < 9 ? String(skip + 1) : '0';
@@ -291,10 +326,12 @@ function questionText(q) {
 }
 
 function renderQuestion(q) {
+  restoreDraft(q);
   const { text, value, title } = gauge(q);
   const bar = el('div', { class: 'progress-bar' });
   bar.style.width = `${value}%`; // CSSOM : autorisé par la CSP, contrairement à un attribut style
   const canFinish = q.kind === 'job' && quiz.canFinishEarly(answers);
+  const multi = isMulti(q);
   show(
     el(
       'section',
@@ -302,7 +339,7 @@ function renderQuestion(q) {
       el(
         'div',
         { class: 'progress-row' },
-        el('button', { class: 'btn btn-ghost', onclick: goBack, 'aria-label': 'Question précédente' }, '← Retour'),
+        el('button', { class: 'btn btn-ghost', onclick: goBack, 'aria-label': 'Retour à la question précédente' }, '← Retour'),
         el('span', { class: 'progress-text' }, `Question ${answers.length + 1}`),
       ),
       el(
@@ -312,7 +349,22 @@ function renderQuestion(q) {
       ),
       el('p', { class: 'progress-label' }, text),
       el('h2', { tabindex: '-1', 'data-autofocus': true }, questionText(q)),
-      el('div', { class: 'answers' }, answerButtons(q)),
+      multi ? el('p', { class: 'multi-hint', id: 'multi-hint' }, 'Jusqu’à 2 choix possibles. Tu peux en sélectionner 1 ou 2, puis continuer.') : null,
+      multi
+        ? el(
+            'p',
+            { class: 'multi-limit', role: 'status', 'aria-live': 'polite' },
+            draft.length >= 2 ? '2 choix maximum. Désélectionne une réponse pour en choisir une autre.' : `${draft.length} choix sélectionné${draft.length > 1 ? 's' : ''}.`,
+          )
+        : null,
+      el('div', { class: 'answers', role: multi ? 'group' : undefined, 'aria-describedby': multi ? 'multi-hint' : undefined }, answerButtons(q)),
+      multi
+        ? el(
+            'button',
+            { class: 'btn btn-primary continue-multi', onclick: confirmMulti, disabled: draft.length < 1 },
+            'Continuer',
+          )
+        : null,
       canFinish ? el('button', { class: 'btn btn-secondary finish-now', onclick: finishEarly }, 'Passer aux dernières questions') : null,
     ),
   );
@@ -326,8 +378,34 @@ function finishEarly() {
   showCurrentStep();
 }
 
+function rememberDraft() {
+  if (!currentQuestion || !isMulti(currentQuestion)) return;
+  drafts = { ...drafts, [currentQuestion.id]: [...draft] };
+}
+
+function toggleChoice(index) {
+  if (!currentQuestion || !isMulti(currentQuestion)) return;
+  if (draft.includes(index)) draft = draft.filter((i) => i !== index);
+  else if (draft.length < 2) draft = normalizeSelection([...draft, index]);
+  rememberDraft();
+  persistCurrentState();
+  renderQuestion(currentQuestion);
+  app.querySelector(`.answer[data-index="${index}"]`)?.focus();
+}
+
+function confirmMulti() {
+  if (!draft.length) return;
+  choose(normalizeSelection(draft));
+}
+
 function choose(index) {
-  answers = [...answers, { q: currentQuestion.id, a: index }];
+  const value = Array.isArray(index) ? normalizeSelection(index) : index;
+  if (currentQuestion && isMulti(currentQuestion) && !isNeutral(currentQuestion, value)) {
+    drafts = { ...drafts, [currentQuestion.id]: Array.isArray(value) ? [...value] : [value] };
+  }
+  persistCurrentState();
+  answers = [...answers, { q: currentQuestion.id, a: value }];
+  draft = [];
   if (currentQuestion.kind !== 'job') earlyFinish = false;
   if (!nextQuestion()) {
     finish();
@@ -535,6 +613,8 @@ function route() {
   const decoded = readResultHash();
   if (decoded) {
     answers = decoded;
+    draft = [];
+    drafts = {};
     earlyFinish = false;
     viewingAlternative = false;
     altSpecialty = null;
@@ -556,6 +636,8 @@ function onPopState(event) {
   const decoded = readResultHash();
   if (decoded) {
     answers = decoded;
+    draft = [];
+    drafts = {};
     earlyFinish = false;
     viewingAlternative = false;
     altSpecialty = null;
@@ -577,12 +659,19 @@ document.addEventListener('keydown', (event) => {
   if (!app.querySelector('.question') || event.ctrlKey || event.metaKey || event.altKey) return;
   const skip = currentQuestion.kind === 'job' ? currentQuestion.answers.length : -1;
   const n = Number(event.key);
-  if (event.key === '0' && skip === 9) {
+  const pick = (index) => {
+    if (isMulti(currentQuestion) && !isNeutral(currentQuestion, index)) toggleChoice(index);
+    else choose(index);
+  };
+  if (event.key === 'Enter' && isMulti(currentQuestion) && draft.length) {
+    event.preventDefault();
+    confirmMulti();
+  } else if (event.key === '0' && skip === 9) {
     event.preventDefault();
     choose(skip);
   } else if (Number.isInteger(n) && n >= 1 && n <= currentQuestion.answers.length) {
     event.preventDefault();
-    choose(n - 1);
+    pick(n - 1);
   } else if (Number.isInteger(n) && currentQuestion.kind === 'job' && n === skip + 1 && skip < 9) {
     event.preventDefault();
     choose(skip);

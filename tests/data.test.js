@@ -101,6 +101,24 @@ describe('data/questions.json', () => {
     }
   });
 
+  it('n’autorise maxChoices: 2 que sur les questions métier d’affinité', () => {
+    const action = new Set([
+      'lenteur', 'migration', 'rancongiciel', 'connexion', 'version', 'usine', 'iso27001', 'serveurs',
+      'arrivee', 'bug', 'paiement', 'automate', 'faille', 'apres-attaque', 'oracle', 'prestataire',
+      'connexion-suspecte', 'regle-appliquee', 'panne-serveur',
+    ]);
+    expect(jobQuestions.length).toBe(43);
+    for (const q of questions) {
+      if (q.maxChoices === undefined) continue;
+      expect(q.kind, q.id).toBe('job');
+      expect(q.maxChoices, q.id).toBe(2);
+      expect(action.has(q.id), q.id).toBe(false);
+    }
+    for (const id of action) expect(questions.find((q) => q.id === id).maxChoices, id).toBeUndefined();
+    for (const q of questions.filter((x) => x.kind !== 'job')) expect(q.maxChoices, q.id).toBeUndefined();
+    expect(jobQuestions.filter((q) => q.maxChoices === 2).length).toBeGreaterThanOrEqual(18);
+  });
+
   it('rattache chaque réponse à 1 à 3 métiers qui existent : aucune réponse fourre-tout', () => {
     for (const q of jobQuestions)
       for (const a of q.answers) {

@@ -23,3 +23,6 @@ console.log(
 for (const [pair, stats] of Object.entries(mixed.pairs)) {
   console.log(`  ${pair} : alternative ${pct(stats.alternatives, stats.total)}, paire ${pct(stats.relevant, stats.total)}, trop tranché ${pct(stats.overconfident, stats.total)}`);
 }
+console.log(
+  `Choix multiple : ${quiz.jobQuestions.filter((q) => q.maxChoices === 2).length} questions d'affinité autorisent jusqu'à 2 réponses ; les joueurs simulés s'en servent, y compris les profils mixtes qui cochent un métier de chaque côté.`,
+);
