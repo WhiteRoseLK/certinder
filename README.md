@@ -30,4 +30,4 @@ Les captures des tests e2e sont écrites dans `test-results/screens/`.
 
 ## Déploiement
 
-Chaque push sur `main` publie le site sur GitHub Pages (`.github/workflows/pages.yml`) : seuls `index.html`, `styles.css`, `src/` et `data/` sont mis en ligne. Le domaine personnalisé `certinder.whiterose.fr` se configure dans les réglages GitHub Pages du dépôt.
+Chaque push sur `main` publie le site sur GitHub Pages après le lint et les tests unitaires (`.github/workflows/pages.yml`) : seuls `index.html`, `styles.css`, `src/` et `data/` sont mis en ligne, avec une empreinte `?v=` sur les assets pour éviter un mélange de caches. Le domaine personnalisé `certinder.whiterose.fr` se configure dans les réglages GitHub Pages du dépôt.

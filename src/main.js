@@ -6,14 +6,20 @@ import { decodeAnswers, encodeAnswers } from './link.js';
 import { firstPicks, pathFor, startStage } from './paths.js';
 
 const app = document.getElementById('app');
+// En production, pages.yml charge main.js?v=<sha> : on propage l'empreinte aux JSON. En local, pas de ?v=.
+const assetVersion = new URL(import.meta.url).searchParams.get('v');
 let data;
 let quiz;
 let answers = []; // [{ q: id de question, a: index de réponse }]
 let currentQuestion = null;
 
+function assetUrl(path) {
+  return assetVersion ? `${path}?v=${assetVersion}` : path;
+}
+
 async function loadData() {
   const [certsData, questions, { jobs }] = await Promise.all(
-    ['data/certs.json', 'data/questions.json', 'data/jobs.json'].map((f) => fetch(f).then((r) => r.json())),
+    ['data/certs.json', 'data/questions.json', 'data/jobs.json'].map((f) => fetch(assetUrl(f)).then((r) => r.json())),
   );
   return { certsData, questions, jobs, certsById: new Map(certsData.certs.map((c) => [c.id, c])) };
 }
