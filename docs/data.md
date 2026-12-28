@@ -11,6 +11,7 @@ Le quiz commence par chercher le **métier** visé. Il recommande ensuite le **p
 - `src/paths.js` : le parcours d'un métier selon la spécialité choisie (`tests/paths.test.js`).
 - `src/link.js` : le lien de partage (`tests/link.test.js`).
 - `scripts/simulate.mjs` : la simulation du quiz (`node scripts/simulate.mjs`).
+- `scripts/check-links.mjs` : vérification réseau des URLs du catalogue (`npm run check:links`).
 - `tests/simulate.js` : fonctions de simulation partagées par le script et les tests.
 - `tests/helpers.js` : chargement des données JSON pour Node (script et tests).
 
@@ -99,6 +100,16 @@ Un minimum de 10 questions métier donnait une médiane de 11 questions pour les
 - `priceCheck.verified: false` : ordre de grandeur non vérifié (page officielle sans prix lisible, prix dépendant du pays, total d'abonnement calculé sur une durée supposée…). `checkedAt`, `source` et `official` valent `null`, et le site affiche « indicatif, non vérifié ». Un test empêche qu'un prix non vérifié porte une date ou une source.
 
 Pour vérifier un prix : ouvre la page officielle, renseigne `official`, `source`, `checkedAt` (AAAA-MM-JJ), passe `verified` à `true` et recalcule `priceEur`. Si le tarif officiel est déjà en euros, `priceEur` est ce montant arrondi à 5 €.
+
+## Vérification des liens
+
+`npm run check:links` lit `data/certs.json` et interroge chaque URL unique (`url` et `priceCheck.source`). Le script suit les redirections et classe le résultat :
+
+- **ok** : 2xx ou 3xx ;
+- **avertissement** : 403 ou 429 (souvent un anti-bot) et timeout — le lien n’est pas considéré comme mort ;
+- **échec** : 404, 410, 5xx, autre 4xx, ou erreur réseau hors timeout. Le script sort alors avec le code 1.
+
+Ce contrôle a besoin du réseau et n’est pas lancé dans `.github/workflows/ci.yml`, pour ne pas faire échouer la CI hors-ligne ou sur un blocage anti-bot. Lance-le en local après une mise à jour du catalogue.
 
 Certifications ajoutées avec les métiers (le 15/12/2026) :
 
