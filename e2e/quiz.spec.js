@@ -67,6 +67,7 @@ test('quiz adaptatif complet à la souris, résultat et partage', async ({ page 
   expect(download.suggestedFilename()).toBe('certinder-resultat.png');
   const texts = await page.evaluate(() => window.cardTexts);
   expect(texts).toContain('Mon futur métier');
+  expect(texts).toContain('certinder.whiterose.fr');
   expect(texts).toContain('Prix indicatifs, à vérifier sur les sites officiels');
   await download.saveAs(`test-results/screens/${testInfo.project.name}-5-carte.png`);
   expect(errors).toEqual([]);
