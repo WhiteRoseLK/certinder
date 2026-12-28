@@ -6,12 +6,15 @@ import { decodeAnswers, encodeAnswers } from './link.js';
 import { firstPicks, pathFor, startStage } from './paths.js';
 
 const app = document.getElementById('app');
+const STORAGE_KEY = 'certinder-quiz';
 // En production, pages.yml charge main.js?v=<sha> : on propage l'empreinte aux JSON. En local, pas de ?v=.
 const assetVersion = new URL(import.meta.url).searchParams.get('v');
 let data;
 let quiz;
+let questionsById;
 let answers = []; // [{ q: id de question, a: index de réponse }]
 let currentQuestion = null;
+let earlyFinish = false; // true après « Passer aux dernières questions », tant que la phase métier n'est pas finie
 
 function assetUrl(path) {
   return assetVersion ? `${path}?v=${assetVersion}` : path;
@@ -56,21 +59,172 @@ function renderHome() {
   );
 }
 
-function startQuiz() {
-  answers = [];
-  history.replaceState(null, '', location.pathname);
-  advance();
+function quizUrl() {
+  return `${location.pathname}${location.search}`;
 }
 
-/** Affiche la question suivante, ou le résultat quand le quiz a fini. */
-function advance() {
-  currentQuestion = quiz.next(answers);
+function homeState() {
+  return { view: 'home' };
+}
+
+function quizState() {
+  return { view: 'quiz', answers: answers.map(({ q, a }) => ({ q, a })), finishEarly: earlyFinish };
+}
+
+function resultState() {
+  return { view: 'result' };
+}
+
+function sessionStore() {
+  try {
+    return window.sessionStorage;
+  } catch {
+    return null;
+  }
+}
+
+function saveProgress() {
+  const store = sessionStore();
+  if (!store) return;
+  try {
+    store.setItem(STORAGE_KEY, JSON.stringify({ answers, finishEarly: earlyFinish }));
+  } catch {
+    // sessionStorage saturé ou bloqué : le quiz continue en mémoire
+  }
+}
+
+function clearProgress() {
+  const store = sessionStore();
+  if (!store) return;
+  try {
+    store.removeItem(STORAGE_KEY);
+  } catch {
+    // ignore
+  }
+}
+
+function readProgress() {
+  const store = sessionStore();
+  if (!store) return null;
+  try {
+    const raw = store.getItem(STORAGE_KEY);
+    if (!raw) return null;
+    const parsed = JSON.parse(raw);
+    if (isValidProgress(parsed)) return parsed;
+  } catch {
+    // JSON illisible ou accès refusé
+  }
+  clearProgress();
+  return null;
+}
+
+function wantsEarlyFinish(list = answers, early = earlyFinish) {
+  return Boolean(early) && quiz.canFinishEarly(list);
+}
+
+function nextQuestion(list = answers, early = earlyFinish) {
+  return quiz.next(list, { finishNow: wantsEarlyFinish(list, early) });
+}
+
+/** Progression encore en cours, rejouable par le quiz (préfixe d'une partie légitime). */
+function isValidProgress(parsed) {
+  if (!parsed || typeof parsed !== 'object' || !Array.isArray(parsed.answers)) return false;
+  const list = parsed.answers;
+  const seen = new Set();
+  for (let i = 0; i < list.length; i += 1) {
+    const step = list[i];
+    if (!step || typeof step.q !== 'string' || !Number.isInteger(step.a) || step.a < 0) return false;
+    const question = questionsById.get(step.q);
+    if (!question || step.a >= question.answers.length || seen.has(step.q)) return false;
+    seen.add(step.q);
+    const prefix = list.slice(0, i);
+    const expected = quiz.next(prefix)?.id;
+    const earlyExpected = quiz.next(prefix, { finishNow: true })?.id;
+    if (step.q !== expected && step.q !== earlyExpected) return false;
+  }
+  if (parsed.finishEarly && !quiz.canFinishEarly(list) && !quiz.jobPhaseDone(list)) return false;
+  return nextQuestion(list, parsed.finishEarly) !== null;
+}
+
+function readResultHash() {
+  const match = location.hash.match(/^#r=([0-9a-z]+)$/);
+  const decoded = match && decodeAnswers(match[1], data.questions);
+  return decoded && quiz.isPlayable(decoded) ? decoded : null;
+}
+
+function showCurrentStep() {
+  currentQuestion = nextQuestion();
   if (currentQuestion) renderQuestion(currentQuestion);
   else finish();
 }
 
+function applyProgress(progress) {
+  answers = progress.answers.map(({ q, a }) => ({ q, a }));
+  earlyFinish = wantsEarlyFinish(answers, progress.finishEarly);
+}
+
+/** Rejoue l'historique du quiz quand l'entrée courante n'a pas d'état (nouvel onglet, URL retapée). */
+function rebuildQuizHistory() {
+  const savedAnswers = answers;
+  const savedEarly = earlyFinish;
+  history.replaceState(homeState(), '', quizUrl());
+  answers = [];
+  earlyFinish = false;
+  history.pushState(quizState(), '', quizUrl());
+  for (const step of savedAnswers) {
+    answers = [...answers, step];
+    history.pushState(quizState(), '', quizUrl());
+  }
+  answers = savedAnswers;
+  earlyFinish = savedEarly;
+  if (savedEarly) history.pushState(quizState(), '', quizUrl());
+}
+
+function sameProgress(a, b) {
+  return (
+    Boolean(a?.finishEarly) === Boolean(b?.finishEarly) &&
+    Array.isArray(a?.answers) &&
+    Array.isArray(b?.answers) &&
+    a.answers.length === b.answers.length &&
+    a.answers.every((step, i) => step.q === b.answers[i].q && step.a === b.answers[i].a)
+  );
+}
+
+function restoreQuiz(progress) {
+  applyProgress(progress);
+  saveProgress();
+  if (history.state?.view === 'quiz' && isValidProgress(history.state) && sameProgress(history.state, progress)) {
+    history.replaceState(quizState(), '', quizUrl());
+  } else rebuildQuizHistory();
+  showCurrentStep();
+}
+
+function leaveToHome() {
+  answers = [];
+  earlyFinish = false;
+  currentQuestion = null;
+  clearProgress();
+  if (location.hash) history.replaceState(homeState(), '', quizUrl());
+  renderHome();
+}
+
+function startQuiz() {
+  answers = [];
+  earlyFinish = false;
+  clearProgress();
+  if (location.hash || history.state?.view === 'result' || history.state?.view !== 'home') {
+    history.replaceState(homeState(), '', quizUrl());
+  }
+  saveProgress();
+  history.pushState(quizState(), '', quizUrl());
+  showCurrentStep();
+}
+
 function finish() {
-  history.pushState(null, '', `#r=${encodeAnswers(answers, data.questions)}`);
+  earlyFinish = false;
+  currentQuestion = null;
+  clearProgress();
+  history.pushState(resultState(), '', `#r=${encodeAnswers(answers, data.questions)}`);
   renderResult(answers);
 }
 
@@ -136,20 +290,38 @@ function renderQuestion(q) {
 
 /** Bouton du joueur : on arrête de chercher le métier et on passe à la spécialité et à l'expérience. */
 function finishEarly() {
-  currentQuestion = quiz.next(answers, { finishNow: true });
-  renderQuestion(currentQuestion);
+  earlyFinish = true;
+  saveProgress();
+  history.pushState(quizState(), '', quizUrl());
+  showCurrentStep();
 }
 
 function choose(index) {
   answers = [...answers, { q: currentQuestion.id, a: index }];
-  advance();
+  if (currentQuestion.kind !== 'job') earlyFinish = false;
+  if (!nextQuestion()) {
+    finish();
+    return;
+  }
+  saveProgress();
+  history.pushState(quizState(), '', quizUrl());
+  showCurrentStep();
 }
 
 function goBack() {
-  if (!answers.length) renderHome();
+  if (history.state?.view === 'quiz') {
+    history.back();
+    return;
+  }
+  if (wantsEarlyFinish() && currentQuestion && currentQuestion.kind !== 'job') {
+    earlyFinish = false;
+    saveProgress();
+    showCurrentStep();
+  } else if (!answers.length) leaveToHome();
   else {
     answers = answers.slice(0, -1);
-    advance();
+    saveProgress();
+    showCurrentStep();
   }
 }
 
@@ -273,12 +445,41 @@ function downloadCard(job, picks) {
 }
 
 function route() {
-  const match = location.hash.match(/^#r=([0-9a-z]+)$/);
-  const decoded = match && decodeAnswers(match[1], data.questions);
-  if (decoded && quiz.isPlayable(decoded)) {
+  const decoded = readResultHash();
+  if (decoded) {
     answers = decoded;
+    earlyFinish = false;
+    currentQuestion = null;
     renderResult(decoded);
-  } else renderHome();
+    return;
+  }
+  if (!location.hash) {
+    const saved = readProgress();
+    if (saved) {
+      restoreQuiz(saved);
+      return;
+    }
+  }
+  leaveToHome();
+}
+
+function onPopState(event) {
+  const decoded = readResultHash();
+  if (decoded) {
+    answers = decoded;
+    earlyFinish = false;
+    currentQuestion = null;
+    renderResult(decoded);
+    return;
+  }
+  const state = event.state;
+  if (state?.view === 'quiz' && isValidProgress(state)) {
+    applyProgress(state);
+    saveProgress();
+    showCurrentStep();
+    return;
+  }
+  leaveToHome();
 }
 
 document.addEventListener('keydown', (event) => {
@@ -293,12 +494,13 @@ document.addEventListener('keydown', (event) => {
   }
 });
 
-window.addEventListener('popstate', route);
+window.addEventListener('popstate', onPopState);
 
 loadData()
   .then((loaded) => {
     data = loaded;
     quiz = createQuiz(data.questions, data.jobs);
+    questionsById = new Map(data.questions.map((q) => [q.id, q]));
     route();
   })
   .catch(() => show(el('p', { class: 'loading' }, 'Oups, impossible de charger les données. Recharge la page ?')));
